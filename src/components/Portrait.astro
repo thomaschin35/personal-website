@@ -1,0 +1,23 @@
+---
+import { getImage } from 'astro:assets';
+import headshot from '../assets/headshot.jpg';
+import { ZONES } from '../scripts/dither';
+
+// The canvas only samples the photo, so a small JPEG is enough.
+const src = await getImage({ src: headshot, width: 640, format: 'jpg', quality: 85 });
+---
+<figure class="in" style="--i:1;margin:0">
+  <div class="frame" id="frame">
+    <canvas id="cv" width="320" height="240" role="img" aria-label="Portrait of Thomas Chin, drawn as a dithered image" data-src={src.src}></canvas>
+    <div class="gauge" role="group" aria-label="Portrait depth" id="gauge">
+      <span class="marker" id="marker" aria-hidden="true"></span>
+      {ZONES.map((z) => (
+        <button type="button" class="stop" aria-label={`${z.name}, ${z.m}`} aria-pressed="false"><span class="lbl">{z.name}</span><i></i></button>
+      ))}
+    </div>
+  </div>
+  <figcaption class="ui cap"><span id="cap"></span><span class="mono" id="depthTxt"></span></figcaption>
+</figure>
+<script>
+  import '../scripts/portrait';
+</script>

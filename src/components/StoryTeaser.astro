@@ -1,0 +1,30 @@
+---
+import { getStory } from '../data/story';
+const { chapters } = await getStory();
+---
+<a href="/story" class="story in" style="--i:5">
+  <span class="route" aria-label={chapters.map((c) => c.short).join(', ')}>
+    {chapters.map((c, i) => <Fragment>{i > 0 && '→'}<b style={`--i:${i}`}>{c.code}</b></Fragment>)}
+  </span>
+  <span class="teaser-line">It's <span class="mono clock" id="atl">--:--</span> here in Atlanta and <span class="mono clock" id="kul">--:--</span> in Kuala Lumpur, where I was born.</span>
+  <span class="go">Read my story <em>→</em></span>
+</a>
+<script>
+  import { mount } from '../scripts/lifecycle';
+  mount(
+    () => !!document.getElementById('atl'),
+    () => {
+      const f = (tz: string) => new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' });
+      const fa = f('America/New_York'), fk = f('Asia/Kuala_Lumpur');
+      let t = 0;
+      const tick = () => {
+        const n = new Date();
+        document.getElementById('atl')!.textContent = fa.format(n);
+        document.getElementById('kul')!.textContent = fk.format(n);
+        t = window.setTimeout(tick, 60000 - (Date.now() % 60000));
+      };
+      tick();
+      return () => clearTimeout(t);
+    },
+  );
+</script>

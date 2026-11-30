@@ -1,6 +1,49 @@
 ---
+import { ordered } from '../data/content';
 import Base from '../layouts/Base.astro';
+import Portrait from '../components/Portrait.astro';
+import Row from '../components/Row.astro';
+import StoryTeaser from '../components/StoryTeaser.astro';
+import { site } from '../data/site';
+import '../styles/home.css';
+
+const work = (await ordered('work')).map((w) => w.data);
+const all = await ordered('projects');
+const projects = all.filter((p) => p.data.featured);
+const total = all.length;
+const c = site.contacts;
 ---
 <Base footer="home">
-  <section class="in" style="--i:0"><h1 class="ui page-h">Hi, I'm Thomas</h1><p class="ui sub">Home, coming in Phase 2.</p></section>
+  <section class="in" style="--i:0">
+    <h1 class="ui page-h">Hi, I'm Thomas</h1>
+    <p class="ui sub">an explorer, food connoisseur, and hobbyist who loves to code</p>
+  </section>
+
+  <Portrait />
+
+  <section class="in bio" style="--i:2;margin-top:40px">
+    <p class="p">I love using software as a means to help others.</p>
+    <p class="p"><b class="lead">A little bit about me...</b>I'm finishing my master's in Artificial Intelligence at <a href="https://www.gatech.edu/" class="a">Georgia Tech</a>. While I'm not studying away, I'm TA'ing for Machine Learning and supporting international students as an international ambassador at Georgia Tech.</p>
+    <p class="p"><b class="lead">My most recents...</b>This summer I was exploring the boroughs of New York while working at <a href="https://www.datadoghq.com/" class="a">Datadog</a> where I launched a real-time tracing system for LLM monitoring. A summer of dilly dallying with my friends, foodcrawls through brooklyn and flushing, running on the westside highway, late night jazz and comedy.</p>
+    <p class="p"><b class="lead">Outside of tech...</b>My hobbies often exceed my time management skills... from music to sports to photography to scuba. But nothing brings me more happiness than my friends, family, and loved ones. I value being vulnerable with others and love bringing people together.</p>
+  </section>
+
+  <section class="in" style="--i:3;margin-top:44px">
+    <h2 class="h">Work <span aria-hidden="true">hover for the result</span></h2>
+    {work.map((w) => <Row href={w.url} name={w.org} role={w.role} result={w.result} end={w.years} external />)}
+  </section>
+
+  <section class="in" style="--i:4;margin-top:40px">
+    <h2 class="h">Made <a href="/projects" class="more">All {total} projects <em>→</em></a></h2>
+    {projects.map((p) => (
+      <Row href={`/projects#${p.id}`} name={p.data.short ?? p.data.name} role={p.data.featured!.role} result={p.data.featured!.result} end={p.data.featuredTag ?? p.data.tag} />
+    ))}
+  </section>
+
+  <StoryTeaser />
+
+  <section class="in" style="--i:6;margin-top:44px">
+    <h2 class="h">Elsewhere</h2>
+    <p class="p" style="margin:0;line-height:2">— GitHub: <a href={c.github} class="a">thomaschin35</a><br />— LinkedIn: <a href={c.linkedin} class="a">/in/thomaschin35</a><br />— Instagram: <a href={c.instagram} class="a">@thomas_chin35</a><br />— Email: <a href={c.email} class="a">say hi</a><br />— Resume: <a href={c.resume} class="a">PDF</a></p>
+  </section>
 </Base>

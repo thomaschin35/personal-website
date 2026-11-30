@@ -1,0 +1,110 @@
+[
+ {
+  "id": "ch-1",
+  "code": "KUL",
+  "city": "Kuala Lumpur, Malaysia",
+  "short": "Kuala Lumpur",
+  "lat": 3.139,
+  "lon": 101.687,
+  "country": "MY",
+  "km": 0,
+  "meta": "~1 year · born here",
+  "line": "Where it all started: a Malaysian kid in a city that mixes Malay, Chinese and Indian culture on every street."
+ },
+ {
+  "id": "ch-2",
+  "code": "URC",
+  "city": "Xinjiang, China",
+  "short": "Xinjiang",
+  "lat": 43.825,
+  "lon": 87.617,
+  "country": "CN",
+  "km": 4731,
+  "meta": "~1–2 years · age ~1–2 · +4,731 km",
+  "line": "My first move, before I could even remember it: a far corner of China, a long way from the tropics."
+ },
+ {
+  "id": "ch-3",
+  "code": "IAH",
+  "city": "Houston, United States",
+  "short": "Houston",
+  "lat": 29.76,
+  "lon": -95.37,
+  "country": "US",
+  "km": 11827,
+  "meta": "~2 years · age ~3–5 · +11,827 km",
+  "line": "My first taste of America: big roads, big portions, and my first words of English."
+ },
+ {
+  "id": "ch-4",
+  "code": "TJM",
+  "city": "Tyumen, Russia",
+  "short": "Tyumen",
+  "lat": 57.153,
+  "lon": 65.534,
+  "country": "RU",
+  "km": 10186,
+  "meta": "10 months · age ~5 · +10,186 km",
+  "line": "I didn’t know snow was an everyday thing until Tyumen. It snowed almost every day, and the sun barely showed up."
+ },
+ {
+  "id": "ch-5",
+  "code": "KUL",
+  "city": "Kuala Lumpur, Malaysia",
+  "short": "Kuala Lumpur",
+  "lat": 3.139,
+  "lon": 101.687,
+  "country": "MY",
+  "km": 6794,
+  "meta": "~3 years · age ~6–8 · +6,794 km",
+  "line": "Back home, and back to the heat, the hawker food and the family I’d only visited between moves."
+ },
+ {
+  "id": "ch-6",
+  "code": "LOS",
+  "city": "Lagos, Nigeria",
+  "short": "Lagos",
+  "lat": 6.524,
+  "lon": 3.379,
+  "country": "NG",
+  "km": 10884,
+  "meta": "3rd → mid-5th grade · age ~8–11 · +10,884 km",
+  "line": "The biggest culture shock of my life: a new language rhythm, new food and new rules. Lagos taught me to adapt fast."
+ },
+ {
+  "id": "ch-7",
+  "code": "PEK",
+  "city": "Beijing, China",
+  "short": "Beijing",
+  "lat": 39.904,
+  "lon": 116.407,
+  "country": "CN",
+  "km": 11455,
+  "meta": "mid-5th → 7th grade · age ~11–13 · +11,455 km",
+  "line": "China’s school system pushed me harder than anything before, on top of switching back and forth between UK- and US-style schooling."
+ },
+ {
+  "id": "ch-8",
+  "code": "IAH",
+  "city": "Houston, United States",
+  "short": "Houston",
+  "lat": 29.76,
+  "lon": -95.37,
+  "country": "US",
+  "km": 11602,
+  "meta": "8th → 12th grade · age ~13–18 · +11,602 km",
+  "line": "Finally staying put long enough to put down roots: high school, friends, sports, and my first lines of code."
+ },
+ {
+  "id": "ch-9",
+  "code": "ATL",
+  "city": "Atlanta, United States",
+  "short": "Atlanta",
+  "lat": 33.749,
+  "lon": -84.388,
+  "country": "US",
+  "km": 1128,
+  "meta": "Georgia Tech · BS CS ’25 · MS CS (AI) ’26 · +1,128 km",
+  "line": "Where the route lands, for now: computer science, teaching ML, and internships at JPMorgan Chase and Datadog."
+ }
+]

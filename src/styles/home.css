@@ -31,3 +31,6 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
 @media (hover:hover) and (pointer:fine){.story:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}.story:hover .route b{color:var(--accent)}.story:hover .go em{transform:translateX(3px)}}
 @media (max-width:560px){.row{grid-template-columns:minmax(0,1fr) 56px}.swap{grid-column:1;grid-row:2}.gauge{width:auto}.stop .lbl{display:none}}
 @media (prefers-reduced-motion:reduce){.marker,.swap span,.story{transition-property:opacity,color,background-color}}
+.teaser-line{display:block;margin-top:12px;font-family:var(--serif);font-size:21px;line-height:1.4;color:var(--ink)}
+.bio b{font-weight:600;color:var(--ink)}
+.bio .lead{display:block;margin-bottom:2px}
