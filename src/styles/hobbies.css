@@ -27,7 +27,7 @@
 /* dive log entries: room for a site, depth, time and an optional photo */
 .dive .snap{position:relative;aspect-ratio:3/2;margin:4px 0 2px;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
 .dive .snap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dive .snap.empty{background:none;border:1px dashed color-mix(in srgb,var(--ink) 22%,transparent);display:grid;place-items:center;font:400 12.5px/1 var(--sans);color:var(--faint)}
+.dive .snap.empty{background:none;border:1px dashed color-mix(in srgb,var(--ink) 22%,transparent);display:grid;place-items:center;font:400 12.5px/1 var(--sans);color:var(--mute)}
 .dive .nm{margin-top:14px}
 .dive .snap+.nm{margin-top:14px}
 .log{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
@@ -35,7 +35,7 @@
 .log dt{font:400 12px/1.2 var(--sans);color:var(--mute)}
 .log dd{margin:4px 0 0;font:500 20px/1 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
 .log dd small{font-size:12px;font-weight:400;color:var(--mute);margin-left:3px}
-.tbd,.log dd.tbd{color:var(--faint)}
+.tbd,.log dd.tbd{color:var(--mute)}
 /* piano video */
 .vid.wide{grid-column:span 2}
 .vid{position:relative;border-radius:10px;overflow:hidden;background:#0E1316;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 22px;color:#fff}

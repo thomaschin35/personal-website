@@ -7,4 +7,6 @@ export default defineConfig({
   // Astro 7 defaults to 'jsx', which drops spaces between inline elements.
   compressHTML: true,
   devToolbar: { enabled: false },
+  // The CSS is small; inlining it removes a render-blocking request.
+  build: { inlineStylesheets: 'always' },
 });

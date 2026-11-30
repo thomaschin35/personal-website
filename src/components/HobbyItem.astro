@@ -5,8 +5,8 @@ import type { CollectionEntry } from 'astro:content';
 
 type Item = CollectionEntry<'hobbies'>['data']['items'][number];
 type Dive = CollectionEntry<'dives'>['data'];
-interface Props { item: Item; dives: Dive[] }
-const { item, dives } = Astro.props;
+interface Props { item: Item; dives: Dive[]; priority?: boolean }
+const { item, dives, priority = false } = Astro.props;
 
 const hob = import.meta.glob<{ default: ImageMetadata }>('../assets/hobbies/*', { eager: true });
 const dv = import.meta.glob<{ default: ImageMetadata }>('../assets/dives/*', { eager: true });
@@ -16,7 +16,11 @@ const img = (set: typeof hob, dir: string, name: string) => {
   return m;
 };
 const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const wide = (size?: string) => /\b(big|wide)\b/.test(size ?? '');
+// Photo sizes: big/wide span two of three columns on desktop; m-wide spans both columns on phones.
+const cls = (size?: string) => (size ?? '').split(/\s+/);
+const wide = (size?: string) => cls(size).some((c) => c === 'big' || c === 'wide');
+const sizesFor = (size?: string) =>
+  `(max-width: 760px) ${wide(size) || cls(size).includes('m-wide') ? '100vw' : '50vw'}, ${wide(size) ? '680px' : '330px'}`;
 ---
 {item.type === 'entry' && (
   <article class="ent">
@@ -28,7 +32,7 @@ const wide = (size?: string) => /\b(big|wide)\b/.test(size ?? '');
 )}
 {item.type === 'photo' && (
   <figure class={`pic ${item.size ?? ''}`}>
-    <Image src={img(hob, 'hobbies', item.image)} alt={item.alt} widths={wide(item.size) ? [600, 900, 1300] : [360, 560, 800]} sizes={wide(item.size) ? '(max-width: 760px) 100vw, 680px' : '(max-width: 760px) 50vw, 330px'} loading="lazy" />
+    <Image src={img(hob, 'hobbies', item.image)} alt={item.alt} widths={wide(item.size) ? [600, 900, 1300] : [360, 560, 800]} sizes={sizesFor(item.size)} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} />
     {item.caption && <figcaption>{item.caption}</figcaption>}
   </figure>
 )}

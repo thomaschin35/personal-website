@@ -24,11 +24,11 @@ Range outside code. What a visitor should remember is the person beyond the CS d
 ## Operating Context
 
 - Thomas maintains the site and adds to it over time.
-- Currently a single-page site, published to GitHub Pages on a custom domain with `npm run deploy` (`gh-pages` branch).
+- A static Astro site (Home, Projects, Story, Hobbies), published to GitHub Pages on a custom domain by the GitHub Actions workflow in `.github/workflows/deploy.yml` on every push to `main`.
 
 ## Capabilities and Constraints
 
-- Existing codebase: Create React App, React 18, Sass.
+- Codebase: Astro 7, plain CSS custom properties, small vanilla TypeScript scripts for the canvas effects. Content lives in JSON files under `src/content/`.
 - Content that must survive any future version: interests and photos, experience timeline, projects, resume and contact links.
 - Current site copy is out of date: it calls Thomas an incoming JPMorgan intern graduating in December 2025. Roles and dates since then are not yet recorded; do not invent them.
 

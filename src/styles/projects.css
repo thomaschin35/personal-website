@@ -16,7 +16,7 @@
 .pj-stage.out{opacity:0;transform:translateY(5px);transition-duration:.12s}
 .pj-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:16px 28px 24px}
 .pj-name{margin:0;font:500 20px/1.3 var(--serif);color:var(--ink)}
-.pj-stack{margin:5px 0 0;font:400 13px/1.4 var(--sans);color:var(--mute)}
+.pj-stack{margin:5px 0 0;font:400 13px/1.4 var(--sans);color:var(--body)}
 .pj-link{margin:0;white-space:nowrap}
 @media (hover:hover) and (pointer:fine){.pj-link:hover em{transform:translate(2px,-2px)}}
 
@@ -53,3 +53,4 @@
 .pj-item[hidden]{display:none}
 .laptop .scr img,.window img,.shot img{display:block;height:auto}
 .phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pj-link[hidden]{display:none}

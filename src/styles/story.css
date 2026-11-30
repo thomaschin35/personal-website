@@ -40,7 +40,7 @@
 .journey .chip:not([aria-current=step]):hover{border-color:color-mix(in srgb,var(--ink) 30%,var(--line));color:var(--ink)}}
 .journey .arr{font:400 11px/1 var(--mono);color:var(--faint);padding:0 1px}
 .journey .ch{min-height:calc(1vh * 80);display:flex;align-items:center;scroll-margin-top:96px}
-.journey .card{width:100%;box-sizing:border-box;padding:22px 24px 24px;border-radius:14px;background:var(--card);border:1px solid var(--line);opacity:.45;transition:opacity .35s var(--ease-out),border-color .35s ease}
+.journey .card{width:100%;box-sizing:border-box;padding:22px 24px 24px;border-radius:14px;background:var(--card);border:1px solid var(--line);opacity:.8;transition:opacity .35s var(--ease-out),border-color .35s ease}
 .journey .ch.on .card{opacity:1;border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
 .journey .ch-h{display:flex;align-items:center;gap:8px;margin:0;font-size:12.5px;color:var(--body)}
 .journey .on-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);transform:scale(0);margin-right:-15px;transition:transform .3s var(--ease-out),margin .3s var(--ease-out)}
