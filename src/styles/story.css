@@ -85,3 +85,5 @@
 .journey .rm-title{display:block;margin:0 0 24px;font:400 40px/1.15 var(--serif);letter-spacing:-0.015em;color:var(--ink)}
 .journey .chips,.journey .stats,.journey .band{opacity:1}
 .journey .card,.journey .on-dot{transition:none}}
+.journey .ph.has-photo{border:0;display:block;overflow:hidden}
+.journey .ph.has-photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px}

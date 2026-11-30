@@ -43,6 +43,7 @@ const story = defineCollection({
     meta: z.string(),
     line: z.string(),
     photo: z.string().optional(),
+    photoAlt: z.string().optional(),
   }),
 });
 
