@@ -34,7 +34,7 @@ Everything you'd normally update is a JSON file in `src/content/`. Entries show 
 
 `image` is optional. Without it, the card shows only the log.
 
-**Add a Story photo:** put the file in `src/assets/story/` and add `"photo": "lagos.jpg", "photoAlt": "…"` to that chapter in `story.json`. Without a photo, the card shows a dashed "Photo: City" box.
+**Add a Story photo:** put the file in `src/assets/story/` and add `"photo": "lagos.jpg", "photoAlt": "…"` to that chapter in `story.json`. Without a photo, the chapter is text only.
 
 **Add a project screenshot:** put the file in `src/assets/projects/` and set `"image": "name.png"` on the project. Without an image, the preview shows a "Screenshot to come" placeholder. A project's `link` is optional too.
 
