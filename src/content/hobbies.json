@@ -1,0 +1,28 @@
+[
+  { "id": "music", "title": "Music", "items": [
+    { "type": "entry", "name": "Piano", "meta": "Since I was little", "now": true, "body": "Currently learning Liszt’s <i>Liebestraum</i>." },
+    { "type": "entry", "name": "Drums", "meta": "Since Sept 2026", "now": true, "body": "Teaching myself, from scratch.", "link": { "label": "Progress videos" } },
+    { "type": "photo", "image": "piano.jpg", "alt": "Thomas playing a grand piano on stage", "size": "tall m-wide" },
+    { "type": "video", "youtubeId": "ZK088iV03eg", "title": "Rise of Berk", "body": "From <i>How to Train Your Dragon</i>, on piano. I love playing this soundtrack." }
+  ] },
+  { "id": "sports", "title": "Sports", "items": [
+    { "type": "photo", "image": "volley.jpg", "alt": "Thomas going up for a hit in a volleyball match", "caption": "Outside hitter", "size": "big" },
+    { "type": "entry", "name": "Volleyball", "meta": "Since high school", "body": "Started my high school’s team, then played outside hitter at college club level. Still my favourite." },
+    { "type": "entry", "name": "Swimming", "meta": "Growing up", "body": "My main sport as a kid. Swam at the state championships." },
+    { "type": "photo", "image": "marathon.jpg", "alt": "Thomas with friends after a race, wearing medals", "size": "tall" },
+    { "type": "entry", "name": "Running", "meta": "Since 2023", "body": "Picked it up after a back injury. Ran the Publix Marathon in February 2024." },
+    { "type": "entry", "name": "Hyrox", "meta": "Denver · Nov 15", "body": "Placed 20th in my age group." },
+    { "type": "entry", "name": "Tennis", "meta": "Newest", "now": true, "body": "Teaching myself." },
+    { "type": "entry", "name": "Pickleball", "meta": "Summer 2026", "body": "Got hooked in New York." }
+  ] },
+  { "id": "underwater", "title": "Underwater", "items": [
+    { "type": "band", "name": "Scuba", "body": "<strong>30+ logged dives.</strong> Open Water first, then Advanced Open Water." },
+    { "type": "dives" }
+  ] },
+  { "id": "camera", "title": "Camera", "items": [
+    { "type": "photo", "image": "photography.jpg", "alt": "Looking up at a tower block, shot by Thomas", "caption": "Shot on my a6400", "size": "tall" },
+    { "type": "entry", "name": "Photography", "meta": "Sony a6400", "body": "It comes with me whenever I travel. I’ve also filmed two travel vlogs with friends." },
+    { "type": "photo", "image": "japan.jpg", "alt": "Thomas in front of a pagoda in Japan", "caption": "Japan" },
+    { "type": "video", "youtubeId": "Te23Sf-TaoE", "body": "One trip, four friends in Banff. Travel vlog on YouTube." }
+  ] }
+]

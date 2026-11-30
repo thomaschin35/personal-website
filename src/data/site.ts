@@ -10,6 +10,8 @@ export const site = {
     instagram: 'https://www.instagram.com/thomas_chin35/',
     resume: '/resume.pdf',
   },
+  /** The "Right now" line on Hobbies (HTML). */
+  now: '<b>Right now:</b> <i>Liebestraum</i> on piano, drums from scratch, and learning tennis',
 } as const;
 
 export const pages = [

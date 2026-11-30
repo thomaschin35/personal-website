@@ -46,4 +46,30 @@ const story = defineCollection({
   }),
 });
 
-export const collections = { projects, work, story };
+const link = z.object({ label: z.string(), url: z.url().optional() });
+const item = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('entry'), name: z.string(), meta: z.string(), now: z.boolean().optional(), body: z.string(), link: link.optional() }),
+  z.object({ type: z.literal('photo'), image: z.string(), alt: z.string(), caption: z.string().optional(), size: z.string().optional() }),
+  z.object({ type: z.literal('video'), youtubeId: z.string(), title: z.string().optional(), body: z.string(), size: z.string().optional() }),
+  z.object({ type: z.literal('band'), name: z.string(), body: z.string() }),
+  z.object({ type: z.literal('dives') }),
+]);
+
+const hobbies = defineCollection({
+  loader: file('src/content/hobbies.json'),
+  schema: z.object({ title: z.string(), items: z.array(item) }),
+});
+
+const dives = defineCollection({
+  loader: file('src/content/dives.json'),
+  schema: z.object({
+    site: z.string(),
+    place: z.string(),
+    date: z.iso.date(),
+    depth: z.number().positive().optional(),
+    time: z.number().positive().optional(),
+    image: z.string().optional(),
+  }),
+});
+
+export const collections = { projects, work, story, hobbies, dives };

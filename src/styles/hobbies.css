@@ -57,3 +57,4 @@
   .band{min-height:240px;padding:18px}.band .nm{font-size:25px}
 }
 @media (prefers-reduced-motion:reduce){.pic img{transition:none}}
+.pic img{height:100%}
