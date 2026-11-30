@@ -1,0 +1,87 @@
+/* Ported from design/story.html, scoped to .journey */
+/* ---------- the globe stage ---------- */
+.journey{position:relative}
+.journey .stage{--gs:min(calc(1vh * 72),760px,88vw);--gtop:76px;position:sticky;top:0;height:calc(1vh * 100);overflow:hidden;z-index:0;pointer-events:none}
+.journey .gw{position:absolute;left:50%;top:var(--gtop);width:var(--gs);height:var(--gs);margin-left:calc(var(--gs) / -2);transform-origin:50% 50%;will-change:transform;pointer-events:auto}
+.journey .gw canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.journey .gw canvas.dragging{cursor:grabbing}
+.journey .gw canvas.hot{cursor:pointer}
+.journey .pulse{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--accent);pointer-events:none;opacity:0;animation:ring 2s var(--ease-out) infinite}
+.journey .pulse.show{opacity:1}
+@keyframes ring{0%{transform:scale(.6);opacity:.95}80%,100%{transform:scale(2.2);opacity:0}}
+.journey .hero{position:absolute;left:0;right:0;top:calc(var(--gtop) + var(--gs) + 14px);text-align:center;padding:0 24px}
+.journey .hero h1{margin:0;font:400 clamp(34px,3.6vw,54px)/1.1 var(--serif);letter-spacing:-0.015em;color:var(--ink);text-wrap:balance}
+.journey .cue{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0 10px;font-size:13px;color:var(--body);pointer-events:auto}
+.journey .cue svg{animation:bob 1.8s var(--ease-in-out) infinite alternate}
+@keyframes bob{to{transform:translateY(3px)}}
+@media (hover:hover) and (pointer:fine){
+.journey .cue:hover{color:var(--ink)}}
+.journey .cue:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.journey .stats{position:absolute;left:0;top:0;width:max-content;margin:0;transform:translateX(-50%);display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:center;white-space:nowrap;font-size:13px;color:var(--body);opacity:0}
+.journey .stats b{font-weight:500;color:var(--ink)}
+.journey .stats i{font-style:normal;color:var(--faint)}
+.journey .gtip{position:fixed;z-index:15;padding:5px 8px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:12px;pointer-events:none;opacity:0;transform:translate(-50%,calc(-100% - 12px));transition:opacity .12s var(--ease-out)}
+.journey .gtip.show{opacity:1}
+.journey .band{display:none}
+/* ---------- chapters ---------- */
+.journey .flow{position:relative;z-index:1;margin-top:calc(1vh * -100);pointer-events:none}
+.journey .intro-pad{height:calc(1vh * 100)}
+.journey .rm-title{display:none}
+.journey .cols{max-width:1180px;margin:0 auto;padding:0 24px}
+.journey .left{max-width:520px;pointer-events:auto}
+.journey .chips{position:absolute;left:0;top:0;transform:translateX(-50%);width:max-content;max-width:var(--cw,560px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 2px;opacity:0;pointer-events:auto}
+.journey .chip{min-width:44px;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--body);font-size:12px;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.journey .chip::after{content:"";position:absolute}
+.journey .chip{position:relative}
+.journey .chip::before{content:"";position:absolute;inset:-6px -2px}
+.journey .chip[aria-current=step]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.journey .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+.journey .chip:not([aria-current=step]):hover{border-color:color-mix(in srgb,var(--ink) 30%,var(--line));color:var(--ink)}}
+.journey .arr{font:400 11px/1 var(--mono);color:var(--faint);padding:0 1px}
+.journey .ch{min-height:calc(1vh * 80);display:flex;align-items:center;scroll-margin-top:96px}
+.journey .card{width:100%;box-sizing:border-box;padding:22px 24px 24px;border-radius:14px;background:var(--card);border:1px solid var(--line);opacity:.45;transition:opacity .35s var(--ease-out),border-color .35s ease}
+.journey .ch.on .card{opacity:1;border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+.journey .ch-h{display:flex;align-items:center;gap:8px;margin:0;font-size:12.5px;color:var(--body)}
+.journey .on-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);transform:scale(0);margin-right:-15px;transition:transform .3s var(--ease-out),margin .3s var(--ease-out)}
+.journey .ch.on .on-dot{transform:scale(1);margin-right:0}
+.journey .ch-t{margin:12px 0 0;font:500 28px/1.2 var(--serif);letter-spacing:-0.01em;color:var(--ink)}
+.journey .ch-m{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--body)}
+.journey .ch-p{margin:14px 0 0;font:400 19px/1.55 var(--serif);color:var(--body);text-wrap:pretty}
+.journey .ph{margin:18px 0 0;aspect-ratio:4/3;border:1px dashed color-mix(in srgb,var(--ink) 22%,transparent);border-radius:10px;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--mute)}
+.journey .ph figcaption{font-size:12px;color:var(--body)}
+.journey .ph img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+/* ---------- finale ---------- */
+.journey .fin{min-height:calc(1vh * 90);display:flex;flex-direction:column;justify-content:center;padding-bottom:calc(1vh * 10)}
+.journey .fin-line{margin:0;font:400 clamp(28px,2.6vw,36px)/1.25 var(--serif);letter-spacing:-0.01em;color:var(--ink);text-wrap:balance}
+.journey .fin-p{margin:18px 0 0;font:400 19px/1.6 var(--serif);color:var(--body);text-wrap:pretty}
+.journey .fin-links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px}
+.journey .more{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:500 14px/1 var(--sans);color:var(--accent)}
+.journey .more em{font-style:normal;display:inline-block;transition:transform .25s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+.journey .more:hover em{transform:translateX(3px)}}
+.journey .more:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+/* ---------- under 900px: globe in a band at the top, chapters below ---------- */
+@media (max-width:899px){
+.journey .stage{z-index:3}
+.journey .band{display:block;position:absolute;left:0;right:0;top:0;height:var(--band,46vh);background:var(--bg);border-bottom:1px solid var(--line);opacity:0}
+.journey .band{height:calc(var(--band,46vh) + 54px)}
+.journey .chips{left:0!important;right:0;top:calc(var(--band,46vh) + 2px)!important;transform:none;width:auto;max-width:none;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:8px 24px 10px}
+.journey .chips::-webkit-scrollbar{display:none}
+.journey .left{max-width:none}
+.journey .ch{min-height:calc(1vh * 70);scroll-margin-top:calc(var(--band,46vh) + 70px)}
+.journey .fin{min-height:calc(1vh * 60)}}
+@media (max-width:599px){
+.journey .stage{--gs:min(70vw,calc(1vh * 60));--gtop:96px}
+.journey .hero h1{font-size:34px}
+.journey .ch-t{font-size:24px}
+.journey .ch-p{font-size:17px}
+.journey .card{padding:18px 18px 20px}}
+/* ---------- reduced motion: no scroll-linked motion ---------- */
+@media (prefers-reduced-motion:reduce){
+.journey .cue svg,.journey .pulse{animation:none}
+.journey .hero{display:none}
+.journey .intro-pad{height:auto;padding-top:120px}
+.journey .rm-title{display:block;margin:0 0 24px;font:400 40px/1.15 var(--serif);letter-spacing:-0.015em;color:var(--ink)}
+.journey .chips,.journey .stats,.journey .band{opacity:1}
+.journey .card,.journey .on-dot{transition:none}}

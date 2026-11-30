@@ -1,6 +1,67 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getStory } from '../data/story';
+import '../styles/story.css';
+
+const { chapters, counters } = await getStory();
+const last = counters[counters.length - 1];
+const coords = (lat: number, lon: number) =>
+  `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? 'N' : 'S'} ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? 'E' : 'W'}`;
+const kmText = last.km.toLocaleString('en-US');
+const laps = (chapters.reduce((s, c) => s + c.km, 0) / 40075).toFixed(1);
+const data = chapters.map((c, i) => ({ c: c.code, t: c.city, lat: c.lat, lon: c.lon, ...counters[i] }));
+const photoIcon = '<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"></rect><circle cx="8.5" cy="9" r="1.6"></circle><path d="M19 15l-4.5-4.5L5 18"></path></svg>';
 ---
-<Base title="My story">
-  <section class="in"><h1 class="ui page-h">My story</h1><p class="ui sub">Coming in Phase 5.</p></section>
+<Base title="My story" width="full" description="Nine stops and five countries, from Kuala Lumpur to Atlanta: Thomas Chin's journey as a third culture kid, on a globe.">
+  <div class="journey" id="top">
+    <div class="stage" id="stage">
+      <div class="band" id="band" aria-hidden="true"></div>
+      <div class="gw" id="gw">
+        <canvas id="globe" role="img" aria-label={`Globe centred on ${chapters[0].city}`}></canvas>
+        <span class="pulse" id="pulse" aria-hidden="true"></span>
+      </div>
+      <div class="hero" id="hero">
+        <h1 class="in" style="--i:1">My journey as a <i>third culture kid</i></h1>
+        <a href="#ch-1" class="cue mono in" style="--i:3" id="cue">Scroll to see <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"></path></svg></a>
+      </div>
+      <p class="stats mono" id="stats" aria-live="off"><span><b id="sMoves">0</b> / {last.moves} moves</span><i aria-hidden="true">·</i><span><b id="sCountries">0</b> / {last.countries} countries</span><i aria-hidden="true">·</i><span><b id="sKm">0</b> km</span></p>
+      <div class="chips" id="chips" role="group" aria-label="The route, one stop per chapter">
+        {chapters.map((c, i) => (
+          <Fragment><button type="button" class="chip mono" data-go={i} aria-label={`Chapter ${i + 1}: ${c.city}`}>{c.code}</button>{i < chapters.length - 1 && <span class="arr" aria-hidden="true">→</span>}</Fragment>
+        ))}
+      </div>
+    </div>
+    <span class="gtip mono" id="gtip" aria-hidden="true"></span>
+
+    <div class="flow">
+      <div class="intro-pad cols" id="introPad"><h1 class="rm-title">My journey as a <i>third culture kid</i></h1></div>
+      <div class="cols">
+        <div class="left">
+          {chapters.map((c, i) => (
+            <article class="ch" id={`ch-${i + 1}`} data-i={i}>
+              <div class="card">
+                <p class="mono ch-h"><span class="on-dot" aria-hidden="true"></span>{String(i + 1).padStart(2, '0')} · {c.code} · {coords(c.lat, c.lon)}</p>
+                <h2 class="ch-t">{c.city}</h2>
+                <p class="mono ch-m">{c.meta}</p>
+                <p class="ch-p">{c.line}</p>
+                <figure class="ph"><Fragment set:html={photoIcon} /><figcaption class="mono">Photo: {c.short}</figcaption></figure>
+              </div>
+            </article>
+          ))}
+          <section class="fin" id="finale" aria-label="Where it all led">
+            <p class="fin-line">{kmText} km, about {laps} times around the Earth, and it all led here.</p>
+            <p class="fin-p">Today I’m finishing my MS in CS (AI) at Georgia Tech, TA-ing machine learning, and building things at the intersection of software and AI.</p>
+            <div class="fin-links ui">
+              <a href="/projects" class="more">See what I build <em>→</em></a>
+              <a href="/hobbies" class="more">What I do for fun <em>→</em></a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script is:inline type="application/json" id="story-data" set:html={JSON.stringify(data)} />
 </Base>
+<script>
+  import '../scripts/story';
+</script>

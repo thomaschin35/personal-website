@@ -80,3 +80,5 @@ html.drain::view-transition-new(root){z-index:1}
 }
 @keyframes fadeout{from{opacity:0}}
 .page-h{margin:0;font-size:31px;font-weight:600;letter-spacing:-0.015em}
+.foot-full{max-width:1180px;margin:0 auto;padding:0 24px 48px}
+.foot-full .foot{margin-top:0}

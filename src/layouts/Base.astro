@@ -59,6 +59,6 @@ const og = new URL('/og.png', site.url).href;
       <slot />
       {footer !== 'none' && width !== 'full' && <Footer linksHidden={footer === 'home'} />}
     </main>
-    {width === 'full' && footer !== 'none' && <slot name="footer"><Footer /></slot>}
+    {width === 'full' && footer !== 'none' && <div class="foot-full"><Footer /></div>}
   </body>
 </html>
