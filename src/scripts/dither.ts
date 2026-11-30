@@ -14,6 +14,8 @@ export interface LumOptions {
   vignette: number;
   /** how much saturated colour is pushed darker */
   saturation: number;
+  /** overall brightness lift before the vignette */
+  lift: number;
 }
 
 /** Draw the image cover-fit into the canvas and return per-pixel luminance (0–1). */
@@ -28,7 +30,7 @@ export function prepLum(ctx: CanvasRenderingContext2D, img: HTMLImageElement, o:
     const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2];
     let l = (0.299 * r + 0.587 * g + 0.114 * b) / 255 - ((Math.max(r, g, b) - Math.min(r, g, b)) / 255) * o.saturation;
     const x = i % W, y = (i / W) | 0, dx = (x - W * 0.5) / W, dy = (y - H * 0.45) / H;
-    l += 0.17 - o.vignette * (dx * dx + dy * dy);
+    l += o.lift - o.vignette * (dx * dx + dy * dy);
     l = Math.pow(clamp(l), 0.9);
     lum[i] = clamp((l - 0.5) * o.contrast + 0.52);
   }
@@ -36,12 +38,12 @@ export function prepLum(ctx: CanvasRenderingContext2D, img: HTMLImageElement, o:
 }
 
 /** Dither luminance into the given tones (dark → light). */
-export function renderTones(lum: Float32Array, W: number, H: number, tones: RGB[]) {
+export function renderTones(lum: Float32Array, W: number, H: number, tones: RGB[], amplitude = 1) {
   const out = new ImageData(W, H), d = out.data, n = tones.length - 1;
   for (let y = 0; y < H; y++)
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
-      const c = tones[Math.min(n, Math.max(0, Math.round(lum[i] * n + threshold(x, y))))];
+      const c = tones[Math.min(n, Math.max(0, Math.round(lum[i] * n + threshold(x, y) * amplitude)))];
       d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; d[i * 4 + 3] = 255;
     }
   return out;

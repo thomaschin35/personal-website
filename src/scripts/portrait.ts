@@ -2,10 +2,14 @@
 import { mount, reducedMotion } from './lifecycle';
 import { ZONES, hex, prepLum, renderTones, expandTones, type RGB, type LumOptions } from './dither';
 
-/* Tuning: the less-grainy pass changes these values. */
+/* Tuning. The mockup started at 320×240, 4 tones and a strong contrast curve;
+   that read as grainy, so the portrait now dithers at roughly one dot per
+   screen pixel with 12 tones (each zone's 4 colours, interpolated) and a
+   gentler curve, so the photo stays recognisable. */
 export const PORTRAIT = {
-  tones: 4,
-  lum: { anchor: 0.3, contrast: 1.3, vignette: 0.5, saturation: 0.14 } satisfies LumOptions,
+  tones: 12,
+  amplitude: 0.7,
+  lum: { anchor: 0.3, contrast: 1.0, vignette: 0.15, saturation: 0.04, lift: 0.051 } satisfies LumOptions,
 };
 
 mount(
@@ -38,7 +42,7 @@ mount(
       depthTxt.textContent = Z.m;
       window.dispatchEvent(new CustomEvent('zonechange', { detail: { zone: z } }));
       if (!lum) return;
-      const out = renderTones(lum, W, H, expandTones(Z.t.map(hex) as RGB[], PORTRAIT.tones));
+      const out = renderTones(lum, W, H, expandTones(Z.t.map(hex) as RGB[], PORTRAIT.tones), PORTRAIT.amplitude);
       cancelAnimationFrame(anim);
       if (reduce || first) { ctx.putImageData(out, 0, 0); return; }
       const t0 = performance.now(), dur = 460; // sweep follows the direction of travel

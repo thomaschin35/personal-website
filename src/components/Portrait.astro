@@ -4,11 +4,11 @@ import headshot from '../assets/headshot.jpg';
 import { ZONES } from '../scripts/dither';
 
 // The canvas only samples the photo, so a small JPEG is enough.
-const src = await getImage({ src: headshot, width: 640, format: 'jpg', quality: 85 });
+const src = await getImage({ src: headshot, width: 640, height: 480, format: 'jpg', quality: 88 });
 ---
 <figure class="in" style="--i:1;margin:0">
   <div class="frame" id="frame">
-    <canvas id="cv" width="320" height="240" role="img" aria-label="Portrait of Thomas Chin, drawn as a dithered image" data-src={src.src}></canvas>
+    <canvas id="cv" width="640" height="480" role="img" aria-label="Portrait of Thomas Chin on a lakeside dock, drawn as a dithered image" data-src={src.src}></canvas>
     <div class="gauge" role="group" aria-label="Portrait depth" id="gauge">
       <span class="marker" id="marker" aria-hidden="true"></span>
       {ZONES.map((z) => (
