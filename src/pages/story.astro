@@ -21,7 +21,7 @@ const photoFor = (name?: string) => {
 };
 const photoIcon = '<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"></rect><circle cx="8.5" cy="9" r="1.6"></circle><path d="M19 15l-4.5-4.5L5 18"></path></svg>';
 ---
-<Base title="My story" width="full" description="Nine stops and five countries, from Kuala Lumpur to Atlanta: Thomas Chin's journey as a third culture kid, on a globe.">
+<Base title="My story" width="full" description="Where is Thomas Chin from? Nine stops across five countries, from Kuala Lumpur to Atlanta, traced on a globe.">
   <div class="journey" id="top">
     <div class="stage" id="stage">
       <div class="band" id="band" aria-hidden="true"></div>
@@ -30,8 +30,9 @@ const photoIcon = '<svg width="22" height="22" viewBox="0 0 22 22" fill="none" s
         <span class="pulse" id="pulse" aria-hidden="true"></span>
       </div>
       <div class="hero" id="hero">
-        <h1 class="in" style="--i:1">My journey as a <i>third culture kid</i></h1>
-        <a href="#ch-1" class="cue mono in" style="--i:3" id="cue">Scroll to see <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"></path></svg></a>
+        <h1 class="in" style="--i:1">So, where are you <i>from</i>?</h1>
+        <p class="hero-sub in" style="--i:2">I’m a third culture kid, so the long answer takes nine stops.</p>
+        <a href="#ch-1" class="cue mono in" style="--i:3" id="cue">Start in Kuala Lumpur <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"></path></svg></a>
       </div>
       <p class="stats mono" id="stats" aria-live="off"><span><b id="sMoves">0</b> / {last.moves} moves</span><i aria-hidden="true">·</i><span><b id="sCountries">0</b> / {last.countries} countries</span><i aria-hidden="true">·</i><span><b id="sKm">0</b> km</span></p>
       <div class="chips" id="chips" role="group" aria-label="The route, one stop per chapter">
@@ -43,7 +44,7 @@ const photoIcon = '<svg width="22" height="22" viewBox="0 0 22 22" fill="none" s
     <span class="gtip mono" id="gtip" aria-hidden="true"></span>
 
     <div class="flow">
-      <div class="intro-pad cols" id="introPad"><h1 class="rm-title">My journey as a <i>third culture kid</i></h1></div>
+      <div class="intro-pad cols" id="introPad"><h1 class="rm-title">So, where are you <i>from</i>?</h1><p class="rm-sub">I’m a third culture kid, so the long answer takes nine stops.</p></div>
       <div class="cols">
         <div class="left">
           {chapters.map((c, i) => (
@@ -59,9 +60,10 @@ const photoIcon = '<svg width="22" height="22" viewBox="0 0 22 22" fill="none" s
               </div>
             </article>
           ))}
-          <section class="fin" id="finale" aria-label="Where it all led">
-            <p class="fin-line">{kmText} km, about {laps} times around the Earth, and it all led here.</p>
-            <p class="fin-p">Today I’m finishing my MS in CS (AI) at Georgia Tech, TA-ing machine learning, and building things at the intersection of software and AI.</p>
+          <section class="fin" id="finale" aria-label="Where I’m from">
+            <p class="fin-line">So, where am I from? Wherever my parents and family are.</p>
+            <p class="fin-p">After years without one place to call home, the only home I can really point to is the people I feel closest to. Home has become more of a feeling than a place.</p>
+            <p class="fin-km mono">{kmText} km, about {laps} times around the Earth</p>
             <div class="fin-links ui">
               <a href="/projects" class="more">See what I build <em>→</em></a>
               <a href="/hobbies" class="more">What I do for fun <em>→</em></a>

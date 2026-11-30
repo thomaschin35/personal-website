@@ -11,6 +11,7 @@
 @keyframes ring{0%{transform:scale(.6);opacity:.95}80%,100%{transform:scale(2.2);opacity:0}}
 .journey .hero{position:absolute;left:0;right:0;top:calc(var(--gtop) + var(--gs) + 14px);text-align:center;padding:0 24px}
 .journey .hero h1{margin:0;font:400 clamp(34px,3.6vw,54px)/1.1 var(--serif);letter-spacing:-0.015em;color:var(--ink);text-wrap:balance}
+.journey .hero-sub{margin:12px auto 0;max-width:34ch;font:400 19px/1.5 var(--serif);color:var(--body);text-wrap:balance}
 .journey .cue{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0 10px;font-size:13px;color:var(--body);pointer-events:auto}
 .journey .cue svg{animation:bob 1.8s var(--ease-in-out) infinite alternate}
 @keyframes bob{to{transform:translateY(3px)}}
@@ -26,7 +27,7 @@
 /* ---------- chapters ---------- */
 .journey .flow{position:relative;z-index:1;margin-top:calc(1vh * -100);pointer-events:none}
 .journey .intro-pad{height:calc(1vh * 100)}
-.journey .rm-title{display:none}
+.journey .rm-title,.journey .rm-sub{display:none}
 .journey .cols{max-width:1180px;margin:0 auto;padding:0 24px}
 .journey .left{max-width:520px;pointer-events:auto}
 .journey .chips{position:absolute;left:0;top:0;transform:translateX(-50%);width:max-content;max-width:var(--cw,560px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 2px;opacity:0;pointer-events:auto}
@@ -55,6 +56,7 @@
 .journey .fin{min-height:calc(1vh * 90);display:flex;flex-direction:column;justify-content:center;padding-bottom:calc(1vh * 10)}
 .journey .fin-line{margin:0;font:400 clamp(28px,2.6vw,36px)/1.25 var(--serif);letter-spacing:-0.01em;color:var(--ink);text-wrap:balance}
 .journey .fin-p{margin:18px 0 0;font:400 19px/1.6 var(--serif);color:var(--body);text-wrap:pretty}
+.journey .fin-km{margin:18px 0 0;font-size:12.5px;color:var(--mute)}
 .journey .fin-links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px}
 .journey .more{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:500 14px/1 var(--sans);color:var(--accent)}
 .journey .more em{font-style:normal;display:inline-block;transition:transform .25s var(--ease-out)}
@@ -82,7 +84,8 @@
 .journey .cue svg,.journey .pulse{animation:none}
 .journey .hero{display:none}
 .journey .intro-pad{height:auto;padding-top:120px}
-.journey .rm-title{display:block;margin:0 0 24px;font:400 40px/1.15 var(--serif);letter-spacing:-0.015em;color:var(--ink)}
+.journey .rm-title{display:block;margin:0 0 12px;font:400 40px/1.15 var(--serif);letter-spacing:-0.015em;color:var(--ink)}
+.journey .rm-sub{display:block;margin:0 0 24px;font:400 19px/1.5 var(--serif);color:var(--body)}
 .journey .chips,.journey .stats,.journey .band{opacity:1}
 .journey .card,.journey .on-dot{transition:none}}
 .journey .ph.has-photo{border:0;display:block;overflow:hidden}

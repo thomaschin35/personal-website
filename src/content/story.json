@@ -9,7 +9,7 @@
   "country": "MY",
   "km": 0,
   "meta": "~1 year · born here",
-  "line": "Where it all started: a Malaysian kid in a city that mixes Malay, Chinese and Indian culture on every street."
+  "line": "Born here, so I don’t remember much of it. It’s still the city I mean when I say home town."
  },
  {
   "id": "ch-2",
@@ -21,7 +21,7 @@
   "country": "CN",
   "km": 4731,
   "meta": "~1–2 years · age ~1–2 · +4,731 km",
-  "line": "My first move, before I could even remember it: a far corner of China, a long way from the tropics."
+  "line": "I was very young here. This stop lives mostly as a line on the map."
  },
  {
   "id": "ch-3",
@@ -33,7 +33,7 @@
   "country": "US",
   "km": 11827,
   "meta": "~2 years · age ~3–5 · +11,827 km",
-  "line": "My first taste of America: big roads, big portions, and my first words of English."
+  "line": "I started learning English here, at a British school, and we rode out Hurricane Ike. The memories that stuck are smaller ones, like walks by the lakes and learning to play my first video game, a Bionicle one."
  },
  {
   "id": "ch-4",
@@ -45,7 +45,7 @@
   "country": "RU",
   "km": 10186,
   "meta": "10 months · age ~5 · +10,186 km",
-  "line": "I didn’t know snow was an everyday thing until Tyumen. It snowed almost every day, and the sun barely showed up."
+  "line": "Super, super cold, with so much snow that my dad, my brother and I built a huge tunnel through it. My school had fewer than 20 people, and hardly anyone there spoke English."
  },
  {
   "id": "ch-5",
@@ -57,7 +57,7 @@
   "country": "MY",
   "km": 6794,
   "meta": "~3 years · age ~6–8 · +6,794 km",
-  "line": "Back home, and back to the heat, the hawker food and the family I’d only visited between moves."
+  "line": "Back in my home town, and back at a British school. Learning Malay made me feel more in tune with my own culture. I learned to swim here too, and I still remember all the roti canai I ate."
  },
  {
   "id": "ch-6",
@@ -69,7 +69,7 @@
   "country": "NG",
   "km": 10884,
   "meta": "3rd → mid-5th grade · age ~8–11 · +10,884 km",
-  "line": "The biggest culture shock of my life: a new language rhythm, new food and new rules. Lagos taught me to adapt fast."
+  "line": "My first American school. I got incredibly tan and picked up Pidgin. When the Ebola outbreak reached Lagos, school stopped from August to October, and I did my lessons online from home."
  },
  {
   "id": "ch-7",
@@ -81,7 +81,7 @@
   "country": "CN",
   "km": 11455,
   "meta": "mid-5th → 7th grade · age ~11–13 · +11,455 km",
-  "line": "China’s school system pushed me harder than anything before, on top of switching back and forth between UK- and US-style schooling."
+  "line": "The air was so bad that I wore a mask everywhere, years before COVID. I swam more competitively and got back in touch with Chinese, speaking it far more than before. I made great friends here, and leaving was really rough."
  },
  {
   "id": "ch-8",
@@ -93,7 +93,7 @@
   "country": "US",
   "km": 11602,
   "meta": "8th → 12th grade · age ~13–18 · +11,602 km",
-  "line": "Finally staying put long enough to put down roots: high school, friends, sports, and my first lines of code."
+  "line": "High school, and the stretch that shaped me most. I did the IB at an international school and started taking school and sports more seriously, with more music too. COVID began while I was here. So did a freeze that shut school for two weeks while friends’ pipes burst all over town."
  },
  {
   "id": "ch-9",
@@ -105,6 +105,6 @@
   "country": "US",
   "km": 1128,
   "meta": "Georgia Tech · BS CS ’25 · MS CS (AI) ’26 · +1,128 km",
-  "line": "Where the route lands, for now: computer science, teaching ML, and internships at JPMorgan Chase and Datadog."
+  "line": "College is where I started to understand myself better, what I value and what I believe. I’ve made lifelong friends here and kept growing in a lot of parts of my life."
  }
 ]
