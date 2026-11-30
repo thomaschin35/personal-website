@@ -250,10 +250,10 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.6"/><rect x="11" y="3" width="6" height="6" rx="1.6"/><rect x="3" y="11" width="6" height="6" rx="1.6"/><rect x="11" y="11" width="6" height="6" rx="3"/></svg>
     <span class="tip">Projects</span>
   </button>
-  <button class="tab" data-page="story" aria-label="My story">
+  <a class="tab" href="Story.dc.html" aria-label="My story">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2.2 2 2.2 12 0 14M10 3c-2.2 2-2.2 12 0 14"/></svg>
     <span class="tip">My story</span>
-  </button>
+  </a>
   <button class="tab" data-page="hobbies" aria-label="Hobbies">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 8c1.9-1.6 3.6-1.6 5 0s3.1 1.6 5 0 3.6-1.6 5 0M2.5 13c1.9-1.6 3.6-1.6 5 0s3.1 1.6 5 0 3.6-1.6 5 0"/></svg>
     <span class="tip">Hobbies</span>
@@ -307,7 +307,7 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
       <a href="#" class="row" data-go="projects" data-k="solar"><span class="co">Solar Sight</span><span class="swap"><span class="rl">Solar viability map</span><span class="fx">Which parts of Georgia suit solar</span></span><span class="yr">Web</span></a>
     </section>
 
-    <a href="#" class="story in" style="--i:5" data-go="story"><span class="route" aria-label="Kuala Lumpur, Beijing, Lagos, Tyumen, Houston, Atlanta"><b style="--i: 0">KUL</b>→<b style="--i: 1">PEK</b>→<b style="--i: 2">LOS</b>→<b style="--i: 3">TJM</b>→<b style="--i: 4">IAH</b>→<b style="--i: 5">ATL</b></span>
+    <a href="Story.dc.html" class="story in" style="--i:5"><span class="route" aria-label="Kuala Lumpur, Beijing, Lagos, Tyumen, Houston, Atlanta"><b style="--i: 0">KUL</b>→<b style="--i: 1">PEK</b>→<b style="--i: 2">LOS</b>→<b style="--i: 3">TJM</b>→<b style="--i: 4">IAH</b>→<b style="--i: 5">ATL</b></span>
       <span style="display: block; margin-top: 12px; font-family: &quot;Source Serif 4&quot;, Georgia, serif; font-size: 21px; line-height: 1.4; color: var(--ink)">It's <span class="mono clock" id="atl">--:--</span> here in Atlanta and <span class="mono clock" id="kul">--:--</span> in Kuala Lumpur, where I was born.&nbsp;</span>
       <span class="go">Read my story <em>→</em></span>
     </a>
@@ -338,12 +338,6 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
     </div>
   </div>
 
-  <!-- placeholders so the nav can be felt -->
-  <div class="page" id="story" hidden>
-    <h1 class="ui" style="margin:0;font-size:31px;font-weight:600">My story</h1>
-    <p class="ui sub">KUL → PEK → LOS → TJM → IAH → ATL</p>
-    <p class="p" style="margin-top:32px">This page gets designed next.</p>
-  </div>
   <div class="page" id="hobbies" hidden>
     <header class="hb-head">
       <h1 class="ui" style="margin:0;font-size:31px;font-weight:600;letter-spacing:-0.015em">Hobbies</h1>
@@ -540,7 +534,7 @@ function descend(){const c=band.getContext('2d'),H=band.height;
 new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){descend();io.disconnect()}},{threshold:.35}).observe(band);
 
 /* ---------- nav: sliding tile + page swap ---------- */
-const tabs=[...document.querySelectorAll('.tab')],blob=document.getElementById('blob');
+const tabs=[...document.querySelectorAll('.tab[data-page]')],blob=document.getElementById('blob');
 function show(id){
   tabs.forEach((t,i)=>{const on=t.dataset.page===id;if(on){t.setAttribute('aria-current','page');blob.style.transform='translateX('+(t.offsetLeft-4)+'px)'}else t.removeAttribute('aria-current')});
   document.querySelectorAll('.page').forEach(p=>{const on=p.id===id;p.hidden=!on;p.classList.toggle('enter',on)});
@@ -548,6 +542,8 @@ function show(id){
   window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 }
 tabs.forEach(t=>t.onclick=()=>show(t.dataset.page));
+/* arriving from the Story board: Dive.dc.html#projects or #hobbies opens that tab */
+const fromHash=location.hash.slice(1);if(['projects','hobbies'].includes(fromHash)){show(fromHash);window.scrollTo(0,0)}
 document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();if(el.dataset.k)pick(el.dataset.k,true);show(el.dataset.go)}));
 
 /* ---------- two clocks ---------- */
