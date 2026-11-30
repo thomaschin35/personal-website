@@ -38,7 +38,7 @@ mount(
     let land: number[][] = [], GS = 600, DPR = 1;
     const cam = { lat: CH[0].lat, lon: CH[0].lon, z: 1 };
     let target = { lat: CH[0].lat, lon: CH[0].lon, z: 1 };
-    let active = -1, drawn = 0, arcT = 1, arcIdx = -1, showAll = false;
+    let active = -1, drawn = 0, arcT = 1, arcIdx = -1, showAll = false, lapped = false;
     const vec = (lat: number, lon: number): V3 => { const a = lat * D2R, b = lon * D2R; return [Math.cos(a) * Math.cos(b), Math.cos(a) * Math.sin(b), Math.sin(a)]; };
     const ll = (v: V3) => [Math.asin(Math.max(-1, Math.min(1, v[2]))) / D2R, Math.atan2(v[1], v[0]) / D2R];
     function slerp(a: V3, b: V3, t: number): V3 {
@@ -109,7 +109,7 @@ mount(
         ctx.beginPath(); ctx.arc(X, Y, 3.2, 0, Math.PI * 2); ctx.fill(); hits.push({ i, X, Y });
       }
       /* the current city's ring is a CSS animation, so the canvas can sit still */
-      const cur = showAll ? -1 : Math.max(0, active), cp = cur >= 0 ? pr(CH[cur].lat * D2R, CH[cur].lon * D2R) : null;
+      const cur = showAll ? CH.length - 1 : Math.max(0, active), cp = cur >= 0 ? pr(CH[cur].lat * D2R, CH[cur].lon * D2R) : null;
       const ringOn = !!cp && cp[2] > 0.05 && !(arcIdx === cur - 1 && arcT < 1);
       pulse.classList.toggle('show', ringOn);
       if (ringOn && cp) { pulse.style.left = c + R * cp[0] + 'px'; pulse.style.top = c - R * cp[1] + 'px'; }
@@ -122,8 +122,8 @@ mount(
     let lastT = 0, visible = true, idle = true, returnT = 0;
     const easeIO = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const wrap = (d: number) => (((d % 360) + 540) % 360) - 180;
-    function tweenTo(to: typeof cam, dur: number, then?: () => void) {
-      const from = { ...cam }, dl = wrap(to.lon - from.lon);
+    function tweenTo(to: typeof cam, dur: number, then?: () => void, lap = false) {
+      const from = { ...cam }, dl = wrap(to.lon - from.lon) + (lap ? 360 : 0);
       if (reduce || dur <= 0) { Object.assign(cam, { lat: to.lat, lon: from.lon + dl, z: to.z }); tw = null; then?.(); kick(); return; }
       tw = { from, dl, to, t0: performance.now(), dur, then }; kick();
     }
@@ -215,7 +215,8 @@ mount(
       active = CH.length; showAll = true; arcIdx = -1; arcT = 1; drawn = ARCS.length; arts.forEach((a) => a.classList.remove('on'));
       chips.forEach((b) => b.removeAttribute('aria-current')); setCounters(CH.length - 1);
       cv.setAttribute('aria-label', `Globe showing the whole route, from ${CH[0].t} to ${CH[CH.length - 1].t}`);
-      target = { lat: 30, lon: 40, z: 0.85 }; tweenTo(target, reduce ? 0 : 1400);
+      const L = CH[CH.length - 1]; target = { lat: L.lat - 4, lon: L.lon + 12, z: 0.86 };
+      if (reduce) tweenTo(target, 0); else { tweenTo(target, lapped ? 1200 : 4200, undefined, !lapped); lapped = true; }
     }
     const io = new IntersectionObserver((es) => {
       es.forEach((e) => {
@@ -227,15 +228,17 @@ mount(
 
     /* ---------- scroll: the globe moves aside over the first screen ---------- */
     const hero = $('hero'), stats = $('stats'), chipsEl = $('chips'), band = $('band'), cue = $('cue'), leftCol = document.querySelector<HTMLElement>('.journey .left')!;
-    let geo = { tx: 0, ty: 0, sc: 1, cx: 0, cy: 0, fr: 0 };
+    const journey = stage.parentElement!, finLine = document.querySelector<HTMLElement>('.journey .fin-line')!;
+    let geo = { tx: 0, ty: 0, sc: 1, cx: 0, cy: 0, fr: 0 }, bandB = 0;
     function layout() {
       size();
       const W = innerWidth, H = Math.min(innerHeight, 1000), narrow = W < 900, gtop = gw.offsetTop, c0 = gtop + GS / 2;
       if (narrow) {
-        const fs = Math.min(GS, H * 0.34, W * 0.8), sc = fs / GS, bandH = Math.round(fs + 122);
+        const fs = Math.min(GS, H * 0.26, W * 0.7), sc = fs / GS, bandH = Math.round(fs + 122);
         geo = { tx: 0, ty: 18 + 56 + fs / 2 - c0, sc, cx: W / 2, cy: 18 + 56 + fs / 2, fr: fs / 2 };
-        stage.style.setProperty('--band', bandH + 'px');
+        journey.style.setProperty('--band', bandH + 'px'); bandB = bandH + 54;
       } else {
+        bandB = 0;
         const lr = leftCol.getBoundingClientRect().right, room = W - lr - 48, fs = Math.min(GS * 0.74, room, H * 0.66), sc = fs / GS;
         const cx = Math.max(W / 2 + 0.24 * W, lr + 24 + fs / 2 + 10), cx2 = Math.min(cx, W - 24 - fs / 2);
         geo = { tx: cx2 - W / 2, ty: H / 2 - 30 - c0, sc, cx: cx2, cy: H / 2 - 30, fr: fs / 2 };
@@ -252,6 +255,8 @@ mount(
       hero.style.opacity = String(Math.max(0, 1 - p * 2)); hero.style.visibility = p >= 0.5 ? 'hidden' : 'visible';
       cue.style.opacity = scrollY > 40 ? '0' : '1';
       const late = String(Math.max(0, Math.min(1, (p - 0.6) / 0.4))); stats.style.opacity = late; chipsEl.style.opacity = late; band.style.opacity = late;
+      const k = bandB ? Math.max(0, Math.min(1, (bandB + 24 - finLine.getBoundingClientRect().top) / 160)) : 0;
+      stage.style.opacity = k ? String(1 - k) : ''; stage.style.visibility = k >= 1 ? 'hidden' : '';
       idle = p < 0.05; if (idle) kick();
     }
     on(window, 'scroll', onScroll, { passive: true });
@@ -259,7 +264,13 @@ mount(
     on(window, 'themechange', () => { readColors(); draw(); });
 
     /* ---------- land dots ---------- */
-    loadLand().then((a) => { if (signal.aborted) return; land = a; draw(); });
+    /* if the map dots fail, the rim, arcs and cities still draw; try again a couple of times and when back online */
+    const getLand = (tries = 0): void => void loadLand().then((a) => {
+      if (signal.aborted) return;
+      if (a.length) { land = a; draw(); } else if (tries < 2) setTimeout(() => getLand(tries + 1), 3000);
+    });
+    getLand();
+    on(window, 'online', () => { if (!land.length) getLand(2); });
 
     readColors();
     layout();

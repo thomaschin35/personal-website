@@ -3,6 +3,5 @@
   { "id": "gt-ta", "org": "Georgia Tech", "url": "https://www.gatech.edu/", "role": "ML Graduate Teaching Assistant", "result": "Weekly sessions for 100+ students", "years": "2025–" },
   { "id": "jpmc-2025", "org": "JPMorgan Chase", "url": "https://www.jpmorganchase.com/", "role": "Software Engineer Intern", "result": "Test data platform, 70% faster setup", "years": "2025" },
   { "id": "jpmc-2024", "org": "JPMorgan Chase", "url": "https://www.jpmorganchase.com/", "role": "Software Engineer Intern", "result": "Checks across 1,000+ AWS accounts", "years": "2024" },
-  { "id": "uh", "org": "Univ. of Houston", "url": "https://www.uh.edu/", "role": "Summer Research Intern", "result": "Deep Q-Networks rerouting traffic", "years": "2023" },
-  { "id": "gtia", "org": "Intl. Ambassadors", "role": "President · EVP · VP External", "result": "Support for 9,000+ intl. students", "years": "2022–" }
+  { "id": "uh", "org": "Univ. of Houston", "url": "https://www.uh.edu/", "role": "Summer Research Intern", "result": "Deep Q-Networks rerouting traffic", "years": "2023" }
 ]

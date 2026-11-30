@@ -6,7 +6,7 @@ import { ordered } from '../data/content';
 import { site } from '../data/site';
 import '../styles/hobbies.css';
 
-const sections = (await ordered('hobbies')).map((s) => s.data);
+const sections = (await ordered('hobbies')).map((s) => ({ ...s.data, id: s.id }));
 const firstPhoto = sections.flatMap((s) => s.items).find((i) => i.type === 'photo');
 const dives = (await getCollection('dives')).map((d) => d.data).sort((a, b) => a.date.localeCompare(b.date));
 ---
@@ -18,7 +18,7 @@ const dives = (await getCollection('dives')).map((d) => d.data).sort((a, b) => a
   </header>
   <div id="hbBody">
     {sections.map((s, i) => (
-      <section class="hb-sec in" style={`--i:${i + 1}`} aria-labelledby={`hb-${i}`}>
+      <section class="hb-sec in" id={s.id} style={`--i:${i + 1}`} aria-labelledby={`hb-${i}`}>
         <h2 class="h" id={`hb-${i}`}>{s.title}</h2>
         <div class="hb-grid">{s.items.map((item) => <HobbyItem item={item} dives={dives} priority={item === firstPhoto} />)}</div>
       </section>

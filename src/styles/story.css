@@ -39,17 +39,26 @@
 .journey .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (hover:hover) and (pointer:fine){
 .journey .chip:not([aria-current=step]):hover{border-color:color-mix(in srgb,var(--ink) 30%,var(--line));color:var(--ink)}}
-.journey .arr{font:400 11px/1 var(--mono);color:var(--faint);padding:0 1px}
-.journey .ch{min-height:calc(1vh * 80);display:flex;align-items:center;scroll-margin-top:96px}
-.journey .card{width:100%;box-sizing:border-box;padding:22px 24px 24px;border-radius:14px;background:var(--card);border:1px solid var(--line);opacity:.8;transition:opacity .35s var(--ease-out),border-color .35s ease}
-.journey .ch.on .card{opacity:1;border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
-.journey .ch-h{display:flex;align-items:center;gap:8px;margin:0;font-size:12.5px;color:var(--body)}
-.journey .on-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);transform:scale(0);margin-right:-15px;transition:transform .3s var(--ease-out),margin .3s var(--ease-out)}
-.journey .ch.on .on-dot{transform:scale(1);margin-right:0}
-.journey .ch-t{margin:12px 0 0;font:500 28px/1.2 var(--serif);letter-spacing:-0.01em;color:var(--ink)}
-.journey .ch-m{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--body)}
+.journey .arr{font:400 11px/1 var(--mono);color:var(--mute);padding:0 1px}
+.journey .ch{min-height:calc(1vh * 80);display:flex;align-items:center;padding:32px 0;scroll-margin-top:96px}
+.journey .card{width:100%;box-sizing:border-box;padding:22px 24px 24px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:border-color .35s ease}
+.journey .ch.on .card{border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+/* the chapter in focus: its photo comes up to full strength and a dot marks it in the card's margin */
+.journey .ph img{opacity:.78;transition:opacity .35s var(--ease-out)}
+.journey .ch.on .ph img{opacity:1}
+.journey .ch-t{position:relative;margin:0;font:500 28px/1.2 var(--serif);letter-spacing:-0.01em;color:var(--ink)}
+.journey .on-dot{position:absolute;left:-15px;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:0;transform:scale(.5);transition:transform .25s var(--ease-out),opacity .25s var(--ease-out)}
+.journey .ch.on .on-dot{opacity:1;transform:none}
+.journey .ch-m{display:flex;flex-wrap:wrap;gap:2px 7px;margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--body)}
+/* the dot trails each item, so a wrapped line never starts with one */
+.journey .ch-m span:not(:last-child)::after{content:"·";margin-left:7px;color:var(--mute)}
+.journey .ch-m .code{color:var(--ink)}
+.journey .ch-m .again{color:var(--accent)}
 .journey .ch-p{margin:14px 0 0;font:400 19px/1.55 var(--serif);color:var(--body);text-wrap:pretty}
-.journey .ph{margin:18px 0 0;aspect-ratio:4/3;border-radius:10px;overflow:hidden}
+.journey .ph{margin:18px 0 0;border-radius:10px;overflow:hidden;background:var(--line)}
+/* portrait shots crop to 4:3, kept low where the people usually are */
+.journey .ph.tall{aspect-ratio:4/3}
+.journey .ph.tall img{object-position:50% 88%}
 .journey .ph img{display:block;width:100%;height:100%;object-fit:cover}
 /* ---------- finale ---------- */
 .journey .fin{min-height:calc(1vh * 90);display:flex;flex-direction:column;justify-content:center;padding-bottom:calc(1vh * 10)}
@@ -77,7 +86,8 @@
 .journey .hero h1{font-size:34px}
 .journey .ch-t{font-size:24px}
 .journey .ch-p{font-size:17px}
-.journey .card{padding:18px 18px 20px}}
+.journey .card{padding:18px 18px 20px}
+.journey .on-dot{left:-12px}}
 /* ---------- reduced motion: no scroll-linked motion ---------- */
 @media (prefers-reduced-motion:reduce){
 .journey .cue svg,.journey .pulse{animation:none}
@@ -86,4 +96,4 @@
 .journey .rm-title{display:block;margin:0 0 12px;font:400 40px/1.15 var(--serif);letter-spacing:-0.015em;color:var(--ink)}
 .journey .rm-sub{display:block;margin:0 0 24px;font:400 19px/1.5 var(--serif);color:var(--body)}
 .journey .chips,.journey .stats,.journey .band{opacity:1}
-.journey .card,.journey .on-dot{transition:none}}
+.journey .card,.journey .on-dot,.journey .ph img{transition:none}}

@@ -19,9 +19,13 @@ const { title, description = site.description, width = 'narrow', footer = 'links
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const og = new URL('/og.png', site.url).href;
+/* between pages the old page fades out over the new one, whose own entrance stagger then plays */
+const out = { name: 'page-out', duration: '160ms', easing: 'cubic-bezier(0.23,1,0.32,1)', fillMode: 'both' };
+const hold = { name: 'page-hold', duration: '160ms', fillMode: 'both' };
+const pageFade = { forwards: { old: out, new: hold }, backwards: { old: out, new: hold } };
 ---
 <!doctype html>
-<html lang="en" transition:animate="none">
+<html lang="en" transition:animate={pageFade}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />

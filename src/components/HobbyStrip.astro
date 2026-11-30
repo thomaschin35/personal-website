@@ -1,0 +1,38 @@
+---
+import { getImage } from 'astro:assets';
+import piano from '../assets/hobbies/piano.jpg';
+import volley from '../assets/hobbies/volley.jpg';
+import marathon from '../assets/hobbies/marathon.jpg';
+import photography from '../assets/hobbies/photography.jpg';
+
+/* Five things off the clock, each a tile dithered in the portrait's current
+   depth zone. Hovering drains the dither to show the real photo.
+   Facts come from src/content/hobbies.json; links go to that section. */
+const tiles = [
+  { name: 'Piano', fact: 'Learning Liebestraum', href: '/hobbies#music', img: piano, anchor: 0.35 },
+  { name: 'Volleyball', fact: 'Outside hitter', href: '/hobbies#sports', img: volley, anchor: 0.3 },
+  { name: 'Running', fact: 'Publix Marathon ’24', href: '/hobbies#sports', img: marathon, anchor: 0.3 },
+  { name: 'Scuba', fact: '30+ logged dives', href: '/hobbies#underwater' },
+  { name: 'Photography', fact: 'Sony a6400', href: '/hobbies#camera', img: photography, anchor: 0.4 },
+];
+const srcs = await Promise.all(
+  tiles.map((t) => (t.img ? getImage({ src: t.img, width: 360, format: 'jpg', quality: 80 }) : null)),
+);
+---
+<ul class="hs" id="hobbyStrip" role="list">
+  {tiles.map((t, i) => (
+    <li>
+      <a class="hs-t" href={t.href}>
+        <span class={`hs-ph${srcs[i] ? '' : ' deep'}`}>
+          {srcs[i] && <img src={srcs[i]!.src} alt="" loading="lazy" decoding="async" style={`object-position:50% ${t.anchor! * 100}%`} />}
+          <canvas aria-hidden="true" data-src={srcs[i]?.src} data-anchor={t.anchor}></canvas>
+        </span>
+        <span class="hs-n">{t.name}</span>
+        <span class="hs-f">{t.fact}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+<script>
+  import '../scripts/strip';
+</script>

@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Portrait from '../components/Portrait.astro';
 import Row from '../components/Row.astro';
 import StoryTeaser from '../components/StoryTeaser.astro';
+import HobbyStrip from '../components/HobbyStrip.astro';
 import { site } from '../data/site';
 import '../styles/home.css';
 
@@ -29,11 +30,16 @@ const c = site.contacts;
   </section>
 
   <section class="in" style="--i:3;margin-top:44px">
-    <h2 class="h">Work <span aria-hidden="true">hover for the result</span></h2>
+    <h2 class="h">Off the clock <a href="/hobbies" class="more">All hobbies <em>→</em></a></h2>
+    <HobbyStrip />
+  </section>
+
+  <section class="in" style="--i:4;margin-top:44px">
+    <h2 class="h">Work <span class="hint" aria-hidden="true">hover for the result</span></h2>
     {work.map((w) => <Row href={w.url} name={w.org} role={w.role} result={w.result} end={w.years} external />)}
   </section>
 
-  <section class="in" style="--i:4;margin-top:40px">
+  <section class="in" style="--i:5;margin-top:40px">
     <h2 class="h">Made <a href="/projects" class="more">All {total} projects <em>→</em></a></h2>
     {projects.map((p) => (
       <Row href={`/projects#${p.id}`} name={p.data.short ?? p.data.name} role={p.data.featured!.role} result={p.data.featured!.result} end={p.data.featuredTag ?? p.data.tag} />
@@ -42,7 +48,7 @@ const c = site.contacts;
 
   <StoryTeaser />
 
-  <section class="in" style="--i:6;margin-top:44px">
+  <section class="in" style="--i:7;margin-top:44px">
     <h2 class="h">Elsewhere</h2>
     <p class="p" style="margin:0;line-height:2">— GitHub: <a href={c.github} class="a">thomaschin35</a><br />— LinkedIn: <a href={c.linkedin} class="a">/in/thomaschin35</a><br />— Instagram: <a href={c.instagram} class="a">@thomas_chin35</a><br />— Email: <a href={c.email} class="a">say hi</a><br />— Resume: <a href={c.resume} class="a">PDF</a></p>
   </section>

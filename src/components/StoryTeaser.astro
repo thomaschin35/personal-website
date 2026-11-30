@@ -2,7 +2,7 @@
 import { getStory } from '../data/story';
 const { chapters } = await getStory();
 ---
-<a href="/story" class="story in" style="--i:5">
+<a href="/story" class="story in" style="--i:6">
   <span class="route" aria-label={chapters.map((c) => c.short).join(', ')}>
     {chapters.map((c, i) => <Fragment>{i > 0 && '→'}<b style={`--i:${i}`}>{c.code}</b></Fragment>)}
   </span>

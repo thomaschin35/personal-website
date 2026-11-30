@@ -1,6 +1,6 @@
 /* Home: the dithered portrait and its depth gauge, ported from design/dive.html. */
 import { mount, reducedMotion } from './lifecycle';
-import { ZONES, hex, prepLum, renderTones, expandTones, type RGB, type LumOptions } from './dither';
+import { ZONES, hex, prepLum, renderTones, expandTones, fitCanvas, type RGB, type LumOptions } from './dither';
 
 /* Tuning. The mockup started at 320×240, 4 tones and a strong contrast curve;
    that read as grainy, so the portrait now dithers at roughly one dot per
@@ -18,7 +18,7 @@ mount(
     const root = document.documentElement;
     const cv = document.getElementById('cv') as HTMLCanvasElement;
     const ctx = cv.getContext('2d', { willReadFrequently: true })!;
-    const W = cv.width, H = cv.height;
+    let W = cv.width, H = cv.height;
     const frame = document.getElementById('frame')!;
     const gauge = document.getElementById('gauge')!;
     const marker = document.getElementById('marker')!;
@@ -61,14 +61,26 @@ mount(
 
     setZone(themeZone());
     const im = new Image();
-    im.onload = () => {
-      if (signal.aborted) return;
+    // Re-sample the photo at the canvas's current size and redraw without a sweep.
+    const sample = () => {
+      if (!im.complete || !im.naturalWidth) return;
+      W = cv.width; H = cv.height;
       lum = prepLum(ctx, im, PORTRAIT.lum);
       const z = zone; zone = -1; setZone(z);
     };
+    fitCanvas(cv, 4 / 3);
+    im.onload = () => { if (!signal.aborted) sample(); };
     im.src = cv.dataset.src!;
+    let rt = 0;
+    const ro = new ResizeObserver(() => {
+      clearTimeout(rt);
+      rt = window.setTimeout(() => { if (fitCanvas(cv, 4 / 3)) { cancelAnimationFrame(anim); sample(); } }, 120);
+    });
+    ro.observe(frame);
 
     return () => {
+      ro.disconnect();
+      clearTimeout(rt);
       cancelAnimationFrame(anim);
       root.style.removeProperty('--accent');
     };

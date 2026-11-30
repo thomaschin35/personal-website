@@ -82,3 +82,15 @@ export const ZONES = [
   { name: 'Twilight', m: '200 m', note: 'the light runs out', accent: '#3D6CB2', t: ['#081127', '#1A3169', '#3D6CB2', '#B3CDEE'] },
   { name: 'Midnight', m: '1000 m', note: 'only bioluminescence', accent: '#5FD3CF', t: ['#03070D', '#0B1B2E', '#1F4A6E', '#7FE3E0'] },
 ] as const;
+
+/** Size a canvas so each dither dot covers a whole number of device pixels
+    (about one CSS pixel). A backing store that doesn't divide evenly into the
+    screen, drawn with `image-rendering: pixelated`, aliases into a checkerboard.
+    Returns true when the size changed. */
+export function fitCanvas(cv: HTMLCanvasElement, aspect: number) {
+  const dpr = window.devicePixelRatio || 1, k = Math.max(1, Math.round(dpr));
+  const w = Math.max(1, Math.round((cv.clientWidth * dpr) / k)), h = Math.max(1, Math.round(w / aspect));
+  if (w === cv.width && h === cv.height) return false;
+  cv.width = w; cv.height = h;
+  return true;
+}
