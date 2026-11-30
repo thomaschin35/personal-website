@@ -6,4 +6,5 @@ export default defineConfig({
   integrations: [sitemap()],
   // Astro 7 defaults to 'jsx', which drops spaces between inline elements.
   compressHTML: true,
+  devToolbar: { enabled: false },
 });

@@ -1,0 +1,51 @@
+/* Ported from design/dive.html: Projects */
+.pj-head{max-width:560px}
+.pj{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:64px;align-items:start;margin-top:40px}
+.pj-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);transition:opacity .2s ease}
+.pj-row:last-child{border-bottom:1px solid var(--line)}
+.pj-row .t{font:500 20px/1.35 var(--serif);color:var(--ink);transition:color .2s ease}
+.pj-row .t em{font-style:normal;display:inline-block;margin-left:8px;opacity:0;transform:translateX(-6px);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+.pj-row.on .t{color:var(--accent)}
+.pj-row.on .t em{opacity:1;transform:none}
+.pj-row .k{font:400 13px/1 var(--sans);color:var(--mute)}
+.pj-row .d{grid-column:1/3;margin-top:6px;font:400 16px/1.5 var(--serif);color:var(--mute);text-wrap:pretty}
+.pj-row:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+@media (hover:hover) and (pointer:fine){.pj-list:hover .pj-row:not(:hover){opacity:.5}}
+.pj-panel{--dl:color-mix(in srgb,var(--ink) 62%,transparent);position:sticky;top:84px;height:min(620px,calc(100vh - 112px));min-height:480px;border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,var(--bg));display:flex;flex-direction:column;overflow:hidden}
+.pj-stage{flex:1;display:grid;place-items:center;padding:44px 44px 12px;transition:opacity .26s var(--ease-out),transform .26s var(--ease-out)}
+.pj-stage.out{opacity:0;transform:translateY(5px);transition-duration:.12s}
+.pj-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:16px 28px 24px}
+.pj-name{margin:0;font:500 20px/1.3 var(--serif);color:var(--ink)}
+.pj-stack{margin:5px 0 0;font:400 13px/1.4 var(--sans);color:var(--mute)}
+.pj-link{margin:0;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.pj-link:hover em{transform:translate(2px,-2px)}}
+
+/* devices: drawn in hairline, like the nav icons */
+.laptop{width:min(100%,500px)}
+.laptop .scr{border:1.5px solid var(--dl);border-bottom:0;border-radius:12px 12px 0 0;padding:8px 8px 0;background:var(--bg)}
+.laptop .scr>*{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:3px 3px 0 0}
+.laptop .base{position:relative;height:9px;margin:0 -8%;border:1.5px solid var(--dl);border-radius:0 0 10px 10px;background:var(--bg)}
+.laptop .base::after{content:"";position:absolute;left:50%;top:-1.5px;width:56px;height:4px;margin-left:-28px;border:1.5px solid var(--dl);border-top:0;border-radius:0 0 5px 5px}
+.phone{position:relative;width:206px;aspect-ratio:9/19;border:1.5px solid var(--dl);border-radius:34px;padding:8px;background:var(--bg)}
+.phone>*{height:100%;border-radius:26px;overflow:hidden}
+.phone::before{content:"";position:absolute;top:17px;left:50%;width:54px;height:15px;margin-left:-27px;border-radius:8px;background:var(--dl);z-index:2}
+.window{width:min(100%,500px);border:1.5px solid var(--dl);border-radius:12px;overflow:hidden;background:var(--bg)}
+.window .bar3{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.window .bar3 i{width:8px;height:8px;border-radius:50%;border:1.2px solid var(--dl)}
+.window>img,.window>.ph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.shot{width:min(100%,420px);margin:0}
+.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.shot figcaption{margin-top:10px;font:400 13px/1.4 var(--sans);color:var(--mute)}
+
+/* honest placeholder while a screenshot is missing */
+.ph{position:relative;height:100%;overflow:hidden}
+.ph canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;font:400 12px/1.4 var(--sans);color:var(--ph-ink,#E4F3EE)}
+
+@media (max-width:980px){
+  .wrap.wide{max-width:640px}
+  .pj{grid-template-columns:minmax(0,1fr);gap:24px}
+  .pj-panel{position:relative;top:0;order:-1;height:420px;min-height:0}
+}
+@media (max-width:560px){.pj-panel{height:430px}.phone{width:150px;border-radius:28px}.phone>*{border-radius:21px}.phone::before{top:15px;width:44px;height:12px;margin-left:-22px}.shot{width:min(100%,280px)}.laptop{width:86%}.window{width:100%}.pj-stage{padding:30px 22px 10px}.pj-meta{padding:12px 20px 20px}}
+@media (prefers-reduced-motion:reduce){.pj-stage,.pj-stage.out{transform:none}.pj-row .t em{transform:none}}

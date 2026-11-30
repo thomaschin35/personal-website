@@ -1,0 +1,82 @@
+/* Ported from design/dive.html: shell, nav, theme, entrance, shared type */
+html{background:var(--bg);color-scheme:light}
+html[data-theme=dark]{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.ui{font-family:var(--sans)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:600px;margin:0 auto;padding:128px 24px 96px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:2px;padding:4px;border-radius:14px;background:var(--pill);border:1px solid var(--pill-line);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.tab{position:relative;z-index:1;width:40px;height:36px;display:grid;place-items:center;border:0;background:none;border-radius:10px;color:var(--mute);cursor:pointer;transition:color .2s ease}
+.tab[aria-current=page]{color:var(--accent)}
+.tab svg{width:18px;height:18px}
+.tab:focus-visible,.theme:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.blob{position:absolute;z-index:0;top:4px;left:4px;width:40px;height:36px;border-radius:10px;background:var(--tile);box-shadow:0 1px 2px rgba(0,0,0,.08);transition:transform .32s var(--ease-in-out)}
+.tip{position:absolute;top:calc(100% + 10px);left:50%;padding:4px 8px;border-radius:6px;background:var(--ink);color:var(--bg);font:500 12px/1 var(--sans);white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-3px);transition:opacity .15s var(--ease-out),transform .15s var(--ease-out)}
+.tab:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+@media (hover:hover) and (pointer:fine){.tab:hover{color:var(--ink)}.tab[aria-current=page]:hover{color:var(--accent)}.tab:hover .tip{opacity:1;transform:translate(-50%,0);transition-delay:.12s}}
+.theme{position:fixed;top:22px;right:24px;z-index:20;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--mute);cursor:pointer;transition:color .2s ease}
+@media (hover:hover) and (pointer:fine){.theme:hover{color:var(--ink)}}
+.theme .water{transform:translateY(9px);transition:transform .5s var(--ease-in-out)}
+html[data-theme=dark] .theme .water{transform:translateY(-1px)}
+.sep,.theme.in-pill{display:none}
+@media (max-width:640px){
+  .theme.corner{display:none}
+  .theme.in-pill{display:grid;position:static;width:40px}
+  .sep{display:block;width:1px;height:18px;background:var(--pill-line);margin:0 2px}
+}
+
+/* ---------- theme flood (View Transitions) ---------- */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.flood::view-transition-new(root){animation:flood .7s var(--ease-in-out) both}
+html.drain::view-transition-old(root){z-index:2;animation:drain .7s var(--ease-in-out) both}
+html.drain::view-transition-new(root){z-index:1}
+@keyframes flood{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes drain{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(100% 0 0 0)}}
+
+/* ---------- entrance ---------- */
+.in{animation:rise .6s var(--ease-out) both;animation-delay:calc(var(--i,0) * 70ms + 80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes fade{from{opacity:0}}
+
+.sub{margin:6px 0 0;font-size:20px;line-height:1.4;color:var(--faint)}
+/* ---------- prose ---------- */
+.p{font-family:var(--serif);font-size:19px;line-height:1.62;color:var(--body);margin:0 0 1.05em;text-wrap:pretty}
+.a{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:color-mix(in srgb,var(--ink) 16%,transparent);text-underline-offset:4px;transition:text-decoration-color .2s ease}
+@media (hover:hover) and (pointer:fine){.a:hover{text-decoration-color:var(--accent)}}
+.clock{font-size:16px;font-weight:500;color:var(--ink)}
+
+/* ---------- lists ---------- */
+.h{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px;font:600 14px/1 var(--sans);color:var(--ink)}
+.h span{font:400 12px/1 var(--mono);color:var(--faint)}
+.route{display:flex;flex-wrap:wrap;gap:6px;font:400 12px/1 var(--mono);color:var(--faint)}
+.route b{font-weight:400;transition:color .2s ease;transition-delay:calc(var(--i) * 45ms)}
+.go{display:inline-block;margin-top:12px;font:500 14px/1 var(--sans);color:var(--accent)}
+.go em{font-style:normal;display:inline-block;transition:transform .25s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.story:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}.story:hover .route b{color:var(--accent)}.story:hover .go em{transform:translateX(3px)}}
+
+/* ---------- landing → projects entry ---------- */
+.more{font:500 13px/1 var(--sans);color:var(--accent)}
+.more em{font-style:normal;display:inline-block;transition:transform .25s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.more:hover em{transform:translateX(3px)}}
+.wrap{transition:none}
+.wrap.wide{max-width:1180px}
+
+/* footer */
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--body)}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+.foot a{transition:color .2s ease}
+.foot a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+@media (hover:hover) and (pointer:fine){.foot a:hover{color:var(--accent)}}
+.wrap.full{max-width:none;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.a:focus-visible,.go:focus-visible,.more:focus-visible,.story:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){
+  .in{animation-name:fade}
+  .blob,.theme .water,.go em{transition-property:opacity,color,background-color}
+  html.flood::view-transition-new(root),html.drain::view-transition-old(root){animation:fadeout .3s ease both}
+}
+@keyframes fadeout{from{opacity:0}}
+.page-h{margin:0;font-size:31px;font-weight:600;letter-spacing:-0.015em}

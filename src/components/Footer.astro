@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+interface Props { linksHidden?: boolean }
+const { linksHidden = false } = Astro.props;
+const c = site.contacts;
+---
+<footer class="foot ui">
+  <span>© 2026 Thomas Chin</span>
+  {linksHidden ? <span>Built in Atlanta</span> : (
+    <nav aria-label="Contact">
+      <a href={c.email}>Email</a>
+      <a href={c.github}>GitHub</a>
+      <a href={c.linkedin}>LinkedIn</a>
+      <a href={c.instagram}>Instagram</a>
+      <a href={c.resume}>Resume</a>
+    </nav>
+  )}
+</footer>

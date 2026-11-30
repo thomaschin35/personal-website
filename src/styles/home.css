@@ -1,0 +1,33 @@
+/* Ported from design/dive.html: Home */
+/* ---------- portrait ---------- */
+.frame{position:relative;margin-top:32px;border-radius:14px;overflow:hidden;background:#0B3138;transition:background-color .4s ease}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to left,rgba(3,10,14,.58),rgba(3,10,14,.18) 26%,transparent 42%)}
+.gauge{position:absolute;z-index:1;top:16px;bottom:16px;right:14px;width:110px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.gauge::before{content:"";position:absolute;right:5px;top:6px;bottom:6px;width:1px;background:rgba(255,255,255,.35)}
+.stop{position:relative;display:flex;align-items:center;gap:8px;border:0;background:none;padding:2px 0;cursor:pointer;color:rgba(255,255,255,.62);font:500 11px/1 var(--mono);letter-spacing:.02em;text-shadow:0 1px 3px rgba(0,0,0,.45);transition:color .2s ease}
+.stop i{width:11px;height:1px;background:currentColor;display:block}
+.stop[aria-pressed=true]{color:#FFFFFF}
+.stop:focus-visible{outline:1.5px solid #fff;outline-offset:3px;border-radius:3px}
+@media (hover:hover) and (pointer:fine){.stop:hover{color:#FFFFFF}}
+.marker{position:absolute;right:1px;top:0;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.22);transition:transform .45s var(--ease-in-out)}
+.cap{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:13.5px;color:var(--mute)}
+.clock{font-size:16px;font-weight:500;color:var(--ink)}
+.row{display:grid;grid-template-columns:172px minmax(0,1fr) 56px;gap:14px;align-items:baseline;padding:7px 0;font-family:var(--serif);font-size:18px;line-height:1.4}
+.co{color:var(--ink);font-weight:500}
+.yr{font:400 12.5px/1 var(--mono);color:var(--mute);text-align:right}
+.swap{display:grid;height:1.4em;overflow:hidden;color:var(--mute)}
+.swap span{grid-area:1/1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .28s var(--ease-out),opacity .28s var(--ease-out)}
+.swap .fx{transform:translateY(100%);opacity:0;color:var(--body)}
+.row:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.row:focus-visible .swap .rl{transform:translateY(-100%);opacity:0}.row:focus-visible .swap .fx{transform:none;opacity:1}
+@media (hover:hover) and (pointer:fine){.row:hover .swap .rl{transform:translateY(-100%);opacity:0}.row:hover .swap .fx{transform:none;opacity:1}}
+
+/* ---------- story card ---------- */
+.story{display:block;margin-top:48px;padding:22px 24px 24px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:transform .3s var(--ease-out),border-color .2s ease}
+.route b{font-weight:400;transition:color .2s ease;transition-delay:calc(var(--i) * 45ms)}
+.go{display:inline-block;margin-top:12px;font:500 14px/1 var(--sans);color:var(--accent)}
+.go em{font-style:normal;display:inline-block;transition:transform .25s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.story:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}.story:hover .route b{color:var(--accent)}.story:hover .go em{transform:translateX(3px)}}
+@media (max-width:560px){.row{grid-template-columns:minmax(0,1fr) 56px}.swap{grid-column:1;grid-row:2}.gauge{width:auto}.stop .lbl{display:none}}
+@media (prefers-reduced-motion:reduce){.marker,.swap span,.story{transition-property:opacity,color,background-color}}
