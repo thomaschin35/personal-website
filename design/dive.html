@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thomas Chin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+  --bg:#F4F1EA;--ink:#1E2326;--body:#4B4F52;--mute:#959389;--faint:#B5B2A8;--line:#E3DFD5;--card:#FFFFFF;--pill:rgba(255,255,255,.72);--pill-line:rgba(30,35,38,.08);--tile:#FFFFFF;
+  --accent:#1C6F76;
+}
+html[data-theme=dark]{
+  --bg:#071218;--ink:#E2ECEC;--body:#A9B8BA;--mute:#6F8487;--faint:#4F6366;--line:#16262D;--card:#0D1C24;--pill:rgba(13,28,36,.72);--pill-line:rgba(226,236,236,.08);--tile:#173340;
+}
+html{background:var(--bg);color-scheme:light}
+html[data-theme=dark]{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.ui{font-family:Geist,system-ui,sans-serif}
+.mono{font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:600px;margin:0 auto;padding:128px 24px 96px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:2px;padding:4px;border-radius:14px;background:var(--pill);border:1px solid var(--pill-line);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.tab{position:relative;z-index:1;width:40px;height:36px;display:grid;place-items:center;border:0;background:none;border-radius:10px;color:var(--mute);cursor:pointer;transition:color .2s ease}
+.tab[aria-current=page]{color:var(--accent)}
+.tab svg{width:18px;height:18px}
+.tab:focus-visible,.theme:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.blob{position:absolute;z-index:0;top:4px;left:4px;width:40px;height:36px;border-radius:10px;background:var(--tile);box-shadow:0 1px 2px rgba(0,0,0,.08);transition:transform .32s var(--ease-in-out)}
+.tip{position:absolute;top:calc(100% + 10px);left:50%;padding:4px 8px;border-radius:6px;background:var(--ink);color:var(--bg);font:500 12px/1 Geist,system-ui,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-3px);transition:opacity .15s var(--ease-out),transform .15s var(--ease-out)}
+.tab:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+@media (hover:hover) and (pointer:fine){.tab:hover{color:var(--ink)}.tab[aria-current=page]:hover{color:var(--accent)}.tab:hover .tip{opacity:1;transform:translate(-50%,0);transition-delay:.12s}}
+.theme{position:fixed;top:22px;right:24px;z-index:20;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--mute);cursor:pointer;transition:color .2s ease}
+@media (hover:hover) and (pointer:fine){.theme:hover{color:var(--ink)}}
+.theme .water{transform:translateY(9px);transition:transform .5s var(--ease-in-out)}
+html[data-theme=dark] .theme .water{transform:translateY(-1px)}
+.sep,.theme.in-pill{display:none}
+@media (max-width:640px){
+  .theme.corner{display:none}
+  .theme.in-pill{display:grid;position:static;width:40px}
+  .sep{display:block;width:1px;height:18px;background:var(--pill-line);margin:0 2px}
+}
+
+/* ---------- theme flood (View Transitions) ---------- */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.flood::view-transition-new(root){animation:flood .7s var(--ease-in-out) both}
+html.drain::view-transition-old(root){z-index:2;animation:drain .7s var(--ease-in-out) both}
+html.drain::view-transition-new(root){z-index:1}
+@keyframes flood{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes drain{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(100% 0 0 0)}}
+
+/* ---------- entrance ---------- */
+.in{animation:rise .6s var(--ease-out) both;animation-delay:calc(var(--i,0) * 70ms + 80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes fade{from{opacity:0}}
+
+/* ---------- hero ---------- */
+.hello{display:inline-grid;height:1.2em;overflow:hidden;vertical-align:bottom;justify-items:start}
+#rest{transition:transform .34s var(--ease-out)}
+.hello span{grid-area:1/1;transition:transform .34s var(--ease-out),opacity .34s var(--ease-out)}
+.hello span.up{transform:translateY(-100%);opacity:0}
+.hello span.down{transform:translateY(100%);opacity:0}
+.sub{margin:6px 0 0;font-size:20px;line-height:1.4;color:var(--faint)}
+
+/* ---------- portrait ---------- */
+.frame{position:relative;margin-top:32px;border-radius:14px;overflow:hidden;background:#0B3138;transition:background-color .4s ease}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to left,rgba(3,10,14,.58),rgba(3,10,14,.18) 26%,transparent 42%)}
+.gauge{position:absolute;z-index:1;top:16px;bottom:16px;right:14px;width:110px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.gauge::before{content:"";position:absolute;right:5px;top:6px;bottom:6px;width:1px;background:rgba(255,255,255,.35)}
+.stop{position:relative;display:flex;align-items:center;gap:8px;border:0;background:none;padding:2px 0;cursor:pointer;color:rgba(255,255,255,.62);font:500 11px/1 'Geist Mono',monospace;letter-spacing:.02em;text-shadow:0 1px 3px rgba(0,0,0,.45);transition:color .2s ease}
+.stop i{width:11px;height:1px;background:currentColor;display:block}
+.stop[aria-pressed=true]{color:#FFFFFF}
+.stop:focus-visible{outline:1.5px solid #fff;outline-offset:3px;border-radius:3px}
+@media (hover:hover) and (pointer:fine){.stop:hover{color:#FFFFFF}}
+.marker{position:absolute;right:1px;top:0;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.22);transition:transform .45s var(--ease-in-out)}
+.cap{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:13.5px;color:var(--mute)}
+
+/* ---------- prose ---------- */
+.p{font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.62;color:var(--body);margin:0 0 1.05em;text-wrap:pretty}
+.a{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:color-mix(in srgb,var(--ink) 16%,transparent);text-underline-offset:4px;transition:text-decoration-color .2s ease}
+@media (hover:hover) and (pointer:fine){.a:hover{text-decoration-color:var(--accent)}}
+.clock{font-size:16px;font-weight:500;color:var(--ink)}
+
+/* ---------- lists ---------- */
+.h{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px;font:600 14px/1 Geist,system-ui,sans-serif;color:var(--ink)}
+.h span{font:400 12px/1 'Geist Mono',monospace;color:var(--faint)}
+.row{display:grid;grid-template-columns:172px minmax(0,1fr) 56px;gap:14px;align-items:baseline;padding:7px 0;font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.4}
+.co{color:var(--ink);font-weight:500}
+.yr{font:400 12.5px/1 'Geist Mono',monospace;color:var(--mute);text-align:right}
+.swap{display:grid;height:1.4em;overflow:hidden;color:var(--mute)}
+.swap span{grid-area:1/1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .28s var(--ease-out),opacity .28s var(--ease-out)}
+.swap .fx{transform:translateY(100%);opacity:0;color:var(--body)}
+.row:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.row:focus-visible .swap .rl{transform:translateY(-100%);opacity:0}.row:focus-visible .swap .fx{transform:none;opacity:1}
+@media (hover:hover) and (pointer:fine){.row:hover .swap .rl{transform:translateY(-100%);opacity:0}.row:hover .swap .fx{transform:none;opacity:1}}
+
+/* ---------- story card ---------- */
+.story{display:block;margin-top:48px;padding:22px 24px 24px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:transform .3s var(--ease-out),border-color .2s ease}
+.route{display:flex;flex-wrap:wrap;gap:6px;font:400 12px/1 'Geist Mono',monospace;color:var(--faint)}
+.route b{font-weight:400;transition:color .2s ease;transition-delay:calc(var(--i) * 45ms)}
+.go{display:inline-block;margin-top:12px;font:500 14px/1 Geist,system-ui,sans-serif;color:var(--accent)}
+.go em{font-style:normal;display:inline-block;transition:transform .25s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.story:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}.story:hover .route b{color:var(--accent)}.story:hover .go em{transform:translateX(3px)}}
+
+/* ---------- landing → projects entry ---------- */
+.more{font:500 13px/1 Geist,system-ui,sans-serif;color:var(--accent)}
+.more em{font-style:normal;display:inline-block;transition:transform .25s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.more:hover em{transform:translateX(3px)}}
+
+/* ---------- projects page ---------- */
+.wrap{transition:none}
+.wrap.wide{max-width:1180px}
+.pj-head{max-width:560px}
+.pj{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:64px;align-items:start;margin-top:40px}
+.pj-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);transition:opacity .2s ease}
+.pj-row:last-child{border-bottom:1px solid var(--line)}
+.pj-row .t{font:500 20px/1.35 'Source Serif 4',Georgia,serif;color:var(--ink);transition:color .2s ease}
+.pj-row .t em{font-style:normal;display:inline-block;margin-left:8px;opacity:0;transform:translateX(-6px);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+.pj-row.on .t{color:var(--accent)}
+.pj-row.on .t em{opacity:1;transform:none}
+.pj-row .k{font:400 13px/1 Geist,system-ui,sans-serif;color:var(--mute)}
+.pj-row .d{grid-column:1/3;margin-top:6px;font:400 16px/1.5 'Source Serif 4',Georgia,serif;color:var(--mute);text-wrap:pretty}
+.pj-row:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+@media (hover:hover) and (pointer:fine){.pj-list:hover .pj-row:not(:hover){opacity:.5}}
+.pj-panel{--dl:color-mix(in srgb,var(--ink) 62%,transparent);position:sticky;top:84px;height:min(620px,calc(100vh - 112px));min-height:480px;border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,var(--bg));display:flex;flex-direction:column;overflow:hidden}
+.pj-stage{flex:1;display:grid;place-items:center;padding:44px 44px 12px;transition:opacity .26s var(--ease-out),transform .26s var(--ease-out)}
+.pj-stage.out{opacity:0;transform:translateY(5px);transition-duration:.12s}
+.pj-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:16px 28px 24px}
+.pj-name{margin:0;font:500 20px/1.3 'Source Serif 4',Georgia,serif;color:var(--ink)}
+.pj-stack{margin:5px 0 0;font:400 13px/1.4 Geist,system-ui,sans-serif;color:var(--mute)}
+.pj-link{margin:0;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.pj-link:hover em{transform:translate(2px,-2px)}}
+
+/* devices: drawn in hairline, like the nav icons */
+.laptop{width:min(100%,500px)}
+.laptop .scr{border:1.5px solid var(--dl);border-bottom:0;border-radius:12px 12px 0 0;padding:8px 8px 0;background:var(--bg)}
+.laptop .scr>*{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:3px 3px 0 0}
+.laptop .base{position:relative;height:9px;margin:0 -8%;border:1.5px solid var(--dl);border-radius:0 0 10px 10px;background:var(--bg)}
+.laptop .base::after{content:"";position:absolute;left:50%;top:-1.5px;width:56px;height:4px;margin-left:-28px;border:1.5px solid var(--dl);border-top:0;border-radius:0 0 5px 5px}
+.phone{position:relative;width:206px;aspect-ratio:9/19;border:1.5px solid var(--dl);border-radius:34px;padding:8px;background:var(--bg)}
+.phone>*{height:100%;border-radius:26px;overflow:hidden}
+.phone::before{content:"";position:absolute;top:17px;left:50%;width:54px;height:15px;margin-left:-27px;border-radius:8px;background:var(--dl);z-index:2}
+.window{width:min(100%,500px);border:1.5px solid var(--dl);border-radius:12px;overflow:hidden;background:var(--bg)}
+.window .bar3{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.window .bar3 i{width:8px;height:8px;border-radius:50%;border:1.2px solid var(--dl)}
+.window>img,.window>.ph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.shot{width:min(100%,420px);margin:0}
+.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.shot figcaption{margin-top:10px;font:400 13px/1.4 Geist,system-ui,sans-serif;color:var(--mute)}
+
+/* honest placeholder while a screenshot is missing */
+.ph{position:relative;height:100%;overflow:hidden}
+.ph canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;font:400 12px/1.4 Geist,system-ui,sans-serif;color:var(--ph-ink,#E4F3EE)}
+
+@media (max-width:980px){
+  .wrap.wide{max-width:640px}
+  .pj{grid-template-columns:minmax(0,1fr);gap:24px}
+  .pj-panel{position:relative;top:0;order:-1;height:420px;min-height:0}
+}
+@media (max-width:560px){.pj-panel{height:430px}.phone{width:150px;border-radius:28px}.phone>*{border-radius:21px}.phone::before{top:15px;width:44px;height:12px;margin-left:-22px}.shot{width:min(100%,280px)}.laptop{width:86%}.window{width:100%}.pj-stage{padding:30px 22px 10px}.pj-meta{padding:12px 20px 20px}}
+
+/* ---------- hobbies ---------- */
+.hb-head{max-width:720px}
+.hb-now{margin:20px 0 0;font:400 17px/1.55 'Source Serif 4',Georgia,serif;color:var(--body)}
+.hb-now b{font-weight:500;color:var(--ink)}
+.hb-sec{display:grid;grid-template-columns:150px minmax(0,1fr);gap:32px;margin-top:64px}
+.hb-sec>.h{position:sticky;top:96px;align-self:start;padding-top:15px}
+.hb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(228px,auto);gap:20px 24px}
+.ent{display:flex;flex-direction:column;padding-top:14px;border-top:1px solid var(--line)}
+.ent .meta{display:flex;justify-content:space-between;gap:12px;font:400 13px/1.3 Geist,system-ui,sans-serif;color:var(--mute)}
+.ent .now{color:var(--accent);font-weight:500}
+.ent .nm{margin:22px 0 8px;font:400 30px/1.05 'Source Serif 4',Georgia,serif;letter-spacing:-0.015em;color:var(--ink)}
+.ent .tx{margin:0;font:400 16.5px/1.5 'Source Serif 4',Georgia,serif;color:var(--body);text-wrap:pretty}
+.ent .lk{margin-top:14px;align-self:flex-start}
+.pic{position:relative;margin:0;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--ink) 8%,var(--bg))}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+.pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;font:400 13px/1.3 Geist,system-ui,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.42))}
+.pic.big{grid-column:span 2;grid-row:span 2}
+.pic.tall{grid-row:span 2}
+.pic.wide{grid-column:span 2}
+@media (hover:hover) and (pointer:fine){.pic:hover img{transform:scale(1.03)}}
+.band{grid-column:1/-1;position:relative;min-height:300px;border-radius:10px;overflow:hidden;background:#03070D;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 26px}
+.band canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.band>*:not(canvas){position:relative}
+.band .nm{margin:0;font:400 30px/1.05 'Source Serif 4',Georgia,serif;letter-spacing:-0.015em;color:#E4F3EE}
+.band .tx{margin:8px 0 0;max-width:30em;font:400 16.5px/1.5 'Source Serif 4',Georgia,serif;color:#A9C9CC}
+.band .tx strong{font-weight:500;color:#7FE3E0}
+/* dive log entries: room for a site, depth, time and an optional photo */
+.dive .snap{position:relative;aspect-ratio:3/2;margin:4px 0 2px;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
+.dive .snap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dive .snap.empty{background:none;border:1px dashed color-mix(in srgb,var(--ink) 22%,transparent);display:grid;place-items:center;font:400 12.5px/1 Geist,system-ui,sans-serif;color:var(--faint)}
+.dive .nm{margin-top:14px}
+.dive .snap+.nm{margin-top:14px}
+.log{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.log div{margin:0}
+.log dt{font:400 12px/1.2 Geist,system-ui,sans-serif;color:var(--mute)}
+.log dd{margin:4px 0 0;font:500 20px/1 'Geist Mono',monospace;color:var(--ink);font-variant-numeric:tabular-nums}
+.log dd small{font-size:12px;font-weight:400;color:var(--mute);margin-left:3px}
+.tbd,.log dd.tbd{color:var(--faint)}
+/* piano video */
+.vid.wide{grid-column:span 2}
+.vid{position:relative;border-radius:10px;overflow:hidden;background:#0E1316;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 22px;color:#fff}
+.vid canvas,.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.vid img{image-rendering:auto;top:-20%;height:140%}  /* YouTube thumbnails carry baked-in letterbox bars */
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.55))}
+.vid>*:not(canvas):not(img){position:relative;z-index:1}
+.vid .play{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.94);color:#111;display:grid;place-items:center;transition:transform .25s var(--ease-out)}
+.vid .nm{margin:0;font:400 26px/1.1 'Source Serif 4',Georgia,serif;letter-spacing:-0.01em}
+.vid .tx{margin:6px 0 0;font:400 13px/1.4 Geist,system-ui,sans-serif;color:rgba(255,255,255,.75)}
+.vid:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.vid:hover .play{transform:scale(1.07)}}
+@media (max-width:1100px){.hb-sec{grid-template-columns:minmax(0,1fr);gap:4px}.hb-sec>.h{position:static;padding-top:0}}
+@media (max-width:760px){
+  .hb-sec{margin-top:48px}
+  .hb-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(190px,auto);gap:16px 16px}
+  .m-wide{grid-column:span 2;grid-row:auto}.vid{min-height:0;aspect-ratio:16/10}.log dd{font-size:18px}
+  .ent .nm{font-size:24px;margin-top:16px}.ent .tx{font-size:15px}.ent .meta{font-size:12px}
+  .band{min-height:240px;padding:18px}.band .nm{font-size:25px}
+}
+
+/* ---------- page swap (story / hobbies placeholders) ---------- */
+.page[hidden]{display:none}
+.page.enter{animation:rise .38s var(--ease-out) both}
+
+@media (max-width:560px){.row{grid-template-columns:minmax(0,1fr) 56px}.swap{grid-column:1;grid-row:2}.gauge{width:auto}.stop .lbl{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .pic img{transition:none}.pj-stage,.pj-stage.out{transform:none}.pj-row .t em{transform:none}
+  .in,.page.enter{animation-name:fade}
+  .blob,.marker,.theme .water,.hello span,.swap span,.story,.go em{transition-property:opacity,color,background-color}
+  html.flood::view-transition-new(root),html.drain::view-transition-old(root){animation:fadeout .3s ease both}
+}
+@keyframes fadeout{from{opacity:0}}
+</style>
+</head>
+<body>
+
+<nav class="nav ui" aria-label="Main">
+  <span class="blob" id="blob" aria-hidden="true"></span>
+  <button class="tab" data-page="home" aria-current="page" aria-label="Home">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9 10 3.5 16.5 9v7a1 1 0 0 1-1 1h-3.2v-4.6H7.7V17H4.5a1 1 0 0 1-1-1z"/></svg>
+    <span class="tip">Home</span>
+  </button>
+  <button class="tab" data-page="projects" aria-label="Projects">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.6"/><rect x="11" y="3" width="6" height="6" rx="1.6"/><rect x="3" y="11" width="6" height="6" rx="1.6"/><rect x="11" y="11" width="6" height="6" rx="3"/></svg>
+    <span class="tip">Projects</span>
+  </button>
+  <button class="tab" data-page="story" aria-label="My story">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2.2 2 2.2 12 0 14M10 3c-2.2 2-2.2 12 0 14"/></svg>
+    <span class="tip">My story</span>
+  </button>
+  <button class="tab" data-page="hobbies" aria-label="Hobbies">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 8c1.9-1.6 3.6-1.6 5 0s3.1 1.6 5 0 3.6-1.6 5 0M2.5 13c1.9-1.6 3.6-1.6 5 0s3.1 1.6 5 0 3.6-1.6 5 0"/></svg>
+    <span class="tip">Hobbies</span>
+  </button>
+  <span class="sep" aria-hidden="true"></span>
+  <button class="theme in-pill" aria-label="Switch to dark mode">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><defs><clipPath id="disc2"><circle cx="10" cy="10" r="6.2"/></clipPath></defs><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><g clip-path="url(#disc2)"><path class="water" d="M2 10c1.6-1.3 3.2-1.3 4 0s2.4 1.3 4 0 2.4-1.3 4 0 2.4 1.3 4 0V20H2z" fill="currentColor"/></g></svg>
+</button>
+</nav>
+<button class="theme corner" aria-label="Switch to dark mode">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><defs><clipPath id="disc"><circle cx="10" cy="10" r="6.2"/></clipPath></defs><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><g clip-path="url(#disc)"><path class="water" d="M2 10c1.6-1.3 3.2-1.3 4 0s2.4 1.3 4 0 2.4-1.3 4 0 2.4 1.3 4 0V20H2z" fill="currentColor"/></g></svg>
+</button>
+
+<main class="wrap">
+  <!-- HOME -->
+  <div class="page" id="home">
+    <section class="in" style="--i:0">
+      <h1 class="ui" style="margin:0;font-size:31px;font-weight:600;letter-spacing:-0.015em" aria-label="Hi, I'm Thomas"><span aria-hidden="true" id="rest" style="display: inline-block">Hi, I'm Thomas</span></h1>
+      <p class="ui sub">an explorer, food connoisseur, and hobbyist who loves to code</p>
+    </section>
+
+    <figure class="in" style="--i:1;margin:0">
+      <div class="frame" id="frame">
+        <canvas id="cv" width="320" height="240" role="img" aria-label="Portrait of Thomas Chin, drawn as a dithered image"></canvas>
+        <div class="gauge" role="group" aria-label="Portrait depth" id="gauge"><span class="marker" id="marker" aria-hidden="true"></span></div>
+      </div>
+      <figcaption class="ui cap"><span id="cap"></span><span class="mono" id="depthTxt"></span></figcaption>
+    </figure>
+
+    <section class="in" style="--i:2;margin-top:40px">
+      <p class="p">I love using software as a means to help others.<br><br><b>A little bit about me...</b><br>I'm finishing my master's in Artificial Intelligence at <a href="#" class="a">Georgia Tech</a>. While I'm not studying away, I'm TA'ing for Machine Learning and supporting international students as an international ambassador at Georgia Tech.&nbsp;</p>
+      <p class="p"><b>My most recents...<br></b>This summer I was exploring the boroughs of New York while working at&nbsp;<a href="#" class="a">Datadog</a>&nbsp;where I launched a real-time tracing system for LLM monitoring. A summer of dilly dallying with my friends, foodcrawls through brooklyn and flushing, running on the westside highway, late night jazz and comedy.<br><br></p>
+      <p class="p"><b>Outside of tech...</b><br>My hobbies often exceed my time management skills... from music to sports to photography to scuba. But nothing brings me more happiness than my friends, family, and loved ones. I value being vulnerable with others and love bringing people together.&nbsp;<br><br></p>
+    </section>
+
+    <section class="in" style="--i:3;margin-top:44px">
+      <h2 class="h">Work <span>hover for the result</span></h2>
+      <a href="#" class="row"><span class="co">Datadog</span><span class="swap"><span class="rl">Software Engineer Intern</span><span class="fx">LLM tracing, 800K+ traces a week</span></span><span class="yr">2026</span></a>
+      <a href="#" class="row"><span class="co">Georgia Tech</span><span class="swap"><span class="rl">ML Graduate Teaching Assistant</span><span class="fx">Weekly sessions for 100+ students</span></span><span class="yr">2025–</span></a>
+      <a href="#" class="row"><span class="co">JPMorgan Chase</span><span class="swap"><span class="rl">Software Engineer Intern</span><span class="fx">Test data platform, 70% faster setup</span></span><span class="yr">2025</span></a>
+      <a href="#" class="row"><span class="co">JPMorgan Chase</span><span class="swap"><span class="rl">Software Engineer Intern</span><span class="fx">Checks across 1,000+ AWS accounts</span></span><span class="yr">2024</span></a>
+      <a href="#" class="row"><span class="co">Univ. of Houston</span><span class="swap"><span class="rl">Summer Research Intern</span><span class="fx">Deep Q-Networks rerouting traffic</span></span><span class="yr">2023</span></a>
+      <a href="#" class="row"><span class="co">Intl. Ambassadors</span><span class="swap"><span class="rl">President · EVP · VP External</span><span class="fx">Support for 9,000+ intl. students</span></span><span class="yr">2022–</span></a>
+    </section>
+
+    <section class="in" style="--i:4;margin-top:40px">
+      <h2 class="h">Made <a href="#" class="more" data-go="projects">All 8 projects <em>→</em></a></h2>
+      <a href="#" class="row" data-go="projects" data-k="apex"><span class="co">ApexReviews</span><span class="swap"><span class="rl">Co-founder · NLP for game studios</span><span class="fx">Sentiment across 200K+ reviews</span></span><span class="yr">Startup</span></a>
+      <a href="#" class="row" data-go="projects" data-k="scene"><span class="co">Scene Difficulty</span><span class="swap"><span class="rl">Driving-scene visualizer</span><span class="fx">A difficulty metric, 4,700+ frames</span></span><span class="yr">ML</span></a>
+      <a href="#" class="row" data-go="projects" data-k="midi"><span class="co">Midi2Genre</span><span class="swap"><span class="rl">Genre from chord progressions</span><span class="fx">Classifying MIDI by its harmony</span></span><span class="yr">ML</span></a>
+      <a href="#" class="row" data-go="projects" data-k="solar"><span class="co">Solar Sight</span><span class="swap"><span class="rl">Solar viability map</span><span class="fx">Which parts of Georgia suit solar</span></span><span class="yr">Web</span></a>
+    </section>
+
+    <a href="#" class="story in" style="--i:5" data-go="story"><span class="route" aria-label="Kuala Lumpur, Beijing, Lagos, Tyumen, Houston, Atlanta"><b style="--i: 0">KUL</b>→<b style="--i: 1">PEK</b>→<b style="--i: 2">LOS</b>→<b style="--i: 3">TJM</b>→<b style="--i: 4">IAH</b>→<b style="--i: 5">ATL</b></span>
+      <span style="display: block; margin-top: 12px; font-family: &quot;Source Serif 4&quot;, Georgia, serif; font-size: 21px; line-height: 1.4; color: var(--ink)">It's <span class="mono clock" id="atl">--:--</span> here in Atlanta and <span class="mono clock" id="kul">--:--</span> in Kuala Lumpur, where I was born.&nbsp;</span>
+      <span class="go">Read my story <em>→</em></span>
+    </a>
+
+    <section class="in" style="--i:6;margin-top:44px">
+      <h2 class="h">Elsewhere</h2>
+      <p class="p" style="margin:0;line-height:2">— GitHub: <a href="#" class="a">thomaschin35</a><br>— LinkedIn: <a href="#" class="a">/in/thomaschin35</a><br>— Instagram: <a href="#" class="a">@thomas_chin35</a><br>— Email: <a href="#" class="a">say hi</a></p>
+    </section>
+
+    <footer class="ui in" style="--i:7;margin-top:56px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:13px;color:var(--faint)"><span>© 2026 Thomas Chin</span><span>Built in Atlanta</span></footer>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="page" id="projects" hidden>
+    <header class="pj-head">
+      <h1 class="ui" style="margin:0;font-size:31px;font-weight:600;letter-spacing:-0.015em">Projects</h1>
+      <p class="ui sub">Things I've built outside of work. Hover or tap one to see it.</p>
+    </header>
+    <div class="pj">
+      <div class="pj-list" id="pjList"></div>
+      <aside class="pj-panel" id="pjPanel" aria-live="polite">
+        <div class="pj-stage" id="pjStage"></div>
+        <div class="pj-meta">
+          <div><p class="pj-name" id="pjName"></p><p class="pj-stack" id="pjStack"></p></div>
+          <a href="#" class="go pj-link" id="pjLink"><span id="pjLinkTxt">GitHub</span> <em>↗</em></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- placeholders so the nav can be felt -->
+  <div class="page" id="story" hidden>
+    <h1 class="ui" style="margin:0;font-size:31px;font-weight:600">My story</h1>
+    <p class="ui sub">KUL → PEK → LOS → TJM → IAH → ATL</p>
+    <p class="p" style="margin-top:32px">This page gets designed next.</p>
+  </div>
+  <div class="page" id="hobbies" hidden>
+    <header class="hb-head">
+      <h1 class="ui" style="margin:0;font-size:31px;font-weight:600;letter-spacing:-0.015em">Hobbies</h1>
+      <p class="ui sub">Log of things i'm currently and have been into</p>
+      <p class="hb-now"><b>Right now:</b> <i>Liebestraum</i> on piano, drums from scratch, and learning tennis</p>
+    </header>
+    <div id="hbBody"></div>
+  </div>
+</main>
+
+<script>
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- depth palettes ---------- */
+const ZONES=[
+  {name:'Surface', m:'0 m',    note:'sunlight and sand', accent:'#2F7F78', t:['#1E3A3A','#3E8E86','#E9C98F','#FBF6EA']},
+  {name:'Reef',    m:'10 m',   note:'the colour starts to fade',         accent:'#1C6F76', t:['#0B3138','#1C6F76','#5DB8B5','#E4F3EE']},
+  {name:'Twilight',m:'200 m',  note:'the light runs out',accent:'#3D6CB2', t:['#081127','#1A3169','#3D6CB2','#B3CDEE']},
+  {name:'Midnight',m:'1000 m', note:'only bioluminescence',accent:'#5FD3CF', t:['#03070D','#0B1B2E','#1F4A6E','#7FE3E0']}
+];
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d',{willReadFrequently:true}),W=cv.width,H=cv.height;
+const gauge=document.getElementById('gauge'),marker=document.getElementById('marker');
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+let lum=null,zone=-1,anim=0;const zoneHooks=[];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function prep(img){
+  const s=Math.max(W/img.naturalWidth,H/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;
+  ctx.drawImage(img,(W-dw)/2,(H-dh)*0.3,dw,dh);
+  const px=ctx.getImageData(0,0,W,H).data;lum=new Float32Array(W*H);
+  for(let i=0;i<W*H;i++){
+    const r=px[i*4],g=px[i*4+1],b=px[i*4+2];
+    let l=(0.299*r+0.587*g+0.114*b)/255-((Math.max(r,g,b)-Math.min(r,g,b))/255)*0.14;
+    const x=i%W,y=(i/W)|0,dx=(x-W*0.5)/W,dy=(y-H*0.45)/H;
+    l+=0.17-0.5*(dx*dx+dy*dy);
+    l=Math.pow(Math.min(1,Math.max(0,l)),0.9);
+    lum[i]=Math.min(1,Math.max(0,(l-0.5)*1.3+0.52));
+  }
+}
+function setZone(z){
+  if(z===zone)return;const down=z>zone,first=zone<0;zone=z;const Z=ZONES[z];
+  root.style.setProperty('--accent',Z.accent);
+  document.getElementById('frame').style.backgroundColor=Z.t[0];
+  [...gauge.querySelectorAll('.stop')].forEach((b,i)=>b.setAttribute('aria-pressed',i===z));
+  const stop=gauge.querySelectorAll('.stop')[z];
+  marker.style.transform='translateY('+(stop.offsetTop+stop.offsetHeight/2-4.5)+'px)';
+  document.getElementById('cap').textContent=Z.name+': '+Z.note+'.';
+  document.getElementById('depthTxt').textContent=Z.m;
+  zoneHooks.forEach(f=>f(z));
+  if(!lum)return;
+  const tones=Z.t.map(hex),out=ctx.createImageData(W,H),d=out.data;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const i=y*W+x,t=(BAYER[(y&3)*4+(x&3)]+0.5)/16-0.5,c=tones[Math.min(3,Math.max(0,Math.round(lum[i]*3+t)))];
+    d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];d[i*4+3]=255;
+  }
+  cancelAnimationFrame(anim);
+  if(reduce||first){ctx.putImageData(out,0,0);return}
+  const t0=performance.now(),dur=460;            /* sweep follows the direction of travel */
+  (function step(now){const f=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-f,3),rows=Math.ceil(e*H);
+    if(down)ctx.putImageData(out,0,0,0,0,W,rows);else ctx.putImageData(out,0,0,0,H-rows,W,rows);
+    if(f<1)anim=requestAnimationFrame(step)})(t0);
+}
+ZONES.forEach((Z,i)=>{const b=document.createElement('button');b.className='stop';b.type='button';
+  b.setAttribute('aria-label',Z.name+', '+Z.m);b.setAttribute('aria-pressed','false');
+  b.innerHTML='<span class="lbl">'+Z.name+'</span><i></i>';b.onclick=()=>setZone(i);gauge.appendChild(b)});
+
+/* ---------- theme: flood / drain ---------- */
+const themeBtns=[...document.querySelectorAll('.theme')];
+function applyTheme(dark){
+  root.dataset.theme=dark?'dark':'light';
+  themeBtns.forEach(b=>b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode'));
+}
+const toggle=()=>{
+  const dark=root.dataset.theme!=='dark';
+  const go=()=>{applyTheme(dark);setZone(dark?3:1)};
+  if(!document.startViewTransition){go();return}
+  root.classList.remove('flood','drain');root.classList.add(dark?'flood':'drain');
+  document.startViewTransition(go).finished.finally(()=>root.classList.remove('flood','drain'));
+};
+themeBtns.forEach(b=>b.onclick=toggle);
+const startDark=matchMedia('(prefers-color-scheme: dark)').matches;
+applyTheme(startDark);
+
+const im=new Image();im.onload=()=>{prep(im);zone=-1;setZone(startDark?3:1)};im.src='headshot.jpg';
+setZone(startDark?3:1);
+
+/* ---------- shared: a small dithered field in the current zone's tones ---------- */
+function field(cv,tones,opts){
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,img=c.createImageData(W,H),o=opts||{};
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const l=o.depth?Math.max(0,1-y/H*1.15+Math.sin(x*.28+y*.9)*.07*(1-y/H)):0.5-y/H*.42-x/W*.18+Math.sin(x*.21+y*.17)*.07;
+    const t=(BAYER[(y&3)*4+(x&3)]+.5)/16-.5,n=tones.length-1,k=Math.min(n,Math.max(0,Math.round(l*n+t))),i=(y*W+x)*4,c3=tones[k];
+    img.data[i]=c3[0];img.data[i+1]=c3[1];img.data[i+2]=c3[2];img.data[i+3]=255}
+  return img;
+}
+
+/* ---------- projects ---------- */
+const IMG='proj/';
+const P=[
+ {k:'apex', n:'ApexReviews', tag:'Startup', d:'Co-founded an Azure-backed NLP app that turns 200,000+ game reviews into feedback producers can act on.', st:'Python · Azure · Docker', link:'Case study', dev:'laptop'},
+ {k:'scene', n:'Scene Difficulty Visualizer', tag:'ML', d:'A dashboard that scores 4,700+ autonomous-driving frames for difficulty and lines them up against precision and recall.', st:'React · Tailwind · GCP · Python', link:'Case study', dev:'laptop'},
+ {k:'midi', n:'Midi2Genre', tag:'ML', d:'Guesses a song\'s genre from its chords, trained on 135,783 songs.', st:'Python · Keras · scikit-learn', link:'Live app', dev:'phone'},
+ {k:'solar', n:'Solar Sight', tag:'Hackathon', d:'Scores how viable a solar panel would be at any point in Georgia.', st:'React · Material UI · Python', link:'GitHub', dev:'laptop', img:'solarsight.jpg'},
+ {k:'delay', n:'Flight Delay Predictor', tag:'ML', d:'A React app that uses a random forest to predict delays, built for Big Data Big Impact.', st:'JavaScript · Python', link:'GitHub', dev:'window', img:'flightdelaypredictortool.jpg'},
+ {k:'flightdb', n:'Flight DB Management', tag:'Database', d:'An airline database with SQL procedures, plus a front and back end to run it.', st:'SQL · React · Node.js · Express', link:'GitHub', dev:'laptop', img:'flightdbmanagementsystem.jpg'},
+ {k:'dqn', n:'DQN Traffic Research', tag:'Research', d:'Deep Q-learning that reroutes cars around traffic in the SUMO simulator.', st:'Python · SUMO', link:'GitHub', dev:'shot', img:'dqnsumoresearch.jpg', cap:'A SUMO intersection, mid-run'},
+ {k:'swim', n:'Swim Times', tag:'Desktop', d:'A desktop app for the ECS swim team to track every swimmer\'s times, goals and records.', st:'Java · SQL', link:'GitHub', dev:'window'}
+];
+const list=document.getElementById('pjList'),stage=document.getElementById('pjStage'),panel=document.getElementById('pjPanel');
+P.forEach(p=>{const a=document.createElement('a');a.href='#';a.className='pj-row';a.dataset.k=p.k;
+  a.innerHTML=`<span class="t">${p.n}<em aria-hidden="true">→</em></span><span class="k">${p.tag}</span><span class="d">${p.d}</span>`;
+  a.addEventListener('mouseenter',()=>pick(p.k));a.addEventListener('focus',()=>pick(p.k));
+  a.addEventListener('click',e=>{e.preventDefault();pick(p.k);if(matchMedia('(max-width:980px)').matches)panel.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
+  list.appendChild(a)});
+function device(p){
+  const inner=p.img?`<img src="${IMG+p.img}" alt="${p.n} screenshot">`
+    :`<div class="ph"><canvas width="${p.dev==='phone'?40:96}" height="${p.dev==='phone'?84:60}" aria-hidden="true"></canvas><span>Screenshot to come</span></div>`;
+  if(p.dev==='laptop')return `<div class="laptop"><div class="scr">${inner}</div><div class="base"></div></div>`;
+  if(p.dev==='phone')return `<div class="phone">${inner}</div>`;
+  if(p.dev==='shot')return `<figure class="shot">${inner}<figcaption>${p.cap||''}</figcaption></figure>`;
+  return `<div class="window"><div class="bar3"><i></i><i></i><i></i></div>${inner}</div>`;
+}
+function paintPh(){const Z=ZONES[Math.max(zone,0)],tones=Z.t.slice(0,3).map(hex);
+  stage.style.setProperty('--ph-ink',Z.t[3]);
+  stage.querySelectorAll('.ph canvas').forEach(c=>c.getContext('2d').putImageData(field(c,tones),0,0))}
+zoneHooks.push(paintPh);
+let cur=null,swapT=0;
+function pick(k,instant){
+  if(k===cur)return;cur=k;const p=P.find(x=>x.k===k);
+  list.querySelectorAll('.pj-row').forEach(r=>r.classList.toggle('on',r.dataset.k===k));
+  const fill=()=>{stage.innerHTML=device(p);paintPh();document.getElementById('pjName').textContent=p.n;
+    document.getElementById('pjStack').textContent=p.st;document.getElementById('pjLinkTxt').textContent=p.link};
+  clearTimeout(swapT);
+  if(instant||reduce){fill();stage.classList.remove('out');return}
+  stage.classList.add('out');
+  swapT=setTimeout(()=>{fill();stage.getBoundingClientRect();stage.classList.remove('out')},120);
+}
+pick('apex',true);
+
+/* ---------- hobbies: sections, not a wall of identical cards ---------- */
+const HIMG='hob/';
+/* fill these in: site, place, max depth (m), bottom time (min), optional photo */
+const DIVES=[
+ {site:'Dimaniyat Islands',place:'Oman',date:'Dec 29, 2023',depth:'16',time:'56',img:''},
+ {site:'Dibba Rock',place:'Fujairah, UAE',date:'May 26, 2025',depth:'12',time:'43',img:''}
+];
+const HS=[
+ {h:'Music',items:[
+  {nm:'Piano',meta:'Since I was little',now:1,tx:'Currently learning Liszt’s <i>Liebestraum</i>.'},
+  {nm:'Drums',meta:'Since Sept 2026',now:1,tx:'Teaching myself, from scratch.',lk:'Progress videos'},
+  {img:'piano.jpg',alt:'Thomas playing a grand piano on stage',cls:'tall m-wide'},
+  {vid:1,nm:'Rise of Berk',tx:'From <i>How to Train Your Dragon</i>, on piano. I love playing this soundtrack.',yt:'ZK088iV03eg'}]},
+ {h:'Sports',items:[
+  {img:'volley.jpg',alt:'Thomas going up for a hit in a volleyball match',cap:'Outside hitter',cls:'big'},
+  {nm:'Volleyball',meta:'Since high school',tx:'Started my high school’s team, then played outside hitter at college club level. Still my favourite.'},
+  {nm:'Swimming',meta:'Growing up',tx:'My main sport as a kid. Swam at the state championships.'},
+  {img:'marathon.jpg',alt:'Thomas with friends after a race, wearing medals',cls:'tall'},
+  {nm:'Running',meta:'Since 2023',tx:'Picked it up after a back injury. Ran the Publix Marathon in February 2024.'},
+  {nm:'Hyrox',meta:'Denver · Nov 15',tx:'Placed 20th in my age group.'},
+  {nm:'Tennis',meta:'Newest',now:1,tx:'Teaching myself.'},
+  {nm:'Pickleball',meta:'Summer 2026',tx:'Got hooked in New York.'}]},
+ {h:'Underwater',items:[{band:1},...DIVES.map(d=>({dive:d}))]},
+ {h:'Camera',items:[
+  {img:'photography.jpg',alt:'Looking up at a tower block, shot by Thomas',cap:'Shot on my a6400',cls:'tall'},
+  {nm:'Photography',meta:'Sony a6400',tx:'It comes with me whenever I travel. I’ve also filmed two travel vlogs with friends.'},
+  {img:'japan.jpg',alt:'Thomas in front of a pagoda in Japan',cap:'Japan'},
+  {vid:1,nm:'',tx:'One trip, four friends in Banff. Travel vlog on YouTube.',yt:'Te23Sf-TaoE'}]}
+];
+const hbBody=document.getElementById('hbBody');
+const item=h=>{
+  if(h.band)return `<div class="band"><canvas width="184" height="60" aria-hidden="true"></canvas><p class="nm">Scuba</p><p class="tx"><strong>30+ logged dives.</strong> Open Water first, then Advanced Open Water.</p></div>`;
+  if(h.vid){const id=h.yt;return `<a href="${id?'https://www.youtube.com/watch?v='+id:'#'}" class="vid ${h.cls||'wide'}"${id?' target="_blank" rel="noopener"':''}>${id?`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="">`:'<canvas width="96" height="40" aria-hidden="true"></canvas>'}<span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5.5 3.5v11l9-5.5z" fill="currentColor"/></svg></span>${h.nm?`<p class="nm">${h.nm}</p>`:''}<p class="tx">${h.tx}${id?'':' Link to come.'}</p></a>`}
+  if(h.dive){const d=h.dive,v=(x,u)=>x?`<dd>${x}<small>${u}</small></dd>`:`<dd class="tbd">—<small>${u}</small></dd>`;
+    const snap=d.img?`<div class="snap"><img src="${HIMG+d.img}" alt="${d.site}" loading="lazy"></div>`:(d.slot?'<div class="snap empty">Photo, optional</div>':'');
+    return `<article class="ent dive"><div class="meta"><span class="${d.place?'':'tbd'}">${d.place||'Where'}</span><span>${d.date||''}</span></div>${snap}<h3 class="nm ${d.site?'':'tbd'}">${d.site||'Dive site'}</h3><dl class="log"><div><dt>Max depth</dt>${v(d.depth,'m')}</div><div><dt>Bottom time</dt>${v(d.time,'min')}</div></dl></article>`}
+  if(h.img)return `<figure class="pic ${h.cls||''}"><img src="${HIMG+h.img}" alt="${h.alt}" loading="lazy">${h.cap?`<figcaption>${h.cap}</figcaption>`:''}</figure>`;
+  return `<article class="ent"><div class="meta"><span>${h.meta}</span>${h.now?'<span class="now">Now</span>':''}</div><h3 class="nm">${h.nm}</h3><p class="tx">${h.tx}</p>${h.lk?`<a href="#" class="go lk">${h.lk} <em>→</em></a>`:''}</article>`;
+};
+hbBody.innerHTML=HS.map(s=>`<section class="hb-sec"><h2 class="h">${s.h}</h2><div class="hb-grid">${s.items.map(item).join('')}</div></section>`).join('');
+hbBody.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+hbBody.querySelectorAll('.vid canvas').forEach(c=>c.getContext('2d').putImageData(field(c,['#0E1316','#1B262D','#2C3C46'].map(hex)),0,0));
+/* the one moment on this page: the scuba band descends, light to dark, the first time it scrolls in */
+const band=hbBody.querySelector('.band canvas');
+const OCEAN=['#03070D','#0B3138','#1C6F76','#5DB8B5'].map(hex);
+const bandImg=field(band,OCEAN,{depth:1});
+function descend(){const c=band.getContext('2d'),H=band.height;
+  if(reduce){c.putImageData(bandImg,0,0);return}
+  const t0=performance.now(),dur=900;
+  (function step(now){const f=Math.min(1,(now-t0)/dur),rows=Math.ceil((1-Math.pow(1-f,3))*H);
+    c.putImageData(bandImg,0,0,0,0,band.width,rows);if(f<1)requestAnimationFrame(step)})(t0);
+}
+new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){descend();io.disconnect()}},{threshold:.35}).observe(band);
+
+/* ---------- nav: sliding tile + page swap ---------- */
+const tabs=[...document.querySelectorAll('.tab')],blob=document.getElementById('blob');
+function show(id){
+  tabs.forEach((t,i)=>{const on=t.dataset.page===id;if(on){t.setAttribute('aria-current','page');blob.style.transform='translateX('+(t.offsetLeft-4)+'px)'}else t.removeAttribute('aria-current')});
+  document.querySelectorAll('.page').forEach(p=>{const on=p.id===id;p.hidden=!on;p.classList.toggle('enter',on)});
+  document.querySelector('main.wrap').classList.toggle('wide',id==='projects'||id==='hobbies');
+  window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+}
+tabs.forEach(t=>t.onclick=()=>show(t.dataset.page));
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();if(el.dataset.k)pick(el.dataset.k,true);show(el.dataset.go)}));
+
+/* ---------- two clocks ---------- */
+const f=tz=>new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'});
+const fa=f('America/New_York'),fk=f('Asia/Kuala_Lumpur');
+(function tick(){const n=new Date();document.getElementById('atl').textContent=fa.format(n);document.getElementById('kul').textContent=fk.format(n);setTimeout(tick,60000-Date.now()%60000)})();
+</script>
+</body>
+</html>

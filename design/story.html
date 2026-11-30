@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My journey — Thomas Chin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+  --bg:#F4F1EA;--ink:#1E2326;--body:#4B4F52;--mute:#959389;--faint:#B5B2A8;--line:#E3DFD5;--card:#FFFFFF;--pill:rgba(255,255,255,.72);--pill-line:rgba(30,35,38,.08);--tile:#FFFFFF;
+  --accent:#1C6F76;
+  --vh:min(1vh,10px);
+}
+html[data-theme=dark]{
+  --bg:#071218;--ink:#E2ECEC;--body:#A9B8BA;--mute:#6F8487;--faint:#4F6366;--line:#16262D;--card:#0D1C24;--pill:rgba(13,28,36,.72);--pill-line:rgba(226,236,236,.08);--tile:#173340;
+}
+html{background:var(--bg);color-scheme:light}
+html[data-theme=dark]{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.ui{font-family:Geist,system-ui,sans-serif}
+.mono{font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- nav (as on Dive) ---------- */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:2px;padding:4px;border-radius:14px;background:var(--pill);border:1px solid var(--pill-line);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.tab{position:relative;z-index:1;width:40px;height:36px;display:grid;place-items:center;border:0;background:none;border-radius:10px;color:var(--mute);cursor:pointer;transition:color .2s ease}
+.tab[aria-current=page]{color:var(--accent)}
+.tab svg{width:18px;height:18px}
+.tab:focus-visible,.theme:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.blob{position:absolute;z-index:0;top:4px;left:4px;width:40px;height:36px;border-radius:10px;background:var(--tile);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tip{position:absolute;top:calc(100% + 10px);left:50%;padding:4px 8px;border-radius:6px;background:var(--ink);color:var(--bg);font:500 12px/1 Geist,system-ui,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-3px);transition:opacity .15s var(--ease-out),transform .15s var(--ease-out)}
+.tab:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+@media (hover:hover) and (pointer:fine){.tab:hover{color:var(--ink)}.tab[aria-current=page]:hover{color:var(--accent)}.tab:hover .tip{opacity:1;transform:translate(-50%,0);transition-delay:.12s}}
+.theme{position:fixed;top:22px;right:24px;z-index:20;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--mute);cursor:pointer;transition:color .2s ease}
+@media (hover:hover) and (pointer:fine){.theme:hover{color:var(--ink)}}
+.theme .water{transform:translateY(9px);transition:transform .5s var(--ease-in-out)}
+html[data-theme=dark] .theme .water{transform:translateY(-1px)}
+.sep,.theme.in-pill{display:none}
+@media (max-width:640px){
+  .theme.corner{display:none}
+  .theme.in-pill{display:grid;position:static;width:40px}
+  .sep{display:block;width:1px;height:18px;background:var(--pill-line);margin:0 2px}
+}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.flood::view-transition-new(root){animation:flood .7s var(--ease-in-out) both}
+html.drain::view-transition-old(root){z-index:2;animation:drain .7s var(--ease-in-out) both}
+html.drain::view-transition-new(root){z-index:1}
+@keyframes flood{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes drain{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(100% 0 0 0)}}
+.in{animation:rise .6s var(--ease-out) both;animation-delay:calc(var(--i,0) * 70ms + 80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes fade{from{opacity:0}}
+
+/* ---------- the globe stage ---------- */
+.journey{position:relative}
+.stage{--gs:min(calc(var(--vh) * 72),760px,88vw);--gtop:76px;position:sticky;top:0;height:calc(var(--vh) * 100);overflow:hidden;z-index:0;pointer-events:none}
+.gw{position:absolute;left:50%;top:var(--gtop);width:var(--gs);height:var(--gs);margin-left:calc(var(--gs) / -2);transform-origin:50% 50%;will-change:transform;pointer-events:auto}
+.gw canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.gw canvas.dragging{cursor:grabbing}
+.gw canvas.hot{cursor:pointer}
+.pulse{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--accent);pointer-events:none;opacity:0;animation:ring 2s var(--ease-out) infinite}
+.pulse.show{opacity:1}
+@keyframes ring{0%{transform:scale(.6);opacity:.95}80%,100%{transform:scale(2.2);opacity:0}}
+.hero{position:absolute;left:0;right:0;top:calc(var(--gtop) + var(--gs) + 14px);text-align:center;padding:0 24px}
+.hero h1{margin:0;font:400 clamp(34px,3.6vw,54px)/1.1 'Source Serif 4',Georgia,serif;letter-spacing:-0.015em;color:var(--ink);text-wrap:balance}
+.cue{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0 10px;font-size:13px;color:var(--body);pointer-events:auto}
+.cue svg{animation:bob 1.8s var(--ease-in-out) infinite alternate}
+@keyframes bob{to{transform:translateY(3px)}}
+@media (hover:hover) and (pointer:fine){.cue:hover{color:var(--ink)}}
+.cue:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.stats{position:absolute;left:0;top:0;width:max-content;margin:0;transform:translateX(-50%);display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:center;white-space:nowrap;font-size:13px;color:var(--body);opacity:0}
+.stats b{font-weight:500;color:var(--ink)}
+.stats i{font-style:normal;color:var(--faint)}
+.gtip{position:fixed;z-index:15;padding:5px 8px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:12px;pointer-events:none;opacity:0;transform:translate(-50%,calc(-100% - 12px));transition:opacity .12s var(--ease-out)}
+.gtip.show{opacity:1}
+.band{display:none}
+
+/* ---------- chapters ---------- */
+.flow{position:relative;z-index:1;margin-top:calc(var(--vh) * -100);pointer-events:none}
+.intro-pad{height:calc(var(--vh) * 100)}
+.rm-title{display:none}
+.cols{max-width:1180px;margin:0 auto;padding:0 24px}
+.left{max-width:520px;pointer-events:auto}
+.chips{position:absolute;left:0;top:0;transform:translateX(-50%);width:max-content;max-width:var(--cw,560px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 2px;opacity:0;pointer-events:auto}
+.chip{min-width:44px;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--body);font-size:12px;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.chip::after{content:"";position:absolute}
+.chip{position:relative}
+.chip::before{content:"";position:absolute;inset:-6px -2px}
+.chip[aria-current=step]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.chip:not([aria-current=step]):hover{border-color:color-mix(in srgb,var(--ink) 30%,var(--line));color:var(--ink)}}
+.arr{font:400 11px/1 'Geist Mono',monospace;color:var(--faint);padding:0 1px}
+.ch{min-height:calc(var(--vh) * 80);display:flex;align-items:center;scroll-margin-top:96px}
+.card{width:100%;box-sizing:border-box;padding:22px 24px 24px;border-radius:14px;background:var(--card);border:1px solid var(--line);opacity:.45;transition:opacity .35s var(--ease-out),border-color .35s ease}
+.ch.on .card{opacity:1;border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+.ch-h{display:flex;align-items:center;gap:8px;margin:0;font-size:12.5px;color:var(--body)}
+.on-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);transform:scale(0);margin-right:-15px;transition:transform .3s var(--ease-out),margin .3s var(--ease-out)}
+.ch.on .on-dot{transform:scale(1);margin-right:0}
+.ch-t{margin:12px 0 0;font:500 28px/1.2 'Source Serif 4',Georgia,serif;letter-spacing:-0.01em;color:var(--ink)}
+.ch-m{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--body)}
+.ch-p{margin:14px 0 0;font:400 19px/1.55 'Source Serif 4',Georgia,serif;color:var(--body);text-wrap:pretty}
+.ph{margin:18px 0 0;aspect-ratio:4/3;border:1px dashed color-mix(in srgb,var(--ink) 22%,transparent);border-radius:10px;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--mute)}
+.ph figcaption{font-size:12px;color:var(--body)}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+
+/* ---------- finale ---------- */
+.fin{min-height:calc(var(--vh) * 90);display:flex;flex-direction:column;justify-content:center;padding-bottom:calc(var(--vh) * 10)}
+.fin-line{margin:0;font:400 clamp(28px,2.6vw,36px)/1.25 'Source Serif 4',Georgia,serif;letter-spacing:-0.01em;color:var(--ink);text-wrap:balance}
+.fin-p{margin:18px 0 0;font:400 19px/1.6 'Source Serif 4',Georgia,serif;color:var(--body);text-wrap:pretty}
+.fin-links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px}
+.more{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:500 14px/1 Geist,system-ui,sans-serif;color:var(--accent)}
+.more em{font-style:normal;display:inline-block;transition:transform .25s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.more:hover em{transform:translateX(3px)}}
+.more:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+footer{max-width:1180px;margin:0 auto;padding:20px 24px 48px;display:flex;justify-content:space-between;font-size:13px;color:var(--body);border-top:1px solid var(--line)}
+
+/* ---------- under 900px: globe in a band at the top, chapters below ---------- */
+@media (max-width:899px){
+  .stage{z-index:3}
+  .band{display:block;position:absolute;left:0;right:0;top:0;height:var(--band,46vh);background:var(--bg);border-bottom:1px solid var(--line);opacity:0}
+  .band{height:calc(var(--band,46vh) + 54px)}
+  .chips{left:0!important;right:0;top:calc(var(--band,46vh) + 2px)!important;transform:none;width:auto;max-width:none;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:8px 24px 10px}
+  .chips::-webkit-scrollbar{display:none}
+  .left{max-width:none}
+  .ch{min-height:calc(var(--vh) * 70);scroll-margin-top:calc(var(--band,46vh) + 70px)}
+  .fin{min-height:calc(var(--vh) * 60)}
+}
+@media (max-width:599px){
+  .stage{--gs:min(70vw,calc(var(--vh) * 60));--gtop:96px}
+  .hero h1{font-size:34px}
+  .ch-t{font-size:24px}.ch-p{font-size:17px}.card{padding:18px 18px 20px}
+}
+
+/* ---------- reduced motion: no scroll-linked motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .in{animation-name:fade}
+  .cue svg,.pulse{animation:none}
+  .hero{display:none}
+  .intro-pad{height:auto;padding-top:120px}
+  .rm-title{display:block;margin:0 0 24px;font:400 40px/1.15 'Source Serif 4',Georgia,serif;letter-spacing:-0.015em;color:var(--ink)}
+  .chips,.stats,.band{opacity:1}
+  .card,.on-dot{transition:none}
+  html.flood::view-transition-new(root),html.drain::view-transition-old(root){animation:fadeout .3s ease both}
+}
+@keyframes fadeout{from{opacity:0}}
+</style>
+</head>
+<body>
+<!--BODY-->
+<nav class="nav ui" aria-label="Main">
+  <span class="blob" id="blob" aria-hidden="true"></span>
+  <a class="tab" href="Dive.dc.html" aria-label="Home">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9 10 3.5 16.5 9v7a1 1 0 0 1-1 1h-3.2v-4.6H7.7V17H4.5a1 1 0 0 1-1-1z"></path></svg>
+    <span class="tip">Home</span>
+  </a>
+  <a class="tab" href="Dive.dc.html" aria-label="Projects">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.6"></rect><rect x="11" y="3" width="6" height="6" rx="1.6"></rect><rect x="3" y="11" width="6" height="6" rx="1.6"></rect><rect x="11" y="11" width="6" height="6" rx="3"></rect></svg>
+    <span class="tip">Projects</span>
+  </a>
+  <a class="tab" href="#top" aria-label="My story" aria-current="page" id="storyTab">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="M3 10h14M10 3c2.2 2 2.2 12 0 14M10 3c-2.2 2-2.2 12 0 14"></path></svg>
+    <span class="tip">My story</span>
+  </a>
+  <a class="tab" href="Dive.dc.html" aria-label="Hobbies">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 8c1.9-1.6 3.6-1.6 5 0s3.1 1.6 5 0 3.6-1.6 5 0M2.5 13c1.9-1.6 3.6-1.6 5 0s3.1 1.6 5 0 3.6-1.6 5 0"></path></svg>
+    <span class="tip">Hobbies</span>
+  </a>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" class="theme in-pill" aria-label="Switch to dark mode">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><defs><clipPath id="disc2"><circle cx="10" cy="10" r="6.2"></circle></clipPath></defs><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"></circle><g clip-path="url(#disc2)"><path class="water" d="M2 10c1.6-1.3 3.2-1.3 4 0s2.4 1.3 4 0 2.4-1.3 4 0 2.4 1.3 4 0V20H2z" fill="currentColor"></path></g></svg>
+  </button>
+</nav>
+<button type="button" class="theme corner" aria-label="Switch to dark mode">
+  <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><defs><clipPath id="disc"><circle cx="10" cy="10" r="6.2"></circle></clipPath></defs><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"></circle><g clip-path="url(#disc)"><path class="water" d="M2 10c1.6-1.3 3.2-1.3 4 0s2.4 1.3 4 0 2.4-1.3 4 0 2.4 1.3 4 0V20H2z" fill="currentColor"></path></g></svg>
+</button>
+
+<main class="journey" id="top">
+  <div class="stage" id="stage">
+    <div class="band" id="band" aria-hidden="true"></div>
+    <div class="gw" id="gw">
+      <canvas id="globe" role="img" aria-label="Globe centred on Kuala Lumpur, Malaysia"></canvas>
+      <span class="pulse" id="pulse" aria-hidden="true"></span>
+    </div>
+    <div class="hero" id="hero">
+      <h1 class="in" style="--i:1">My journey as a <i>third culture kid</i></h1>
+      <a href="#ch-1" class="cue mono in" style="--i:3" id="cue">Scroll to see <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"></path></svg></a>
+    </div>
+    <p class="stats mono" id="stats" aria-live="polite"><span><b id="sMoves">0</b> / 8 moves</span><i aria-hidden="true">·</i><span><b id="sCountries">0</b> / 5 countries</span><i aria-hidden="true">·</i><span><b id="sKm">0</b> km</span></p>
+    <div class="chips" id="chips" role="group" aria-label="The route, one stop per chapter">
+        <button type="button" class="chip mono" data-go="0" aria-label="Chapter 1: Kuala Lumpur, Malaysia">KUL</button><span class="arr" aria-hidden="true">→</span>
+        <button type="button" class="chip mono" data-go="1" aria-label="Chapter 2: Xinjiang, China">URC</button><span class="arr" aria-hidden="true">→</span>
+        <button type="button" class="chip mono" data-go="2" aria-label="Chapter 3: Houston, United States">IAH</button><span class="arr" aria-hidden="true">→</span>
+        <button type="button" class="chip mono" data-go="3" aria-label="Chapter 4: Tyumen, Russia">TJM</button><span class="arr" aria-hidden="true">→</span>
+        <button type="button" class="chip mono" data-go="4" aria-label="Chapter 5: Kuala Lumpur, Malaysia">KUL</button><span class="arr" aria-hidden="true">→</span>
+        <button type="button" class="chip mono" data-go="5" aria-label="Chapter 6: Lagos, Nigeria">LOS</button><span class="arr" aria-hidden="true">→</span>
+        <button type="button" class="chip mono" data-go="6" aria-label="Chapter 7: Beijing, China">PEK</button><span class="arr" aria-hidden="true">→</span>
+        <button type="button" class="chip mono" data-go="7" aria-label="Chapter 8: Houston, United States">IAH</button><span class="arr" aria-hidden="true">→</span>
+        <button type="button" class="chip mono" data-go="8" aria-label="Chapter 9: Atlanta, United States">ATL</button>
+    </div>
+  </div>
+  <span class="gtip mono" id="gtip" aria-hidden="true"></span>
+
+  <div class="flow">
+    <div class="intro-pad cols" id="introPad"><h1 class="rm-title">My journey as a <i>third culture kid</i></h1></div>
+    <div class="cols">
+      <div class="left">
+      <article class="ch" id="ch-1" data-i="0">
+        <div class="card">
+          <p class="mono ch-h"><span class="on-dot" aria-hidden="true"></span>01 · KUL · 3.14°N 101.69°E</p>
+          <h2 class="ch-t">Kuala Lumpur, Malaysia</h2>
+          <p class="mono ch-m">~1 year · born here</p>
+          <p class="ch-p">Where it all started: a Malaysian kid in a city that mixes Malay, Chinese and Indian culture on every street.</p>
+          <figure class="ph"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"></rect><circle cx="8.5" cy="9" r="1.6"></circle><path d="M19 15l-4.5-4.5L5 18"></path></svg><figcaption class="mono">Photo: Kuala Lumpur</figcaption></figure>
+        </div>
+      </article>
+      <article class="ch" id="ch-2" data-i="1">
+        <div class="card">
+          <p class="mono ch-h"><span class="on-dot" aria-hidden="true"></span>02 · URC · 43.83°N 87.62°E</p>
+          <h2 class="ch-t">Xinjiang, China</h2>
+          <p class="mono ch-m">~1–2 years · age ~1–2 · +4,731 km</p>
+          <p class="ch-p">My first move, before I could even remember it: a far corner of China, a long way from the tropics.</p>
+          <figure class="ph"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"></rect><circle cx="8.5" cy="9" r="1.6"></circle><path d="M19 15l-4.5-4.5L5 18"></path></svg><figcaption class="mono">Photo: Xinjiang</figcaption></figure>
+        </div>
+      </article>
+      <article class="ch" id="ch-3" data-i="2">
+        <div class="card">
+          <p class="mono ch-h"><span class="on-dot" aria-hidden="true"></span>03 · IAH · 29.76°N 95.37°W</p>
+          <h2 class="ch-t">Houston, United States</h2>
+          <p class="mono ch-m">~2 years · age ~3–5 · +11,827 km</p>
+          <p class="ch-p">My first taste of America: big roads, big portions, and my first words of English.</p>
+          <figure class="ph"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"></rect><circle cx="8.5" cy="9" r="1.6"></circle><path d="M19 15l-4.5-4.5L5 18"></path></svg><figcaption class="mono">Photo: Houston</figcaption></figure>
+        </div>
+      </article>
+      <article class="ch" id="ch-4" data-i="3">
+        <div class="card">
+          <p class="mono ch-h"><span class="on-dot" aria-hidden="true"></span>04 · TJM · 57.15°N 65.53°E</p>
+          <h2 class="ch-t">Tyumen, Russia</h2>
+          <p class="mono ch-m">10 months · age ~5 · +10,186 km</p>
+          <p class="ch-p">I didn’t know snow was an everyday thing until Tyumen. It snowed almost every day, and the sun barely showed up.</p>
+          <figure class="ph"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"></rect><circle cx="8.5" cy="9" r="1.6"></circle><path d="M19 15l-4.5-4.5L5 18"></path></svg><figcaption class="mono">Photo: Tyumen</figcaption></figure>
+        </div>
+      </article>
+      <article class="ch" id="ch-5" data-i="4">
+        <div class="card">
+          <p class="mono ch-h"><span class="on-dot" aria-hidden="true"></span>05 · KUL · 3.14°N 101.69°E</p>
+          <h2 class="ch-t">Kuala Lumpur, Malaysia</h2>
+          <p class="mono ch-m">~3 years · age ~6–8 · +6,794 km</p>
+          <p class="ch-p">Back home, and back to the heat, the hawker food and the family I’d only visited between moves.</p>
+          <figure class="ph"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"></rect><circle cx="8.5" cy="9" r="1.6"></circle><path d="M19 15l-4.5-4.5L5 18"></path></svg><figcaption class="mono">Photo: Kuala Lumpur</figcaption></figure>
+        </div>
+      </article>
+      <article class="ch" id="ch-6" data-i="5">
+        <div class="card">
+          <p class="mono ch-h"><span class="on-dot" aria-hidden="true"></span>06 · LOS · 6.52°N 3.38°E</p>
+          <h2 class="ch-t">Lagos, Nigeria</h2>
+          <p class="mono ch-m">3rd → mid-5th grade · age ~8–11 · +10,884 km</p>
+          <p class="ch-p">The biggest culture shock of my life: a new language rhythm, new food and new rules. Lagos taught me to adapt fast.</p>
+          <figure class="ph"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"></rect><circle cx="8.5" cy="9" r="1.6"></circle><path d="M19 15l-4.5-4.5L5 18"></path></svg><figcaption class="mono">Photo: Lagos</figcaption></figure>
+        </div>
+      </article>
+      <article class="ch" id="ch-7" data-i="6">
+        <div class="card">
+          <p class="mono ch-h"><span class="on-dot" aria-hidden="true"></span>07 · PEK · 39.90°N 116.41°E</p>
+          <h2 class="ch-t">Beijing, China</h2>
+          <p class="mono ch-m">mid-5th → 7th grade · age ~11–13 · +11,455 km</p>
+          <p class="ch-p">China’s school system pushed me harder than anything before, on top of switching back and forth between UK- and US-style schooling.</p>
+          <figure class="ph"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"></rect><circle cx="8.5" cy="9" r="1.6"></circle><path d="M19 15l-4.5-4.5L5 18"></path></svg><figcaption class="mono">Photo: Beijing</figcaption></figure>
+        </div>
+      </article>
+      <article class="ch" id="ch-8" data-i="7">
+        <div class="card">
+          <p class="mono ch-h"><span class="on-dot" aria-hidden="true"></span>08 · IAH · 29.76°N 95.37°W</p>
+          <h2 class="ch-t">Houston, United States</h2>
+          <p class="mono ch-m">8th → 12th grade · age ~13–18 · +11,602 km</p>
+          <p class="ch-p">Finally staying put long enough to put down roots: high school, friends, sports, and my first lines of code.</p>
+          <figure class="ph"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"></rect><circle cx="8.5" cy="9" r="1.6"></circle><path d="M19 15l-4.5-4.5L5 18"></path></svg><figcaption class="mono">Photo: Houston</figcaption></figure>
+        </div>
+      </article>
+      <article class="ch" id="ch-9" data-i="8">
+        <div class="card">
+          <p class="mono ch-h"><span class="on-dot" aria-hidden="true"></span>09 · ATL · 33.75°N 84.39°W</p>
+          <h2 class="ch-t">Atlanta, United States</h2>
+          <p class="mono ch-m">Georgia Tech · BS CS ’25 · MS CS (AI) ’26 · +1,128 km</p>
+          <p class="ch-p">Where the route lands, for now: computer science, teaching ML, and internships at JPMorgan Chase and Datadog.</p>
+          <figure class="ph"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"></rect><circle cx="8.5" cy="9" r="1.6"></circle><path d="M19 15l-4.5-4.5L5 18"></path></svg><figcaption class="mono">Photo: Atlanta</figcaption></figure>
+        </div>
+      </article>
+      <section class="fin" id="finale" aria-label="Where it all led">
+        <p class="fin-line">68,600 km, about 1.7 times around the Earth, and it all led here.</p>
+        <p class="fin-p">Today I’m finishing my MS in CS (AI) at Georgia Tech, TA-ing machine learning, and building things at the intersection of software and AI.</p>
+        <div class="fin-links ui">
+          <a href="Dive.dc.html" class="more">See what I build <em>→</em></a>
+          <a href="Dive.dc.html" class="more">What I do for fun <em>→</em></a>
+        </div>
+      </section>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="ui"><span>© 2026 Thomas Chin</span><span>Built in Atlanta</span></footer>
+
+<!--/BODY-->
+<script>
+const getProps=()=>({});const registerRefresh=()=>{};const LAND_URL='land.json';
+</script>
+<script>
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const CH=[
+ {c:'KUL',t:'Kuala Lumpur, Malaysia',lat:3.139,lon:101.687,cc:'MY',km:0},
+ {c:'URC',t:'Xinjiang, China',lat:43.825,lon:87.617,cc:'CN',km:4731},
+ {c:'IAH',t:'Houston, United States',lat:29.76,lon:-95.37,cc:'US',km:11827},
+ {c:'TJM',t:'Tyumen, Russia',lat:57.153,lon:65.534,cc:'RU',km:10186},
+ {c:'KUL',t:'Kuala Lumpur, Malaysia',lat:3.139,lon:101.687,cc:'MY',km:6794},
+ {c:'LOS',t:'Lagos, Nigeria',lat:6.524,lon:3.379,cc:'NG',km:10884},
+ {c:'PEK',t:'Beijing, China',lat:39.904,lon:116.407,cc:'CN',km:11455},
+ {c:'IAH',t:'Houston, United States',lat:29.76,lon:-95.37,cc:'US',km:11602},
+ {c:'ATL',t:'Atlanta, United States',lat:33.749,lon:-84.388,cc:'US',km:1128}
+];
+const COUNTRIES=[];let seen=new Set();CH.forEach(c=>{seen.add(c.cc);COUNTRIES.push(seen.size)});
+const KM=[];let run=0;CH.forEach(c=>{run+=c.km;KM.push(Math.round(run/100)*100)});
+const D2R=Math.PI/180;
+
+/* ---------- props (Tweaks) ---------- */
+let accentProp='#1C6F76',dotSize=2,autoRotate=true;
+function readProps(){const p=getProps();
+  accentProp=p.accent||'#1C6F76';dotSize=Math.min(3,Math.max(1.5,+(p.dotSize??2)||2));autoRotate=p.autoRotate??true;}
+readProps();
+
+/* ---------- theme (flood / drain, as on Dive) ---------- */
+const themeBtns=[...document.querySelectorAll('.theme')];
+let col={};
+function readColors(){
+  const dark=root.dataset.theme==='dark';
+  root.style.setProperty('--accent',dark&&accentProp.toLowerCase()==='#1c6f76'?'#5FD3CF':accentProp);
+  const cs=getComputedStyle(root);
+  col={land:dark?'#A9B8BA':cs.getPropertyValue('--ink').trim(),landA:dark?0.9:0.55,line:cs.getPropertyValue('--line').trim(),accent:cs.getPropertyValue('--accent').trim(),bg:cs.getPropertyValue('--bg').trim(),dark};
+}
+function applyTheme(dark){root.dataset.theme=dark?'dark':'light';
+  themeBtns.forEach(b=>b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode'));readColors();draw();}
+themeBtns.forEach(b=>b.onclick=()=>{const dark=root.dataset.theme!=='dark';
+  if(!document.startViewTransition||reduce){applyTheme(dark);return}
+  root.classList.remove('flood','drain');root.classList.add(dark?'flood':'drain');
+  document.startViewTransition(()=>applyTheme(dark)).finished.finally(()=>root.classList.remove('flood','drain'))});
+
+/* nav tile sits under the Story tab */
+const blob=$('blob'),storyTab=$('storyTab');
+const placeBlob=()=>{blob.style.transform='translateX('+(storyTab.offsetLeft-4)+'px)'};
+
+/* ---------- globe ---------- */
+const cv=$('globe'),ctx=cv.getContext('2d'),gw=$('gw'),pulse=$('pulse'),stage=$('stage');
+let land=[],GS=600,DPR=1;
+const cam={lat:CH[0].lat,lon:CH[0].lon,z:1};
+let target={lat:CH[0].lat,lon:CH[0].lon,z:1};
+let active=-1,drawn=0,arcT=1,arcIdx=-1,showAll=false;
+const vec=(lat,lon)=>{const a=lat*D2R,b=lon*D2R;return [Math.cos(a)*Math.cos(b),Math.cos(a)*Math.sin(b),Math.sin(a)]};
+const ll=v=>[Math.asin(Math.max(-1,Math.min(1,v[2])))/D2R,Math.atan2(v[1],v[0])/D2R];
+function slerp(a,b,t){const d=Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])),w=Math.acos(d);
+  if(w<1e-6)return a.slice();const s=Math.sin(w),k1=Math.sin((1-t)*w)/s,k2=Math.sin(t*w)/s;return [a[0]*k1+b[0]*k2,a[1]*k1+b[1]*k2,a[2]*k1+b[2]*k2]}
+const ARCS=CH.slice(1).map((c,i)=>{const a=vec(CH[i].lat,CH[i].lon),b=vec(c.lat,c.lon),pts=[];
+  for(let k=0;k<=64;k++){const t=k/64,v=slerp(a,b,t),[la,lo]=ll(v);pts.push([la*D2R,lo*D2R,1+0.12*Math.sin(Math.PI*t)])}
+  const mid=ll(slerp(a,b,.5)),w=Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])));
+  return {pts,mid:{lat:mid[0],lon:mid[1],z:1-0.22*w/Math.PI}}});
+
+function size(){
+  const r=gw.getBoundingClientRect(),s=gw.offsetWidth;GS=s;DPR=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(s*DPR);cv.height=Math.round(s*DPR);
+}
+let P0={};
+function draw(){
+  if(!GS)return;
+  const W=GS,c=W/2,R=W/2*0.86*cam.z;
+  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,W);
+  const f0=cam.lat*D2R,l0=cam.lon*D2R,sf0=Math.sin(f0),cf0=Math.cos(f0);
+  P0={c,R,sf0,cf0,l0};
+  const pr=(f,l)=>{const cf=Math.cos(f),dl=l-l0,cd=Math.cos(dl);return [cf*Math.sin(dl),cf0*Math.sin(f)-sf0*cf*cd,sf0*Math.sin(f)+cf0*cf*cd]};
+  /* rim + graticule */
+  ctx.lineWidth=1;ctx.strokeStyle=col.line;ctx.globalAlpha=1;
+  ctx.beginPath();ctx.arc(c,c,R,0,Math.PI*2);ctx.stroke();
+  ctx.globalAlpha=col.dark?0.9:0.8;ctx.beginPath();
+  const seg=(f,l,first)=>{const p=pr(f,l);if(p[2]<=0)return true;const x=c+R*p[0],y=c-R*p[1];if(first)ctx.moveTo(x,y);else ctx.lineTo(x,y);return false};
+  for(let la=-60;la<=60;la+=30){let brk=true;for(let lo=-180;lo<=180;lo+=3)brk=seg(la*D2R,lo*D2R,brk)}
+  for(let lo=-180;lo<180;lo+=30){let brk=true;for(let la=-90;la<=90;la+=3)brk=seg(la*D2R,lo*D2R,brk)}
+  ctx.stroke();
+  /* land dots: square, pixel-snapped, fading toward the rim */
+  ctx.fillStyle=col.land;const s=Math.max(1,dotSize*Math.min(1,Math.max(0.55,R/280))),h=s/2;
+  for(let i=0;i<land.length;i++){const d=land[i],dl=d[1]-l0,cd=Math.cos(dl),cc=sf0*d[2]+cf0*d[3]*cd;if(cc<=0)continue;
+    ctx.globalAlpha=col.landA*(0.25+0.75*cc);
+    ctx.fillRect(Math.round(c+R*d[3]*Math.sin(dl)-h),Math.round(c-R*(cf0*d[4]-sf0*d[3]*cd)-h),s,s)}
+  /* arcs */
+  ctx.lineCap='round';ctx.lineJoin='round';
+  const nArcs=showAll?ARCS.length:drawn;
+  const arcPath=(A,upto)=>{let open=false,last=null;const n=Math.round(upto*64);ctx.beginPath();
+    for(let k=0;k<=n;k++){const [f,l,lift]=A.pts[k],p=pr(f,l),x=p[0]*lift,y=p[1]*lift,vis=p[2]>0||Math.hypot(x,y)>1;
+      const X=c+R*x,Y=c-R*y;if(vis){if(!open){ctx.moveTo(X,Y);open=true}else ctx.lineTo(X,Y);last=[X,Y]}else open=false}
+    ctx.stroke();return last};
+  ctx.strokeStyle=col.accent;ctx.lineWidth=2;
+  for(let i=0;i<nArcs;i++){const cur=(i===arcIdx&&!showAll);ctx.globalAlpha=cur?1:0.45;const tip=arcPath(ARCS[i],cur?arcT:1);
+    if(cur&&arcT<1&&tip){ctx.globalAlpha=1;ctx.fillStyle=col.accent;ctx.beginPath();ctx.arc(tip[0],tip[1],3.6,0,Math.PI*2);ctx.fill();
+      ctx.lineWidth=1.5;ctx.strokeStyle=col.bg;ctx.stroke();ctx.strokeStyle=col.accent;ctx.lineWidth=2}}
+  /* cities visited so far */
+  const upto=showAll?CH.length-1:Math.max(0,active);hits=[];
+  ctx.globalAlpha=1;ctx.fillStyle=col.accent;
+  for(let i=0;i<=upto;i++){const C=CH[i];if(i===upto&&arcIdx===i-1&&arcT<1&&!showAll)continue;
+    const p=pr(C.lat*D2R,C.lon*D2R);if(p[2]<=0)continue;const X=c+R*p[0],Y=c-R*p[1];
+    ctx.beginPath();ctx.arc(X,Y,3.2,0,Math.PI*2);ctx.fill();hits.push({i,X,Y})}
+  /* the current city's ring is a CSS animation, so the canvas can sit still */
+  const cur=showAll?-1:Math.max(0,active),cp=cur>=0?pr(CH[cur].lat*D2R,CH[cur].lon*D2R):null;
+  const ringOn=cp&&cp[2]>0.05&&!(arcIdx===cur-1&&arcT<1);
+  pulse.classList.toggle('show',!!ringOn);
+  if(ringOn){pulse.style.left=(c+R*cp[0])+'px';pulse.style.top=(c-R*cp[1])+'px'}
+}
+let hits=[];
+
+/* ---------- animation loop: runs only while something moves ---------- */
+let raf=0,tw=null,arcAnim=null,drag=null,inertia=null,lastT=0,visible=true,idle=true,returnT=0;
+const easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const wrap=d=>((d%360)+540)%360-180;
+function tweenTo(to,dur,then){const from={...cam},dl=wrap(to.lon-from.lon);
+  if(reduce||dur<=0){Object.assign(cam,{lat:to.lat,lon:from.lon+dl,z:to.z});tw=null;then&&then();kick();return}
+  tw={from,dl,to,t0:performance.now(),dur,then};kick()}
+function kick(){if(!raf&&visible)raf=requestAnimationFrame(loop)}
+function loop(now){raf=0;const dt=Math.min(64,now-(lastT||now));lastT=now;let more=false;
+  if(tw){const f=Math.min(1,(now-tw.t0)/tw.dur),e=easeIO(f);
+    cam.lat=tw.from.lat+(tw.to.lat-tw.from.lat)*e;cam.lon=tw.from.lon+tw.dl*e;cam.z=tw.from.z+(tw.to.z-tw.from.z)*e;
+    if(f>=1){const th=tw.then;tw=null;th&&th()}more=more||!!tw}
+  if(arcAnim){const f=Math.min(1,(now-arcAnim.t0)/arcAnim.dur);arcT=1-Math.pow(1-f,2);if(f>=1){arcT=1;arcAnim=null}else more=true}
+  if(inertia&&!drag){cam.lon-=inertia.vx*dt;cam.lat=Math.max(-80,Math.min(80,cam.lat+inertia.vy*dt));inertia.vx*=0.92;inertia.vy*=0.92;
+    if(Math.abs(inertia.vx)+Math.abs(inertia.vy)<0.002){inertia=null;returnT=now+500}else more=true}
+  if(returnT&&now>=returnT&&!drag){returnT=0;tweenTo(target,900);more=true}else if(returnT)more=true;
+  if(idle&&autoRotate&&!reduce&&!drag&&!tw&&active<0){cam.lon+=3*dt/1000;more=true}
+  if(counter)more=tickCounters(now)||more;
+  draw();if(more)kick()}
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)kick()}).observe(stage);
+
+/* ---------- drag to spin, hover a city, click to jump ---------- */
+const local=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*GS/r.width,(e.clientY-r.top)*GS/r.height,r]};
+const tip=$('gtip');
+function hitAt(x,y){let best=null,bd=12;hits.forEach(h=>{const d=Math.hypot(h.X-x,h.Y-y);if(d<bd){bd=d;best=h}});return best}
+cv.addEventListener('pointerdown',e=>{if(e.button)return;drag={x:e.clientX,y:e.clientY,moved:0,t:performance.now()};inertia=null;returnT=0;tw=null;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{
+  if(drag){const r=cv.getBoundingClientRect(),R=r.width/2*0.86*cam.z,dx=e.clientX-drag.x,dy=e.clientY-drag.y,now=performance.now(),dt=Math.max(8,now-drag.t);
+    drag.moved+=Math.abs(dx)+Math.abs(dy);if(drag.moved>4)cv.classList.add('dragging');
+    const vx=dx/R/D2R,vy=dy/R/D2R;cam.lon-=vx;cam.lat=Math.max(-80,Math.min(80,cam.lat+vy));
+    inertia={vx:vx/dt,vy:vy/dt};drag.x=e.clientX;drag.y=e.clientY;drag.t=now;tip.classList.remove('show');draw();return}
+  const [x,y]=local(e),h=hitAt(x,y);cv.classList.toggle('hot',!!h);
+  if(h){const C=CH[h.i];tip.textContent=C.c+' · '+C.t;tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.classList.add('show')}else tip.classList.remove('show')});
+cv.addEventListener('pointerleave',()=>{tip.classList.remove('show');cv.classList.remove('hot')});
+const endDrag=e=>{if(!drag)return;const moved=drag.moved;drag=null;cv.classList.remove('dragging');
+  if(moved<5){inertia=null;const [x,y]=local(e),h=hitAt(x,y);if(h){const C=CH[h.i];let to=h.i;for(let i=0;i<=Math.max(active,0);i++)if(CH[i].c===C.c)to=i;goTo(to)}returnT=performance.now()+400;kick();return}
+  if(reduce)inertia=null;if(!inertia)returnT=performance.now()+600;kick()};
+cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+function goTo(i){const el=$('ch-'+(i+1));if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
+
+/* ---------- counters ---------- */
+const sM=$('sMoves'),sC=$('sCountries'),sK=$('sKm');let shown=[0,0,0],counter=null;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+function setCounters(i){const to=i<0?[0,0,0]:[i,COUNTRIES[i],KM[i]];
+  if(reduce){shown=to;sM.textContent=to[0];sC.textContent=to[1];sK.textContent=fmt(to[2]);return}
+  counter={from:shown.slice(),to,t0:performance.now(),dur:700};kick()}
+function tickCounters(now){const f=Math.min(1,(now-counter.t0)/counter.dur),e=1-Math.pow(1-f,3),v=counter.from.map((a,k)=>a+(counter.to[k]-a)*e);
+  sM.textContent=Math.round(v[0]);sC.textContent=Math.round(v[1]);sK.textContent=fmt(Math.round(v[2]/100)*100);shown=v;if(f>=1){shown=counter.to.slice();counter=null;return false}return true}
+
+/* ---------- chapters: the one nearest the middle of the screen is active ---------- */
+const arts=[...document.querySelectorAll('.ch')],chips=[...document.querySelectorAll('.chip')];
+chips.forEach(b=>b.addEventListener('click',()=>goTo(+b.dataset.go)));
+const label=i=>i<0?'Globe centred on Kuala Lumpur, Malaysia':(i===0?'Globe showing Kuala Lumpur, Malaysia, where the route starts':'Globe showing the move from '+CH[i-1].t+' to '+CH[i].t);
+function setActive(i){
+  if(i===active)return;const prev=active;active=i;showAll=false;
+  arts.forEach((a,k)=>a.classList.toggle('on',k===i));
+  chips.forEach((b,k)=>{if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  if(i>=0&&innerWidth<900){const b=chips[i],ce=b.parentElement;ce.scrollTo({left:b.offsetLeft-ce.clientWidth/2+b.offsetWidth/2,behavior:reduce?'auto':'smooth'})}
+  cv.setAttribute('aria-label',label(i));setCounters(i);inertia=null;returnT=0;
+  if(i<0){drawn=0;arcIdx=-1;arcT=1;target={lat:CH[0].lat,lon:cam.lon,z:1};tweenTo({lat:CH[0].lat,lon:cam.lon,z:1},600);return}
+  const C=CH[i];target={lat:C.lat,lon:C.lon,z:1};
+  if(i===prev+1&&i>0&&!reduce){         /* the next move: fly the arc, then settle on the city */
+    drawn=i;arcIdx=i-1;arcT=0;arcAnim={t0:performance.now(),dur:900};
+    tweenTo(ARCS[i-1].mid,900,()=>{if(active===i)tweenTo(target,700)});
+  }else{drawn=i;arcIdx=i-1;arcT=1;arcAnim=null;tweenTo(target,reduce?0:1100)}
+}
+function setFinale(){active=CH.length;showAll=true;arcIdx=-1;arcT=1;drawn=ARCS.length;arts.forEach(a=>a.classList.remove('on'));
+  chips.forEach(b=>b.removeAttribute('aria-current'));setCounters(CH.length-1);
+  cv.setAttribute('aria-label','Globe showing the whole route, from Kuala Lumpur to Atlanta');
+  target={lat:30,lon:40,z:0.85};tweenTo(target,reduce?0:1400)}
+const watched=[$('introPad'),...arts,$('finale')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;
+  if(el.id==='introPad')setActive(-1);else if(el.id==='finale')setFinale();else setActive(+el.dataset.i)})},{rootMargin:'-50% 0px -50% 0px'});
+watched.forEach(el=>io.observe(el));
+
+/* ---------- scroll: the globe moves aside over the first screen ---------- */
+const hero=$('hero'),stats=$('stats'),chipsEl=$('chips'),band=$('band'),leftCol=document.querySelector('.left');
+let geo={};
+function layout(){
+  size();placeBlob();
+  const W=innerWidth,H=Math.min(innerHeight,1000),narrow=W<900,gtop=gw.offsetTop,c0=gtop+GS/2;
+  if(narrow){const fs=Math.min(GS,H*0.34,W*0.8),sc=fs/GS,bandH=Math.round(fs+122);
+    geo={tx:0,ty:(18+56+fs/2)-c0,sc,cx:W/2,cy:18+56+fs/2,fr:fs/2,bandH};stage.style.setProperty('--band',bandH+'px');
+  }else{const lr=leftCol.getBoundingClientRect().right,room=W-lr-48,fs=Math.min(GS*0.74,room,H*0.66),sc=fs/GS,
+    cx=Math.max(W/2+0.24*W,lr+24+fs/2+10),cx2=Math.min(cx,W-24-fs/2);
+    geo={tx:cx2-W/2,ty:H/2-30-c0,sc,cx:cx2,cy:H/2-30,fr:fs/2}}
+  stats.style.left=geo.cx+'px';stats.style.top=(geo.cy+geo.fr*0.98+14)+'px';
+  chipsEl.style.left=geo.cx+'px';chipsEl.style.top=(geo.cy+geo.fr*0.98+48)+'px';
+  stage.style.setProperty('--cw',Math.min(560,W-(narrow?0:leftCol.getBoundingClientRect().right)-48)+'px');
+  draw();onScroll();
+}
+function onScroll(){
+  const H=Math.min(innerHeight,1000);let p=reduce?1:Math.max(0,Math.min(1,scrollY/H));
+  const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+  gw.style.transform='translate('+geo.tx*e+'px,'+geo.ty*e+'px) scale('+(1+(geo.sc-1)*e)+')';
+  hero.style.opacity=Math.max(0,1-p*2);hero.style.visibility=p>=.5?'hidden':'visible';
+  $('cue').style.opacity=scrollY>40?0:1;
+  const late=Math.max(0,Math.min(1,(p-.6)/.4));stats.style.opacity=late;chipsEl.style.opacity=late;band.style.opacity=late;
+  idle=p<0.05;if(idle)kick();
+}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',layout);
+
+/* ---------- land dots ---------- */
+fetch(LAND_URL).then(r=>r.json()).then(a=>{land=a.map(([la,lo])=>{const f=la*D2R;return [f,lo*D2R,Math.sin(f),Math.cos(f),Math.sin(f)]});draw()}).catch(()=>{});
+
+readColors();
+applyTheme(matchMedia('(prefers-color-scheme: dark)').matches);
+layout();
+document.fonts&&document.fonts.ready.then(layout);
+registerRefresh(()=>{readProps();readColors();draw()});
+</script>
+</body>
+</html>
