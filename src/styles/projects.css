@@ -1,18 +1,35 @@
 /* Ported from design/dive.html: Projects */
-.pj-head{max-width:560px}
-.pj{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:64px;align-items:start;margin-top:40px}
-.pj-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);transition:opacity .2s ease}
-.pj-row:last-child{border-bottom:1px solid var(--line)}
-.pj-row .t{font:500 20px/1.35 var(--serif);color:var(--ink);transition:color .2s ease}
+.pj-head{max-width:560px;margin-bottom:48px}
+.pj-head .sub{text-wrap:balance}
+.wrap:has(> .pj){padding-top:96px}
+/* desktop: the list column scrolls with the page while the preview holds still beside it, from under the nav to the foot of the window */
+.pj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:72px;align-items:start}
+.pj-list{display:flex;flex-direction:column;gap:6px}
+/* flex-wrap, not a grid: when a long tag and year meet a long title, the tag drops a line instead of overlapping it */
+.pj-row{--card:color-mix(in srgb,var(--ink) 4%,var(--bg));display:flex;flex-wrap:wrap;column-gap:16px;align-items:baseline;margin:0 -20px;padding:22px 20px;border-radius:14px;transition:opacity .35s var(--ease-out),filter .35s var(--ease-out),background-color .25s ease}
+/* the selected row wears the panel's tint, so the two read as one thing */
+.pj-row.on{background:var(--card)}
+.pj-row .t{flex:1 1 auto;font:500 20px/1.35 var(--serif);color:var(--ink);transition:color .2s ease}
 .pj-row .t em{font-style:normal;display:inline-block;margin-left:8px;opacity:0;transform:translateX(-6px);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
 .pj-row.on .t{color:var(--accent)}
 .pj-row.on .t em{opacity:1;transform:none}
-.pj-row .k{font:400 13px/1 var(--sans);color:var(--mute)}
-.pj-row .d{grid-column:1/3;margin-top:6px;font:400 16px/1.5 var(--serif);color:var(--mute);text-wrap:pretty}
-.pj-row:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
-@media (hover:hover) and (pointer:fine){.pj-list:hover .pj-row:not(:hover){opacity:.5}}
-.pj-panel{--dl:color-mix(in srgb,var(--ink) 62%,transparent);position:sticky;top:84px;height:min(620px,calc(100vh - 112px));min-height:480px;border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,var(--bg));display:flex;flex-direction:column;overflow:hidden}
-.pj-stage{flex:1;display:grid;place-items:center;padding:44px 44px 12px;transition:opacity .26s var(--ease-out),transform .26s var(--ease-out)}
+.pj-row .k{margin-left:auto;font:400 13px/1.3 var(--sans);color:var(--mute);white-space:nowrap}
+.pj-row .d{flex-basis:100%;margin-top:6px;font:400 16px/1.5 var(--serif);color:var(--mute);text-wrap:pretty;transition:color .25s ease}
+.pj-row.on .d{color:var(--body)}
+.pj-row .n{flex-basis:100%;margin-top:8px;font:italic 400 15px/1.5 var(--serif);color:var(--body);text-wrap:pretty}
+.pj-row .k time{font-variant-numeric:tabular-nums}
+.pj-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* hover: everything but the row under the pointer goes soft and out of focus */
+@media (hover:hover) and (pointer:fine){
+  .pj-list:hover .pj-row:not(:hover){opacity:.45;filter:blur(2.5px)}
+  .pj-list:hover .pj-row.on:not(:hover){background:transparent}
+  .pj-row:hover{background:var(--card)}
+  .pj-row:hover .t{color:var(--accent)}
+  .pj-row:hover .t em{opacity:1;transform:none}
+  .pj-row:hover .d{color:var(--body)}
+}
+.pj-panel{--dl:color-mix(in srgb,var(--ink) 62%,transparent);position:sticky;top:96px;height:calc(100svh - 120px);min-height:520px;border-radius:16px;background:color-mix(in srgb,var(--ink) 4%,var(--bg));display:flex;flex-direction:column;overflow:hidden}
+.pj-stage{flex:1;display:grid;place-items:center;padding:48px 64px 12px;transition:opacity .26s var(--ease-out),transform .26s var(--ease-out)}
 .pj-stage.out{opacity:0;transform:translateY(5px);transition-duration:.12s}
 .pj-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:16px 28px 24px}
 .pj-name{margin:0;font:500 20px/1.3 var(--serif);color:var(--ink)}
@@ -44,8 +61,12 @@
 
 @media (max-width:980px){
   .wrap.wide{max-width:640px}
+  .wrap:has(> .pj){padding-top:128px}
   .pj{grid-template-columns:minmax(0,1fr);gap:24px}
-  .pj-panel{position:relative;top:0;order:-1;height:420px;min-height:0}
+  .pj-head{margin-bottom:32px}
+  .pj-row{margin:0 -16px;padding:20px 16px}
+  .pj-list .pj-panel{margin:0 -16px 14px}
+  .pj-panel{position:relative;top:0;height:420px;min-height:0}
 }
 @media (max-width:560px){.pj-panel{height:430px}.phone{width:150px;border-radius:28px}.phone>*{border-radius:21px}.phone::before{top:15px;width:44px;height:12px;margin-left:-22px}.shot{width:min(100%,280px)}.laptop{width:86%}.window{width:100%}.pj-stage{padding:30px 22px 10px}.pj-meta{padding:12px 20px 20px}}
 @media (prefers-reduced-motion:reduce){.pj-stage,.pj-stage.out{transform:none}.pj-row .t em{transform:none}}
@@ -54,3 +75,13 @@
 .laptop .scr img,.window img,.shot img{display:block;height:auto}
 .phone img{width:100%;height:100%;object-fit:cover;object-position:top}
 .pj-link[hidden]{display:none}
+/* narrow: the panel sits inside the list, under the selected row */
+.pj-list{overflow-anchor:none}
+.pj-list .pj-panel{height:auto;min-height:0}
+.pj-list .pj-meta{align-items:center}
+.pj-list .pj-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the page's ending: two ways onward, under the list */
+.pj-end{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:48px}
+.pj-end .go{margin:0}
+@media (hover:hover) and (pointer:fine){.pj-end a:hover em{transform:translateX(3px)}.pj-end a[target]:hover em{transform:translate(2px,-2px)}}

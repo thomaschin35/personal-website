@@ -39,17 +39,12 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
 .hs{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .hs-t{display:block;color:var(--ink);text-decoration:none;border-radius:10px}
 .hs-ph{position:relative;display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--line)}
-.hs-ph img,.hs-ph canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hs-ph img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hs-ph img{object-fit:cover}
-.hs-ph canvas{image-rendering:pixelated;clip-path:inset(0 0 0 0);transition:clip-path .5s var(--ease-out)}
 .hs-n{display:block;margin-top:9px;font:500 16px/1.2 var(--serif);color:var(--ink)}
 .hs-f{display:block;margin-top:3px;font:400 12px/1.35 var(--mono);color:var(--mute)}
 .hs-t:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-/* the dither drains away like water and the real photo surfaces */
-.hs-t:focus-visible .hs-ph:not(.deep) canvas{clip-path:inset(100% 0 0 0)}
-@media (hover:hover) and (pointer:fine){.hs-t:hover .hs-ph:not(.deep) canvas{clip-path:inset(100% 0 0 0)}.hs-t:hover .hs-n{color:var(--accent)}}
-@media (prefers-reduced-motion:reduce){.hs-ph canvas{transition:opacity .25s ease}.hs-t:focus-visible .hs-ph:not(.deep) canvas{clip-path:none;opacity:0}}
-@media (prefers-reduced-motion:reduce) and (hover:hover) and (pointer:fine){.hs-t:hover .hs-ph:not(.deep) canvas{clip-path:none;opacity:0}}
+@media (hover:hover) and (pointer:fine){.hs-t:hover .hs-n{color:var(--accent)}}
 @media (max-width:560px){
   .hs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:128px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-24px;padding-inline:24px;scroll-padding-inline:24px}
   .hs::-webkit-scrollbar{display:none}

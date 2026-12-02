@@ -2,30 +2,40 @@
 import Base from '../layouts/Base.astro';
 import Device from '../components/Device.astro';
 import { ordered } from '../data/content';
+import { site } from '../data/site';
 import '../styles/projects.css';
 
 const projects = await ordered('projects');
-const first = projects[0];
+// Open on the first project that has a screenshot, not a placeholder.
+const firstIdx = Math.max(0, projects.findIndex((p) => p.data.image));
+const first = projects[firstIdx];
 ---
 <Base title="Projects" width="wide" description="Things Thomas Chin has built outside of work: machine learning, web apps, research and a startup.">
-  <header class="pj-head in" style="--i:0">
-    <h1 class="ui page-h">Projects</h1>
-    <p class="ui sub">Things I've built outside of work. Hover or tap one to see it.</p>
-  </header>
-  <div class="pj in" style="--i:1">
-    <div class="pj-list" id="pjList">
-      {projects.map((p, i) => (
-        <a href={`#${p.id}`} class:list={['pj-row', { on: i === 0 }]} data-k={p.id} data-name={p.data.name} data-stack={p.data.stack} data-link={p.data.link?.url} data-label={p.data.link?.label}>
-          <span class="t">{p.data.name}<em aria-hidden="true">→</em></span>
-          <span class="k">{p.data.tag}</span>
-          <span class="d">{p.data.description}</span>
-        </a>
-      ))}
+  <div class="pj">
+    <div class="pj-col">
+      <header class="pj-head in" style="--i:0">
+        <h1 class="ui page-h">Projects</h1>
+        <p class="ui sub">Things I've built outside of work, from class projects to a startup.</p>
+      </header>
+      <div class="pj-list in" style="--i:1" id="pjList">
+        {projects.map((p, i) => (
+          <a href={`#${p.id}`} class:list={['pj-row', { on: i === firstIdx }]} aria-current={i === firstIdx ? 'true' : undefined} data-k={p.id} data-name={p.data.name} data-stack={p.data.stack} data-link={p.data.link?.url} data-label={p.data.link?.label}>
+            <span class="t">{p.data.name}<em aria-hidden="true">→</em></span>
+            <span class="k">{p.data.tag}{p.data.year && <> · <time>{p.data.year}</time></>}</span>
+            <span class="d">{p.data.description}</span>
+            {p.data.note && <span class="n">{p.data.note}</span>}
+          </a>
+        ))}
+      </div>
+      <nav class="pj-end in" style="--i:2" aria-label="More">
+        <a class="go" href={site.contacts.github} target="_blank" rel="noopener">More on GitHub <em aria-hidden="true">↗</em></a>
+        <a class="go" href="/story">Next: my story <em aria-hidden="true">→</em></a>
+      </nav>
     </div>
     <aside class="pj-panel" id="pjPanel" aria-label="Preview">
       <div class="pj-stage" id="pjStage">
         {projects.map((p, i) => (
-          <div class="pj-item" data-k={p.id} hidden={i !== 0}>
+          <div class="pj-item" data-k={p.id} hidden={i !== firstIdx}>
             <Device name={p.data.name} device={p.data.device} image={p.data.image} caption={p.data.caption} />
           </div>
         ))}

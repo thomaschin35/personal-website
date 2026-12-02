@@ -16,6 +16,10 @@ const projects = defineCollection({
     caption: z.string().optional(),
     link: z.object({ label: z.string(), url: z.url() }).optional(),
     featured: z.object({ role: z.string(), result: z.string() }).optional(),
+    /* Year it was built, shown beside the tag. Leave out until known. */
+    year: z.string().optional(),
+    /* One line in Thomas's own words: why he built it, or what it taught him. */
+    note: z.string().optional(),
   }),
 });
 
@@ -50,9 +54,8 @@ const story = defineCollection({
 const link = z.object({ label: z.string(), url: z.url().optional() });
 const item = z.discriminatedUnion('type', [
   z.object({ type: z.literal('entry'), name: z.string(), meta: z.string(), now: z.boolean().optional(), body: z.string(), link: link.optional() }),
-  z.object({ type: z.literal('photo'), image: z.string(), alt: z.string(), caption: z.string().optional(), size: z.string().optional() }),
-  z.object({ type: z.literal('video'), youtubeId: z.string(), title: z.string().optional(), body: z.string(), size: z.string().optional() }),
-  z.object({ type: z.literal('band'), name: z.string(), body: z.string() }),
+  z.object({ type: z.literal('photo'), image: z.string(), alt: z.string(), caption: z.string().optional() }),
+  z.object({ type: z.literal('video'), youtubeId: z.string(), title: z.string().optional(), body: z.string() }),
   z.object({ type: z.literal('dives') }),
 ]);
 
