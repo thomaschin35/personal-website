@@ -1,0 +1,11 @@
+---
+interface Props { href?: string; name: string; role: string; result: string; end: string; external?: boolean }
+const { href, name, role, result, end, external = false } = Astro.props;
+const Tag = href ? 'a' : 'div';
+const ext = href && external ? { target: '_blank', rel: 'noopener' } : {};
+---
+<Tag class="row" href={href} {...ext}>
+  <span class="co">{name}</span>
+  <span class="swap"><span class="rl">{role}</span><span class="fx"><span class="sr-only">, </span>{result}</span></span>
+  <span class="yr">{end}</span>
+</Tag>

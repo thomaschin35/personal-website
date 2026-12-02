@@ -1,0 +1,52 @@
+---
+import ThemeIcon from './ThemeIcon.astro';
+import { pages } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const cur = pages.findIndex((p) => p.href === path);
+---
+<div transition:persist="chrome">
+  <nav class="nav ui" aria-label="Main" data-cur={cur}>
+    <span class="blob" aria-hidden="true"></span>
+    {pages.map((p, i) => (
+      <a class="tab" href={p.href} aria-label={p.label} aria-current={i === cur ? 'page' : undefined}>
+        {i === 0 && <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9 10 3.5 16.5 9v7a1 1 0 0 1-1 1h-3.2v-4.6H7.7V17H4.5a1 1 0 0 1-1-1z" /></svg>}
+        {i === 1 && <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.6" /><rect x="11" y="3" width="6" height="6" rx="1.6" /><rect x="3" y="11" width="6" height="6" rx="1.6" /><rect x="11" y="11" width="6" height="6" rx="3" /></svg>}
+        {i === 2 && <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M3 10h14M10 3c2.2 2 2.2 12 0 14M10 3c-2.2 2-2.2 12 0 14" /></svg>}
+        {i === 3 && <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 8c1.9-1.6 3.6-1.6 5 0s3.1 1.6 5 0 3.6-1.6 5 0M2.5 13c1.9-1.6 3.6-1.6 5 0s3.1 1.6 5 0 3.6-1.6 5 0" /></svg>}
+        <span class="tip">{p.label}</span>
+      </a>
+    ))}
+    <span class="sep" aria-hidden="true"></span>
+    <button type="button" class="theme in-pill" aria-label="Switch to dark mode"><ThemeIcon id="disc2" /></button>
+  </nav>
+  <button type="button" class="theme corner" aria-label="Switch to dark mode"><ThemeIcon id="disc" /></button>
+</div>
+
+<style is:global>
+  .nav .blob{opacity:0}
+  .nav[data-cur="0"] .blob,.nav[data-cur="1"] .blob,.nav[data-cur="2"] .blob,.nav[data-cur="3"] .blob{opacity:1}
+  .nav[data-cur="1"] .blob{transform:translateX(42px)}
+  .nav[data-cur="2"] .blob{transform:translateX(84px)}
+  .nav[data-cur="3"] .blob{transform:translateX(126px)}
+</style>
+
+<script>
+  import '../scripts/theme';
+  import { pages } from '../data/site';
+
+  /* The nav is persisted across pages, so only its state changes: the tile
+     glides to the new tab through the .blob transform transition. */
+  function sync() {
+    const nav = document.querySelector<HTMLElement>('.nav');
+    if (!nav) return;
+    const path = location.pathname.replace(/\/$/, '') || '/';
+    const cur = pages.findIndex((p) => p.href === path);
+    nav.dataset.cur = String(cur);
+    nav.querySelectorAll('.tab').forEach((t, i) => {
+      if (i === cur) t.setAttribute('aria-current', 'page');
+      else t.removeAttribute('aria-current');
+    });
+  }
+  document.addEventListener('astro:after-swap', sync);
+</script>

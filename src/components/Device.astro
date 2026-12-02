@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Placeholder from './Placeholder.astro';
+
+interface Props { name: string; device: 'laptop' | 'phone' | 'window' | 'shot'; image?: string; video?: string; poster?: string; caption?: string }
+const { name, device, image, video, poster, caption } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*', { eager: true });
+const src = image ? files[`../assets/projects/${image}`]?.default : undefined;
+if (image && !src) throw new Error(`Project image not found: ${image}`);
+const widths = device === 'phone' ? [190, 380] : [480, 960];
+const sizes = device === 'phone' ? '190px' : '(max-width: 560px) 86vw, 484px';
+---
+{(() => {
+  const inner = video
+    ? <video src={video} poster={poster} muted loop playsinline preload="none" aria-label={caption ?? `${name} demo`}></video>
+    : src
+    ? <Image src={src} alt={caption ?? `${name} screenshot`} widths={widths} sizes={sizes} loading="lazy" />
+    : <Placeholder phone={device === 'phone'} />;
+  if (device === 'laptop') return <div class="laptop"><div class="scr">{inner}</div><div class="base"></div></div>;
+  if (device === 'phone') return <div class="phone">{inner}</div>;
+  if (device === 'shot') return <figure class="shot">{inner}<figcaption>{caption}</figcaption></figure>;
+  return <div class="window"><div class="bar3"><i></i><i></i><i></i></div>{inner}</div>;
+})()}

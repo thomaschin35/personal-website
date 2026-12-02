@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import { getStory } from '../data/story';
+import '../styles/story.css';
+
+const { chapters, counters } = await getStory();
+const last = counters[counters.length - 1];
+const km = (n: number) => `${n.toLocaleString('en-US')}\u00a0km`;
+/* a return to a city already on the route is marked as one, not shown as a first arrival */
+const again = (i: number) => {
+  const n = chapters.slice(0, i).filter((p) => p.code === chapters[i].code).length;
+  return n ? (n === 1 ? 'back again' : `visit ${n + 1}`) : '';
+};
+const laps = (chapters.reduce((s, c) => s + c.km, 0) / 40075).toFixed(1);
+const data = chapters.map((c, i) => ({ c: c.code, t: c.city, lat: c.lat, lon: c.lon, ...counters[i] }));
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/story/*', { eager: true });
+const photoFor = (name?: string) => {
+  if (!name) return undefined;
+  const m = photos[`../assets/story/${name}`]?.default;
+  if (!m) throw new Error(`Story photo not found: src/assets/story/${name}`);
+  return m;
+};
+---
+<Base title="My story" width="full" description="Thomas Chin’s story as a third culture kid: nine stops across five countries, from Kuala Lumpur to Atlanta, traced on a globe.">
+  <div class="journey" id="top">
+    <div class="stage" id="stage">
+      <div class="band" id="band" aria-hidden="true"></div>
+      <div class="gw" id="gw">
+        <canvas id="globe" role="img" aria-label={`Globe centred on ${chapters[0].city}`}></canvas>
+        <span class="pulse" id="pulse" aria-hidden="true"></span>
+      </div>
+      <div class="hero" id="hero">
+        <h1 class="in" style="--i:1">my story...</h1>
+        <p class="hero-sub in" style="--i:2">im a third culture kid, and it begins in malaysia</p>
+        <a href="#ch-1" class="cue mono in" style="--i:3" id="cue">scroll to start <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"></path></svg></a>
+      </div>
+      <p class="stats mono" id="stats" aria-live="off"><span><b id="sMoves">0</b> / {last.moves} moves</span><i aria-hidden="true">·</i><span><b id="sCountries">0</b> / {last.countries} countries</span><i aria-hidden="true">·</i><span><b id="sKm">0</b> km</span></p>
+      <div class="chips" id="chips" role="group" aria-label="The route, one stop per chapter">
+        {chapters.map((c, i) => (
+          <Fragment><button type="button" class="chip mono" data-go={i} aria-label={`Chapter ${i + 1}: ${c.city}`}>{c.code}</button>{i < chapters.length - 1 && <span class="arr" aria-hidden="true">→</span>}</Fragment>
+        ))}
+      </div>
+    </div>
+    <span class="gtip mono" id="gtip" aria-hidden="true"></span>
+
+    <div class="flow">
+      <div class="intro-pad cols" id="introPad"><h1 class="rm-title">my story...</h1><p class="rm-sub">im a third culture kid, and it begins in malaysia</p></div>
+      <div class="cols">
+        <div class="left">
+          {chapters.map((c, i) => (
+            <article class="ch" id={`ch-${i + 1}`} data-i={i}>
+              <div class="card">
+                <h2 class="ch-t"><span class="on-dot" aria-hidden="true"></span>{c.city}</h2>
+                <p class="mono ch-m"><span class="code">{c.code}</span>{again(i) && <span class="again">{again(i)}</span>}<span>{c.meta}</span>{c.km > 0 && <span>+{km(c.km)}</span>}</p>
+                <p class="ch-p">{c.line}</p>
+                {c.photo && (() => { const m = photoFor(c.photo)!, tall = m.height > m.width * 1.1; return <figure class:list={['ph', { tall }]} style={tall ? undefined : `aspect-ratio:${m.width} / ${m.height}`}><Image src={m} alt={c.photoAlt ?? c.short} widths={[480, 960]} sizes="(max-width: 899px) 92vw, 470px" loading="lazy" /></figure>; })()}
+              </div>
+            </article>
+          ))}
+          <section class="fin" id="finale" aria-label="Where I’m from">
+            <p class="fin-line">So when people ask where I’m from, my answer is wherever my parents and family are.</p>
+            <p class="fin-p">After years without one place to call home, the only home I can really point to is the people I feel closest to. Home has become more of a feeling than a place.</p>
+            <p class="fin-km mono">{km(last.km)}, about {laps}&nbsp;times around the Earth</p>
+            <div class="fin-links ui">
+              <a href="/projects" class="more">See what I build <em>→</em></a>
+              <a href="/hobbies" class="more">What I do for fun <em>→</em></a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script is:inline type="application/json" id="story-data" set:html={JSON.stringify(data)} />
+</Base>
+<script>
+  import '../scripts/story';
+</script>

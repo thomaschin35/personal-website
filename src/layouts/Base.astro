@@ -1,0 +1,68 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource-variable/nunito/wght-italic.css';
+import '@fontsource-variable/nunito';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import NavPill from '../components/NavPill.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  width?: 'narrow' | 'wide' | 'full';
+  footer?: 'links' | 'home' | 'none';
+}
+const { title, description = site.description, width = 'narrow', footer = 'links' } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : site.name;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const og = new URL('/og.png', site.url).href;
+/* between pages the old page fades out over the new one, whose own entrance stagger then plays */
+const out = { name: 'page-out', duration: '160ms', easing: 'cubic-bezier(0.23,1,0.32,1)', fillMode: 'both' };
+const hold = { name: 'page-hold', duration: '160ms', fillMode: 'both' };
+const pageFade = { forwards: { old: out, new: hold }, backwards: { old: out, new: hold } };
+---
+<!doctype html>
+<html lang="en" transition:animate={pageFade}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#071218" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      (() => {
+        const set = () => {
+          let t = null;
+          try { t = localStorage.getItem('theme'); } catch {}
+          const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        };
+        set();
+        document.addEventListener('astro:after-swap', set);
+      })();
+    </script>
+    <ClientRouter />
+  </head>
+  <body>
+    <NavPill />
+    <main class:list={['wrap', { wide: width === 'wide', full: width === 'full' }]}>
+      <slot />
+      {footer !== 'none' && width !== 'full' && <Footer linksHidden={footer === 'home'} />}
+    </main>
+    {width === 'full' && footer !== 'none' && <div class="foot-full"><Footer /></div>}
+  </body>
+</html>

@@ -1,0 +1,5 @@
+---
+interface Props { phone?: boolean }
+const { phone = false } = Astro.props;
+---
+<div class="ph"><canvas width={phone ? 40 : 96} height={phone ? 84 : 60} aria-hidden="true"></canvas><span>Screenshot to come</span></div>

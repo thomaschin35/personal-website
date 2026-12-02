@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import HobbyItem from '../components/HobbyItem.astro';
+import { ordered } from '../data/content';
+import { site } from '../data/site';
+import '../styles/hobbies.css';
+
+const sections = (await ordered('hobbies')).map((s) => ({ ...s.data, id: s.id }));
+const firstPhoto = sections.flatMap((s) => s.items).find((i) => i.type === 'photo');
+const dives = (await getCollection('dives')).map((d) => d.data).sort((a, b) => a.date.localeCompare(b.date));
+---
+<Base title="Hobbies" width="wide" description="What Thomas Chin is into outside of code: piano and drums, volleyball and running, scuba diving, and photography.">
+  <header class="hb-head in" style="--i:0">
+    <h1 class="ui page-h">Hobbies</h1>
+    <p class="ui sub">Log of things I'm currently and have been into</p>
+    <p class="hb-now" set:html={site.now} />
+  </header>
+  <div id="hbBody">
+    {sections.map((s, i) => (
+      <section class="hb-sec in" id={s.id} style={`--i:${i + 1}`} aria-labelledby={`hb-${i}`}>
+        <h2 class="h" id={`hb-${i}`}>{s.title}</h2>
+        <div class="hb-grid">{s.items.map((item) => <HobbyItem item={item} dives={dives} priority={item === firstPhoto} />)}</div>
+      </section>
+    ))}
+  </div>
+</Base>

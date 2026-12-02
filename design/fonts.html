@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Font drafts · thomaszchin.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300..800&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Schibsted+Grotesk:wght@400..800&family=Familjen+Grotesk:wght@400..700&family=Atkinson+Hyperlegible+Next:wght@300..700&family=Hanken+Grotesk:wght@300..700&family=Young+Serif&family=Gloock&family=Newsreader:opsz,wght@6..72,300..700&family=Libre+Caslon+Display&family=Bodoni+Moda:opsz,wght@6..96,400..800&family=Caprasimo&family=Shantell+Sans:wght@300..700&family=Gochi+Hand&family=Reenie+Beanie&family=Pixelify+Sans:wght@400..700&family=VT323&family=Silkscreen&family=Major+Mono+Display&family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1EA;--ink:#1d1d1b;--mute:#6f6b62;--line:#dcd6ca;--acc:#1C6F76}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui}
+main{max-width:1180px;margin:0 auto;padding:56px 28px 120px}
+h1{font:600 13px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.intro{max-width:640px;color:var(--mute);margin:0 0 56px}
+h2{font:600 22px/1.2 system-ui;margin:72px 0 6px}h2+p{color:var(--mute);margin:0 0 24px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.card{background:#fff8;border:1px solid var(--line);border-radius:12px;padding:22px 24px 26px}
+.tag{display:flex;justify-content:space-between;font:600 12px/1 system-ui;color:var(--mute);margin-bottom:18px}
+.tag b{color:var(--acc)}
+.big{font-size:44px;line-height:1.05;margin:0 0 12px}
+.mid{font-size:28px;line-height:1.1;margin:0 0 8px}
+.body{font-size:16.5px;line-height:1.6;margin:0}
+.meta{font-size:12px;color:var(--mute);margin:0 0 6px}
+.codes{font-size:30px;letter-spacing:.06em;margin:0 0 10px;color:var(--acc)}
+.note{font-size:26px;color:var(--acc);margin:0;transform:rotate(-2deg);transform-origin:left}
+.why{font:13px/1.45 system-ui;color:var(--mute);margin:16px 0 0;border-top:1px solid var(--line);padding-top:12px}
+</style></head><body><main>
+<h1>Font drafts</h1>
+<p class="intro">Every sample uses real copy from the site. Tell me the letters you like: one main font (A), one heading font (B) if you want a second voice, and any accents (C) for specific spots.</p>
+
+<h2>A · Main font</h2><p>Replaces Geist (UI, nav, labels) and possibly the body text. This is the one people read most.</p>
+<div class="grid" id="A"></div>
+
+<h2>B · Headings &amp; names</h2><p>Replaces Source Serif for the greeting, page titles and hobby names like "Volleyball".</p>
+<div class="grid" id="B"></div>
+
+<h2>C · Fun accents for specific parts</h2><p>Used sparingly, one job each.</p>
+<div class="grid" id="C"></div>
+</main>
+<script>
+const bio="I'm finishing my master's in Artificial Intelligence at Georgia Tech. While I'm not studying away, I'm TA'ing for Machine Learning and supporting international students.";
+const A=[
+ ['A6','Nunito','From your old site (Contact section). Rounded and friendly; free, so it looks the same everywhere.'],
+ ['A7','Trebuchet MS','Your old site\'s main font. Installed on Mac, Windows and iPhone only; Android gets a fallback.'],
+ ['A1','Bricolage Grotesque','Quirky, slightly wonky grotesk with personality at large sizes. Feels handmade, not template.'],
+ ['A2','Schibsted Grotesk','Newspaper grotesk: confident, a bit editorial, very readable.'],
+ ['A3','Familjen Grotesk','Warm with odd little details (look at the g and y). Friendly.'],
+ ['A4','Atkinson Hyperlegible Next','Designed for legibility; distinct letter shapes give it character.'],
+ ['A5','Hanken Grotesk','Calm and geometric-ish, softer than Geist. The safest swap.'],
+];
+const B=[
+ ['B1','Young Serif','Chunky, warm, a bit old-fashioned. Fun without being silly.'],
+ ['B2','Gloock','High-contrast and dramatic, magazine-cover feel.'],
+ ['B3','Newsreader','Bookish newspaper serif, quieter than Source Serif but more human.'],
+ ['B4','Libre Caslon Display','Classic, elegant, literary.'],
+ ['B5','Bodoni Moda','Sharp fashion contrast, very stylish at big sizes.'],
+ ['B6','Caprasimo','Bold, round, playful. Loud, so headings only.'],
+];
+const C=[
+ ['C1','Pixelify Sans','Pixel font that matches the dithered portrait. For the greeting or Story stats.','codes','KUL → SIN → ATL'],
+ ['C2','VT323','Terminal pixel type. For route codes, counters, dates.','codes','68,600 km · 8 moves'],
+ ['C3','Silkscreen','Tiny pixel caps. For meta labels like "SINCE HIGH SCHOOL".','codes','NOW · SINCE 2023'],
+ ['C4','Major Mono Display','Odd mixed-case mono. For route codes on Story.','codes','kul → atl'],
+ ['C5','Space Mono','Retro mono with character. For dates, dive stats, clocks.','codes','30+ dives · 18 m'],
+ ['C6','Shantell Sans','Marker handwriting. For little margin notes or photo captions.','note','still my favourite ↑'],
+ ['C7','Gochi Hand','Loose felt-tip. For captions on photos.','note','Fuego erupting!'],
+ ['C8','Reenie Beanie','Scrappy pencil scrawl. For one-off asides.','note','powder season got me'],
+];
+const ff=f=>`font-family:'${f}'${f==='Trebuchet MS'?",'Fira Sans',sans-serif":''}`;
+document.getElementById('A').innerHTML=A.map(([k,f,w])=>`<div class="card" style="${ff(f)}"><div class="tag"><b>${k}</b>${f}</div>
+<p class="meta">Since high school · <b style="color:var(--acc)">Now</b></p><p class="mid" style="font-weight:600">Hi, I'm Thomas</p>
+<p class="body">${bio}</p><p class="why">${w}</p></div>`).join('');
+document.getElementById('B').innerHTML=B.map(([k,f,w])=>`<div class="card"><div class="tag"><b>${k}</b>${f}</div>
+<p class="big" style="${ff(f)}">Hi, I'm Thomas</p><p class="mid" style="${ff(f)}">Volleyball</p>
+<p class="body" style="font-family:'Hanken Grotesk'">Started my high school's team, then played outside hitter at college club level.</p><p class="why">${w}</p></div>`).join('');
+document.getElementById('C').innerHTML=C.map(([k,f,w,cls,t])=>`<div class="card"><div class="tag"><b>${k}</b>${f}</div>
+<p class="${cls}" style="${ff(f)}">${t}</p><p class="why">${w}</p></div>`).join('');
+</script></body></html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thomas Chin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Figtree:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3F1EC;--ink:#22262A;--body:#4A4C4E;--mute:#9A9891;--faint:#B4B2AB;--accent:#1F7A80}
+body{margin:0;background:var(--paper);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:600px;margin:0 auto;padding:28px 24px 96px}
+.ui{font-family:Figtree,system-ui,sans-serif}
+.p{font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.62;color:var(--body);margin:0 0 1.05em;text-wrap:pretty}
+.a{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:rgba(34,38,42,.16);text-underline-offset:4px;transition:text-decoration-color .2s}
+.a:hover{text-decoration-color:var(--accent)}
+.h{font-family:Figtree,system-ui,sans-serif;font-weight:600;font-size:15px;color:var(--ink);margin:0 0 10px}
+.row{display:flex;align-items:baseline;gap:12px;padding:6px 0;font-family:'Source Serif 4',Georgia,serif;font-size:18px}
+.row .co{color:var(--ink);font-weight:500;white-space:nowrap}
+.row .role{color:var(--mute);flex:1;min-width:0;transition:color .2s}
+.row .yr{font-family:'Geist Mono',monospace;font-size:12.5px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+a.row:hover .role{color:var(--body)}
+.frame{position:relative;border-radius:14px;overflow:hidden;background:#0E3B43}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.bar{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border-radius:999px;background:rgba(18,20,22,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sw{width:20px;height:20px;border-radius:50%;border:0;padding:0;cursor:pointer;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px rgba(18,20,22,.5),0 0 0 3.5px #FFFFFF}
+.sw:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
+.name{margin-left:6px;font-family:'Geist Mono',monospace;font-size:11.5px;color:#FFFFFF;letter-spacing:.02em}
+.route{font-family:'Geist Mono',monospace;font-size:12px;color:var(--mute);letter-spacing:.02em}
+.route b{font-weight:400;color:var(--accent)}
+.story{display:block;margin-top:48px;padding:22px 24px 24px;border-radius:14px;background:#FFFFFF;box-shadow:0 1px 0 rgba(0,0,0,.04);transition:transform .25s ease-out}
+.story:hover{transform:translateY(-2px)}
+.story:hover .go{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:560px){.row{flex-wrap:wrap;row-gap:0}.row .role{flex-basis:100%;order:3}.row .yr{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){.story,.a,.row .role{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="ui" style="display:flex;justify-content:space-between;align-items:center;font-size:14px">
+    <a href="#" style="font-weight:600">Thomas Chin</a>
+    <nav style="display:flex;gap:20px;color:#7C7A74"><a href="#">Story</a><a href="#">Résumé</a><a href="#">Email</a></nav>
+  </header>
+
+  <section style="margin-top:72px">
+    <h1 class="ui" style="margin:0;font-size:30px;font-weight:600;letter-spacing:-0.012em">Hi, I'm Thomas</h1>
+    <p class="ui" style="margin:4px 0 0;font-size:21px;color:var(--faint)">Software engineer in Atlanta, from Kuala Lumpur</p>
+  </section>
+
+  <figure style="margin:32px 0 0">
+    <div class="frame" id="frame">
+      <canvas id="cv" width="320" height="240" role="img" aria-label="Portrait of Thomas Chin, rendered as a dithered image"></canvas>
+      <div class="bar" role="group" aria-label="Portrait palette" id="bar"></div>
+    </div>
+    <figcaption class="ui" style="margin-top:10px;font-size:14px;color:var(--mute)" id="cap"></figcaption>
+  </figure>
+
+  <section style="margin-top:40px">
+    <p class="p">I build software, mostly around machine learning and the systems that keep it running. I study computer science at <a href="#" class="a">Georgia Tech</a>, concentrating in interactive intelligence, and I care most about whether a thing is useful to the person on the other end.</p>
+    <p class="p">I've spent two summers as a software engineering intern at <a href="#" class="a">JPMorgan Chase</a>, most recently on AI tools for asset &amp; wealth management. Before that I researched traffic routing at the <a href="#" class="a">University of Houston</a> and led <a href="#" class="a">International Ambassadors</a>, a home for international students at Tech.</p>
+    <p class="p">It's <span id="clock" style="font-family:'Geist Mono',monospace;font-size:16px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums">--:--:--</span> in Atlanta. If I'm away from a keyboard, I'm probably at a piano, on a volleyball court, out with a camera, or underwater.</p>
+  </section>
+
+  <section style="margin-top:44px">
+    <h2 class="h">Work</h2>
+    <a href="#" class="row"><span class="co">JPMorgan Chase</span><span class="role">Software Engineering Intern</span><span class="yr">2025</span></a>
+    <a href="#" class="row"><span class="co">Georgia Tech</span><span class="role">CS 2340 Teaching Assistant</span><span class="yr">2025</span></a>
+    <a href="#" class="row"><span class="co">Intl. Ambassadors</span><span class="role">President</span><span class="yr">2024–25</span></a>
+    <a href="#" class="row"><span class="co">JPMorgan Chase</span><span class="role">Software Engineering Intern</span><span class="yr">2024</span></a>
+    <a href="#" class="row"><span class="co">Univ. of Houston</span><span class="role">Summer Research Intern</span><span class="yr">2023</span></a>
+  </section>
+
+  <section style="margin-top:40px">
+    <h2 class="h">Made</h2>
+    <a href="#" class="row"><span class="co">Midi2Genre</span><span class="role">Genre from chord progressions</span><span class="yr">ML</span></a>
+    <a href="#" class="row"><span class="co">Solar Sight</span><span class="role">Solar viability across Georgia</span><span class="yr">Web</span></a>
+    <a href="#" class="row"><span class="co">Flight Delay Predictor</span><span class="role">Which flights run late</span><span class="yr">ML</span></a>
+  </section>
+
+  <a href="#" class="story">
+    <span class="route">KUL <b>→</b> PEK <b>→</b> LOS <b>→</b> TJM <b>→</b> IAH <b>→</b> ATL</span>
+    <span style="display:block;margin-top:10px;font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.4">Born in Kuala Lumpur, then Beijing, Lagos, Tyumen, Houston and Atlanta.</span>
+    <span class="ui go" style="display:block;margin-top:10px;font-size:14px;font-weight:500;color:var(--accent)">Read my story →</span>
+  </a>
+
+  <section style="margin-top:44px">
+    <h2 class="h">Elsewhere</h2>
+    <p class="p" style="margin:0;line-height:2">— GitHub: <a href="#" class="a">thomaschin35</a><br>— LinkedIn: <a href="#" class="a">/in/thomaschin35</a><br>— Instagram: <a href="#" class="a">@thomas_chin35</a></p>
+  </section>
+
+  <footer class="ui" style="margin-top:56px;padding-top:20px;border-top:1px solid #E2DFD8;display:flex;justify-content:space-between;font-size:13px;color:var(--faint)"><span>© 2026 Thomas Chin</span><span>Made in Atlanta</span></footer>
+</div>
+<script>
+const PAL=[
+ {name:'Shallows',note:'reef blues',accent:'#1F7A80',t:['#0B3138','#1C6F76','#5DB8B5','#E4F3EE']},
+ {name:'Deep',note:'open-water navy',accent:'#2C4F96',t:['#081127','#1A3169','#3D6CB2','#B3CDEE']},
+ {name:'Kelp',note:'cold-water greens',accent:'#5E6E2A',t:['#1A2010','#46561F','#8A9842','#E6E6C6']},
+ {name:'Ink',note:'squid-ink black and white',accent:'#22262A',t:['#121212','#545454','#A6A6A6','#F2F2F0']}
+];
+const SRC='headshot.jpg';
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d',{willReadFrequently:true});
+const W=cv.width,H=cv.height,bar=document.getElementById('bar'),cap=document.getElementById('cap');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+let lum=null,cur=-1,anim=0;
+function hex(h){return[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))}
+function prep(img){
+  const s=Math.max(W/img.naturalWidth,H/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;
+  ctx.drawImage(img,(W-dw)/2,(H-dh)*0.3,dw,dh);
+  const px=ctx.getImageData(0,0,W,H).data;lum=new Float32Array(W*H);
+  for(let i=0;i<W*H;i++){
+    const r=px[i*4],g=px[i*4+1],b=px[i*4+2];
+    let l=(0.299*r+0.587*g+0.114*b)/255;
+    const sat=(Math.max(r,g,b)-Math.min(r,g,b))/255;
+    l-=sat*0.14;                       /* push saturated foliage down so the face carries the light */
+    const x=i%W,y=(i/W)|0,dx=(x-W*0.5)/W,dy=(y-H*0.45)/H;
+    l+=0.17-0.5*(dx*dx+dy*dy);        /* soft spotlight on the face */
+    l=Math.pow(Math.min(1,Math.max(0,l)),0.9);
+    lum[i]=Math.min(1,Math.max(0,(l-0.5)*1.3+0.52));
+  }
+}
+function render(pi){
+  const tones=PAL[pi].t.map(hex),out=ctx.createImageData(W,H),d=out.data;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const i=y*W+x,t=(BAYER[(y&3)*4+(x&3)]+0.5)/16-0.5;
+    const k=Math.min(3,Math.max(0,Math.round(lum[i]*3+t))),c=tones[k];
+    d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];d[i*4+3]=255;
+  }
+  return out;
+}
+function pick(pi){
+  if(!lum||pi===cur)return;cur=pi;const p=PAL[pi],img=render(pi);
+  document.documentElement.style.setProperty('--accent',p.accent);
+  document.getElementById('frame').style.background=p.t[0];
+  [...bar.querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',i===pi));
+  bar.querySelector('.name').textContent=p.name;
+  cap.textContent=p.name+': '+p.note+'. All four palettes are borrowed from the sea.';
+  cancelAnimationFrame(anim);
+  if(reduce){ctx.putImageData(img,0,0);return}
+  const t0=performance.now(),dur=420;
+  (function step(now){const f=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-f,3),rows=Math.ceil(e*H);
+    ctx.putImageData(img,0,0,0,0,W,rows);if(f<1)anim=requestAnimationFrame(step)})(t0);
+}
+PAL.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='sw';
+  b.style.background='linear-gradient(135deg,'+p.t[3]+' 0 50%,'+p.t[1]+' 50% 100%)';
+  b.setAttribute('aria-label',p.name+' palette');b.setAttribute('aria-pressed','false');b.onclick=()=>pick(i);bar.appendChild(b)});
+const nm=document.createElement('span');nm.className='name';bar.appendChild(nm);
+const im=new Image();im.onload=()=>{prep(im);pick(0)};im.src=SRC;
+const ck=document.getElementById('clock'),fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit'});
+(function tick(){ck.textContent=fmt.format(new Date());setTimeout(tick,1000-Date.now()%1000)})();
+</script>
+</body>
+</html>
