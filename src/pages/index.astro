@@ -10,7 +10,8 @@ import '../styles/home.css';
 
 const work = (await ordered('work')).map((w) => w.data);
 const all = await ordered('projects');
-const projects = all.filter((p) => p.data.featured);
+/* Home shows the first four projects in the Projects page's order (each needs a featured blurb) */
+const projects = all.filter((p) => p.data.featured).slice(0, 4);
 const total = all.length;
 const c = site.contacts;
 ---

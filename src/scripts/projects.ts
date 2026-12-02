@@ -30,6 +30,14 @@ mount(
       } else if (panel.parentElement !== pj) pj.append(panel);
     }
 
+    /* only the showing clip plays, and never under reduced motion (its poster stands in) */
+    function playVideo() {
+      stage.querySelectorAll('video').forEach((v) => {
+        if (!reduce && !v.closest<HTMLElement>('.pj-item')!.hidden) v.play().catch(() => {});
+        else v.pause();
+      });
+    }
+
     function paintPh() {
       const Z = ZONES[root.dataset.theme === 'dark' ? 3 : 1];
       const tones = Z.t.slice(0, 3).map(hex) as RGB[];
@@ -45,6 +53,7 @@ mount(
       rows.forEach((r) => { r.classList.toggle('on', r === row); if (r === row) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current'); });
       const fill = () => {
         items.forEach((it) => (it.hidden = it.dataset.k !== k));
+        playVideo();
         name.textContent = row.dataset.name!;
         stack.textContent = row.dataset.stack!;
         link.hidden = !row.dataset.link;
@@ -82,10 +91,11 @@ mount(
     window.addEventListener('resize', () => place(), { signal });
 
     paintPh();
+    playVideo();
     const fromHash = location.hash.slice(1);
     cur = (rows.find((r) => r.classList.contains('on')) ?? rows[0]).dataset.k!;
     if (fromHash) pick(fromHash, true);
     place();
-    return () => { clearTimeout(swapT); clearTimeout(hoverT); };
+    return () => { clearTimeout(swapT); clearTimeout(hoverT); stage.querySelectorAll('video').forEach((v) => v.pause()); };
   },
 );

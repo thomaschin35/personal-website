@@ -12,7 +12,7 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
 @media (hover:hover) and (pointer:fine){.stop:hover{color:#FFFFFF}}
 .marker{position:absolute;right:1px;top:0;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.22);transition:transform .45s var(--ease-in-out)}
 .cap{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:13.5px;color:var(--mute)}
-.clock{font-size:16px;font-weight:500;color:var(--ink)}
+.clock{font-size:inherit;font-weight:600;color:var(--ink)}
 .row{display:grid;grid-template-columns:172px minmax(0,1fr) 56px;gap:14px;align-items:baseline;padding:7px 0;font-family:var(--serif);font-size:18px;line-height:1.4}
 .co{color:var(--ink);font-weight:500}
 .yr{font:400 12.5px/1 var(--mono);color:var(--mute);text-align:right}

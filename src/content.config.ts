@@ -13,6 +13,9 @@ const projects = defineCollection({
     stack: z.string(),
     device: z.enum(['laptop', 'phone', 'window', 'shot']),
     image: z.string().optional(),
+    /* A short muted loop in public/, shown in place of a screenshot; poster is its first frame. */
+    video: z.string().optional(),
+    poster: z.string().optional(),
     caption: z.string().optional(),
     link: z.object({ label: z.string(), url: z.url() }).optional(),
     featured: z.object({ role: z.string(), result: z.string() }).optional(),

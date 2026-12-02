@@ -49,7 +49,7 @@
 .window{width:min(100%,500px);border:1.5px solid var(--dl);border-radius:12px;overflow:hidden;background:var(--bg)}
 .window .bar3{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
 .window .bar3 i{width:8px;height:8px;border-radius:50%;border:1.2px solid var(--dl)}
-.window>img,.window>.ph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.window>img,.window>video,.window>.ph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .shot{width:min(100%,420px);margin:0}
 .shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
 .shot figcaption{margin-top:10px;font:400 13px/1.4 var(--sans);color:var(--mute)}

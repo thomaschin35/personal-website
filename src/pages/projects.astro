@@ -7,7 +7,7 @@ import '../styles/projects.css';
 
 const projects = await ordered('projects');
 // Open on the first project that has a screenshot, not a placeholder.
-const firstIdx = Math.max(0, projects.findIndex((p) => p.data.image));
+const firstIdx = Math.max(0, projects.findIndex((p) => p.data.image || p.data.video));
 const first = projects[firstIdx];
 ---
 <Base title="Projects" width="wide" description="Things Thomas Chin has built outside of work: machine learning, web apps, research and a startup.">
@@ -36,7 +36,7 @@ const first = projects[firstIdx];
       <div class="pj-stage" id="pjStage">
         {projects.map((p, i) => (
           <div class="pj-item" data-k={p.id} hidden={i !== firstIdx}>
-            <Device name={p.data.name} device={p.data.device} image={p.data.image} caption={p.data.caption} />
+            <Device name={p.data.name} device={p.data.device} image={p.data.image} video={p.data.video} poster={p.data.poster} caption={p.data.caption} />
           </div>
         ))}
       </div>

@@ -1,8 +1,8 @@
 /* Ported from design/dive.html */
 :root{
-  --serif:'Source Serif 4 Variable',Georgia,serif;
-  --sans:'Geist Variable',system-ui,sans-serif;
-  --mono:'Geist Mono Variable',ui-monospace,monospace;
+  --serif:'Nunito Variable',system-ui,sans-serif;
+  --sans:'Nunito Variable',system-ui,sans-serif;
+  --mono:var(--sans);
   --ease-out:cubic-bezier(0.23,1,0.32,1);
   --ease-in-out:cubic-bezier(0.77,0,0.175,1);
   --bg:#F4F1EA;--ink:#1E2326;--body:#4B4F52;--mute:#6E6D65;--faint:#B5B2A8;--line:#E3DFD5;--card:#FFFFFF;--pill:rgba(255,255,255,.72);--pill-line:rgba(30,35,38,.08);--tile:#FFFFFF;
