@@ -15,7 +15,7 @@ const sizes = device === 'phone' ? '190px' : '(max-width: 560px) 86vw, 484px';
   const inner = video
     ? <video src={video} poster={poster} muted loop playsinline preload="none" aria-label={caption ?? `${name} demo`}></video>
     : src
-    ? <Image src={src} alt={`${name} screenshot`} widths={widths} sizes={sizes} loading="lazy" />
+    ? <Image src={src} alt={caption ?? `${name} screenshot`} widths={widths} sizes={sizes} loading="lazy" />
     : <Placeholder phone={device === 'phone'} />;
   if (device === 'laptop') return <div class="laptop"><div class="scr">{inner}</div><div class="base"></div></div>;
   if (device === 'phone') return <div class="phone">{inner}</div>;
