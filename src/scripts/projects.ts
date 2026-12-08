@@ -1,5 +1,6 @@
 /* Projects: list + preview panel, ported from pick()/paintPh() in design/dive.html. */
 import { mount, reducedMotion } from './lifecycle';
+import './figma';
 import { ZONES, hex, field, type RGB } from './dither';
 
 mount(
@@ -13,6 +14,7 @@ mount(
     const items = [...stage.querySelectorAll<HTMLElement>('.pj-item')];
     const name = document.getElementById('pjName')!, stack = document.getElementById('pjStack')!;
     const link = document.getElementById('pjLink') as HTMLAnchorElement, linkTxt = document.getElementById('pjLinkTxt')!;
+    const caseLink = document.getElementById('pjCase') as HTMLAnchorElement;
     const reduce = reducedMotion();
     const pj = panel.parentElement!;
     const narrow = matchMedia('(max-width:980px)');
@@ -58,6 +60,8 @@ mount(
         stack.textContent = row.dataset.stack!;
         link.hidden = !row.dataset.link;
         if (row.dataset.link) { link.href = row.dataset.link; linkTxt.textContent = row.dataset.label!; }
+        caseLink.hidden = !row.dataset.case;
+        if (row.dataset.case) caseLink.href = row.dataset.case;
       };
       clearTimeout(swapT);
       if (narrow.matches) {

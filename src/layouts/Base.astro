@@ -13,8 +13,9 @@ interface Props {
   description?: string;
   width?: 'narrow' | 'wide' | 'full';
   footer?: 'links' | 'home' | 'none';
+  noindex?: boolean;
 }
-const { title, description = site.description, width = 'narrow', footer = 'links' } = Astro.props;
+const { title, description = site.description, width = 'narrow', footer = 'links', noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const og = new URL('/og.png', site.url).href;
@@ -31,6 +32,7 @@ const pageFade = { forwards: { old: out, new: hold }, backwards: { old: out, new
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />

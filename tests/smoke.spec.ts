@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 
-const routes = ['/', '/projects', '/story', '/hobbies'];
+const routes = ['/', '/projects', '/story', '/hobbies', '/projects/linkedin-learning'];
 
 function trackErrors(page: Page) {
   const errors: string[] = [];
@@ -68,4 +68,12 @@ test('footer contact links are present', async ({ page }) => {
   const foot = page.locator('footer nav');
   for (const name of ['Email', 'GitHub', 'LinkedIn', 'Instagram', 'Resume']) await expect(foot.getByRole('link', { name })).toBeVisible();
   await expect(foot.getByRole('link', { name: 'Resume' })).toHaveAttribute('href', '/resume.pdf');
+});
+
+test('a Figma prototype loads only when asked for', async ({ page }) => {
+  await page.goto('/projects#linkedin');
+  const box = page.locator('.pj-item[data-k=linkedin] .fg');
+  await expect(box.locator('iframe')).toHaveCount(0);
+  await box.getByRole('button', { name: 'Try the prototype' }).click();
+  await expect(box.locator('iframe')).toHaveAttribute('src', /^https:\/\/embed\.figma\.com\/proto\/.*embed-host=/);
 });

@@ -2,9 +2,10 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Placeholder from './Placeholder.astro';
+import FigmaEmbed from './FigmaEmbed.astro';
 
-interface Props { name: string; device: 'laptop' | 'phone' | 'window' | 'shot'; image?: string; video?: string; poster?: string; caption?: string }
-const { name, device, image, video, poster, caption } = Astro.props;
+interface Props { name: string; device: 'laptop' | 'phone' | 'window' | 'shot'; image?: string; video?: string; poster?: string; caption?: string; figma?: string }
+const { name, device, image, video, poster, caption, figma } = Astro.props;
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*', { eager: true });
 const src = image ? files[`../assets/projects/${image}`]?.default : undefined;
 if (image && !src) throw new Error(`Project image not found: ${image}`);
@@ -12,7 +13,9 @@ const widths = device === 'phone' ? [190, 380] : [480, 960];
 const sizes = device === 'phone' ? '190px' : '(max-width: 560px) 86vw, 484px';
 ---
 {(() => {
-  const inner = video
+  const inner = figma && src
+    ? <FigmaEmbed url={figma} poster={src} title={name} widths={widths} sizes={sizes} />
+    : video
     ? <video src={video} poster={poster} muted loop playsinline preload="none" aria-label={caption ?? `${name} demo`}></video>
     : src
     ? <Image src={src} alt={caption ?? `${name} screenshot`} widths={widths} sizes={sizes} loading="lazy" />

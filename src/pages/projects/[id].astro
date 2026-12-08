@@ -1,0 +1,104 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FigmaEmbed from '../../components/FigmaEmbed.astro';
+import '../../styles/case.css';
+
+export async function getStaticPaths() {
+  /* drafts only get a page under `npm run dev` */
+  const studies = await getCollection('caseStudies', (c) => import.meta.env.DEV || !c.data.draft);
+  return studies.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+interface Props { entry: CollectionEntry<'caseStudies'> }
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const sections = headings.filter((h) => h.depth === 2);
+const project = (await getCollection('projects')).find((p) => p.data.caseStudy === entry.id);
+const back = project ? `/projects#${project.id}` : '/projects';
+const todo = (s: string) => s.includes('TODO');
+---
+<Base title={d.title} width="wide" description={todo(d.dek) ? `${d.title}: a case study by Thomas Chin.` : d.dek} noindex={d.draft}>
+  <article class="cs">
+    <a class="go cs-back in" style="--i:0" href={back}><em aria-hidden="true">←</em> Projects</a>
+    <header class="cs-head in" style="--i:0">
+      <p class="cs-kicker">{d.kicker}</p>
+      <h1 class="page-h cs-title">{d.title}</h1>
+      <p class:list={['cs-dek', { 'todo-inline': todo(d.dek) }]}>{d.dek}</p>
+      <dl class="cs-facts">
+        {d.facts.map((f) => (
+          <div><dt>{f.label}</dt><dd class:list={{ 'todo-inline': todo(f.value) }}>{f.value}</dd></div>
+        ))}
+      </dl>
+    </header>
+
+    {d.figma && (
+      <figure class="cs-hero in" style="--i:1">
+        <div class="cs-screen">
+          <FigmaEmbed url={d.figma} poster={d.poster} title={d.title} widths={[640, 1280, 1800]} sizes="(max-width: 1180px) 92vw, 1132px" eager />
+        </div>
+        <figcaption>The final prototype. Click through it here, or <a href={d.figma} target="_blank" rel="noopener">open it in Figma <em aria-hidden="true">↗</em></a></figcaption>
+      </figure>
+    )}
+
+    <section class="cs-sum in" style="--i:2" aria-label="Summary">
+      {([['The problem', d.summary.problem], ['What I did', d.summary.did], ['The outcome', d.summary.outcome]] as const).map(([h, t]) => (
+        <div><h2>{h}</h2><p class:list={{ 'todo-inline': todo(t) }}>{t}</p></div>
+      ))}
+    </section>
+
+    <div class="cs-body">
+      <nav class="cs-toc" aria-label="Sections">
+        <ol>
+          {sections.map((h, i) => (
+            <li><a href={`#${h.slug}`} data-for={h.slug}><span>{String(i + 1).padStart(2, '0')}</span>{h.text}</a></li>
+          ))}
+        </ol>
+      </nav>
+      <div class="cs-prose" id="csProse"><Content /></div>
+    </div>
+
+    <nav class="cs-end" aria-label="More">
+      <a class="go" href={back}><em aria-hidden="true">←</em> All projects</a>
+      {d.figma && <a class="go" href={d.figma} target="_blank" rel="noopener">Open the prototype in Figma <em aria-hidden="true">↗</em></a>}
+    </nav>
+  </article>
+</Base>
+<script>
+  import { mount, reducedMotion } from '../../scripts/lifecycle';
+  import '../../scripts/figma';
+
+  mount(
+    () => !!document.getElementById('csProse'),
+    (signal) => {
+      /* the side menu marks the section being read: the last heading above a line a third of the way down */
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('.cs-toc a')];
+      const heads = links.map((a) => document.getElementById(a.dataset.for!)).filter((h): h is HTMLElement => !!h);
+      let raf = 0;
+      const mark = () => {
+        raf = 0;
+        const line = innerHeight / 3;
+        const cur = heads.filter((h) => h.getBoundingClientRect().top < line).pop();
+        links.forEach((a) => (cur && a.dataset.for === cur.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      };
+      const onScroll = () => { raf ||= requestAnimationFrame(mark); };
+      addEventListener('scroll', onScroll, { passive: true, signal });
+      mark();
+
+      /* clips play while on screen and pause off it. People who asked for less
+         motion get the first frame and controls to play it themselves. */
+      const clips = [...document.querySelectorAll<HTMLVideoElement>('.cs-prose video')];
+      let io: IntersectionObserver | undefined;
+      if (reducedMotion()) clips.forEach((v) => { v.controls = true; v.preload = 'metadata'; });
+      else {
+        io = new IntersectionObserver((es) => es.forEach((e) => {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+        }), { threshold: 0.4 });
+        clips.forEach((v) => io!.observe(v));
+      }
+      return () => { cancelAnimationFrame(raf); io?.disconnect(); clips.forEach((v) => v.pause()); };
+    },
+  );
+</script>

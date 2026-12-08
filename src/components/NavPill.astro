@@ -3,7 +3,8 @@ import ThemeIcon from './ThemeIcon.astro';
 import { pages } from '../data/site';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const cur = pages.findIndex((p) => p.href === path);
+/* sub-pages such as a case study under /projects light up their section's tab */
+const cur = pages.findIndex((p) => p.href === path || (p.href !== '/' && path.startsWith(`${p.href}/`)));
 ---
 <div transition:persist="chrome">
   <nav class="nav ui" aria-label="Main" data-cur={cur}>
@@ -41,7 +42,7 @@ const cur = pages.findIndex((p) => p.href === path);
     const nav = document.querySelector<HTMLElement>('.nav');
     if (!nav) return;
     const path = location.pathname.replace(/\/$/, '') || '/';
-    const cur = pages.findIndex((p) => p.href === path);
+    const cur = pages.findIndex((p) => p.href === path || (p.href !== '/' && path.startsWith(`${p.href}/`)));
     nav.dataset.cur = String(cur);
     nav.querySelectorAll('.tab').forEach((t, i) => {
       if (i === cur) t.setAttribute('aria-current', 'page');

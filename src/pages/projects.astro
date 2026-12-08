@@ -3,12 +3,16 @@ import Base from '../layouts/Base.astro';
 import Device from '../components/Device.astro';
 import { ordered } from '../data/content';
 import { site } from '../data/site';
+import { getCollection } from 'astro:content';
 import '../styles/projects.css';
 
 const projects = await ordered('projects');
 // Open on the first project that has a screenshot, not a placeholder.
 const firstIdx = Math.max(0, projects.findIndex((p) => p.data.image || p.data.video));
 const first = projects[firstIdx];
+/* drafts get a page in dev only, so their link only shows there too */
+const live = new Set((await getCollection('caseStudies', (c) => import.meta.env.DEV || !c.data.draft)).map((c) => c.id));
+const caseUrl = (id?: string) => (id && live.has(id) ? `/projects/${id}` : undefined);
 ---
 <Base title="Projects" width="wide" description="Things Thomas Chin has built outside of work: machine learning, web apps, research and a startup.">
   <div class="pj">
@@ -19,7 +23,7 @@ const first = projects[firstIdx];
       </header>
       <div class="pj-list in" style="--i:1" id="pjList">
         {projects.map((p, i) => (
-          <a href={`#${p.id}`} class:list={['pj-row', { on: i === firstIdx }]} aria-current={i === firstIdx ? 'true' : undefined} data-k={p.id} data-name={p.data.name} data-stack={p.data.stack} data-link={p.data.link?.url} data-label={p.data.link?.label}>
+          <a href={`#${p.id}`} class:list={['pj-row', { on: i === firstIdx }]} aria-current={i === firstIdx ? 'true' : undefined} data-k={p.id} data-name={p.data.name} data-stack={p.data.stack} data-link={p.data.link?.url} data-label={p.data.link?.label} data-case={caseUrl(p.data.caseStudy)}>
             <span class="t">{p.data.name}<em aria-hidden="true">→</em></span>
             <span class="k">{p.data.tag}{p.data.year && <> · <time>{p.data.year}</time></>}</span>
             <span class="d">{p.data.description}</span>
@@ -36,13 +40,16 @@ const first = projects[firstIdx];
       <div class="pj-stage" id="pjStage">
         {projects.map((p, i) => (
           <div class="pj-item" data-k={p.id} hidden={i !== firstIdx}>
-            <Device name={p.data.name} device={p.data.device} image={p.data.image} video={p.data.video} poster={p.data.poster} caption={p.data.caption} />
+            <Device name={p.data.name} device={p.data.device} image={p.data.image} video={p.data.video} poster={p.data.poster} caption={p.data.caption} figma={p.data.figma} />
           </div>
         ))}
       </div>
       <div class="pj-meta">
         <div><p class="pj-name" id="pjName" aria-live="polite">{first.data.name}</p><p class="pj-stack" id="pjStack">{first.data.stack}</p></div>
-        <a href={first.data.link?.url ?? '#'} class="go pj-link" id="pjLink" target="_blank" rel="noopener" hidden={!first.data.link}><span id="pjLinkTxt">{first.data.link?.label}</span> <em aria-hidden="true">↗</em></a>
+        <div class="pj-links">
+          <a href={caseUrl(first.data.caseStudy) ?? '#'} class="go pj-case" id="pjCase" hidden={!caseUrl(first.data.caseStudy)}>Read the case study <em aria-hidden="true">→</em></a>
+          <a href={first.data.link?.url ?? '#'} class="go pj-link" id="pjLink" target="_blank" rel="noopener" hidden={!first.data.link}><span id="pjLinkTxt">{first.data.link?.label}</span> <em aria-hidden="true">↗</em></a>
+        </div>
       </div>
     </aside>
   </div>

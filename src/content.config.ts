@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { file } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const projects = defineCollection({
@@ -23,6 +23,10 @@ const projects = defineCollection({
     year: z.string().optional(),
     /* One line in Thomas's own words: why he built it, or what it taught him. */
     note: z.string().optional(),
+    /* A Figma prototype share link: the laptop shows the screenshot and loads the live prototype on click. */
+    figma: z.url().optional(),
+    /* id of a case study in src/content/case-studies/; adds a "Read the case study" link. */
+    caseStudy: z.string().optional(),
   }),
 });
 
@@ -79,4 +83,22 @@ const dives = defineCollection({
   }),
 });
 
-export const collections = { projects, work, story, hobbies, dives };
+/* One folder per case study: index.md plus its images, so Markdown can use ./image.jpg. */
+const caseStudies = defineCollection({
+  loader: glob({ pattern: '*/index.md', base: './src/content/case-studies', generateId: ({ entry }) => entry.split('/')[0] }),
+  schema: ({ image }) => z.object({
+    title: z.string(),
+    kicker: z.string(),
+    dek: z.string(),
+    /* Shown in the header's fact list, in this order. A value starting with "TODO" is flagged on the page. */
+    facts: z.array(z.object({ label: z.string(), value: z.string() })),
+    summary: z.object({ problem: z.string(), did: z.string(), outcome: z.string() }),
+    figma: z.url().optional(),
+    /* The prototype's screenshot, shown until the live Figma loads. */
+    poster: image(),
+    /* Drafts render in `npm run dev` only: no page and no link in the published site. */
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, work, story, hobbies, dives, caseStudies };
